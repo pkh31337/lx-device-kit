@@ -1,0 +1,18 @@
+menu "LX starter"
+    config LX_DEMO_NAME
+        string "Name after authentication"
+        default "My Device"
+    config LX_FILES
+        bool "Read-only sample"
+        default y
+    config LX_LIVE
+        bool "Locally authorized live tone (no microphone)"
+        default n
+    config LX_BUTTON
+        bool "Local button on GPIO6"
+        default n
+    config LX_PDM
+        bool "Physical button and local PDM demonstration"
+        depends on LX_BUTTON && LX_FILES && SPIRAM
+        default n
+endmenu

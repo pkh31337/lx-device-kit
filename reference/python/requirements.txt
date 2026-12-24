@@ -1,0 +1,6 @@
+# Optional independent port. Use a fresh Python 3.12 virtual environment.
+cryptography==51.0.1
+pyOpenSSL==26.5.1
+cbor2==6.3.0
+dbus-next==0.2.3
+bleak==3.1.0

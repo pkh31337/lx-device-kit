@@ -1,0 +1,489 @@
+{
+  "wire": 1,
+  "provider": "Kit A",
+  "sample": "2b30e9cc0f4baded36fb56dcd4fb8e095d9379f602f972d27a7d05a7a8cb6b67",
+  "groups": [
+    {
+      "name": "file",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "8401020100",
+          "response": "8a01020100502b30e9cc0f4baded36fb56dcd4fb8e09011951c758202b30e9cc0f4baded36fb56dcd4fb8e095d9379f602f972d27a7d05a7a8cb6b676953616d706c6520303101"
+        },
+        {
+          "request": "87010302502b30e9cc0f4baded36fb56dcd4fb8e09010008",
+          "response": "860103020000484f67675300020000"
+        },
+        {
+          "request": "87010402502b30e9cc0f4baded36fb56dcd4fb8e09011951c4190800",
+          "response": "86010402001951c443000000"
+        },
+        {
+          "request": "83010503",
+          "response": "8401050300"
+        },
+        {
+          "request": "83010603",
+          "response": "8401060300"
+        },
+        {
+          "request": "87010702502b30e9cc0f4baded36fb56dcd4fb8e09010008",
+          "response": "8401070204"
+        },
+        {
+          "request": "83010804",
+          "response": "8401080401"
+        },
+        {
+          "request": "83010908",
+          "response": "8401090801"
+        },
+        {
+          "request": "83010a07",
+          "response": "84010a0700"
+        }
+      ]
+    },
+    {
+      "name": "range",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "8401020101",
+          "response": "8401020105"
+        },
+        {
+          "request": "87010302502b30e9cc0f4baded36fb56dcd4fb8e09010014",
+          "response": "8401030204"
+        },
+        {
+          "request": "8401040100",
+          "response": "8a01040100502b30e9cc0f4baded36fb56dcd4fb8e09011951c758202b30e9cc0f4baded36fb56dcd4fb8e095d9379f602f972d27a7d05a7a8cb6b676953616d706c6520303101"
+        },
+        {
+          "request": "870105025000000000000000000000000000000000010004",
+          "response": "8401050204"
+        },
+        {
+          "request": "87010602502b30e9cc0f4baded36fb56dcd4fb8e09020004",
+          "response": "8401060204"
+        },
+        {
+          "request": "87010702502b30e9cc0f4baded36fb56dcd4fb8e09011951c701",
+          "response": "8401070205"
+        },
+        {
+          "request": "87010802502b30e9cc0f4baded36fb56dcd4fb8e09010000",
+          "response": "8401080205"
+        },
+        {
+          "request": "87010902502b30e9cc0f4baded36fb56dcd4fb8e090101190801",
+          "response": "8401090205"
+        },
+        {
+          "request": "87010a02502b30e9cc0f4baded36fb56dcd4fb8e09011affffffff05",
+          "response": "84010a0205"
+        },
+        {
+          "request": "87010b02502b30e9cc0f4baded36fb56dcd4fb8e090119010001",
+          "response": "86010b0200190100412f"
+        },
+        {
+          "request": "83010c00",
+          "response": "84010c0006"
+        }
+      ]
+    },
+    {
+      "name": "live",
+      "caps": 2,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410219080000"
+        },
+        {
+          "request": "8401020100",
+          "response": "8401020101"
+        },
+        {
+          "request": "83010305",
+          "response": "8401030502"
+        },
+        {
+          "request": "83010404",
+          "response": "8601040400193e80190140"
+        },
+        {
+          "request": "83010504",
+          "response": "8401050403"
+        },
+        {
+          "request": "83010605",
+          "response": "870106050000008858284880316596d24a79a5e3eb2f9e04870b0ebf4695564faccda454767aa77811db42954673402e653858284b4103a8cbc0d2bc22ef0def9fd3b68d73ece6fc9eae4ee4f10655756e59c6eb46849527400000005828489a2f342fb0518916856f981a16130f78bccd694678c2b7302b1b6aaf2318005366c6a13ec3a14058284b41019949d253e59f8702b9af9cb4cd0e7690ccb3d782e208387ce4a61098afc9a602d1f022400058284b41039a600055b9e87bccb5ae1b45f88e4973b47d87e0265485468ff23148d187144987fc00000058284b41009949cb16ca6453e683c642e13895a481e9700f750e3fec6b060f52b468b55bbf5e4da4c54058284b4100995257c13de87b34f9cb7ac54eab11acb2d898b942e62ea81970a8f94eff6d0decf6a2d2805828489a3a524ff46bded9681432dff6ab72782cde56795a12c61e463506bd6c9d36166bd0ea4afa1e60"
+        },
+        {
+          "request": "83010706",
+          "response": "8401070600"
+        },
+        {
+          "request": "83010805",
+          "response": "8401080502"
+        },
+        {
+          "request": "83010906",
+          "response": "8401090600"
+        },
+        {
+          "request": "83010a07",
+          "response": "84010a0700"
+        }
+      ]
+    },
+    {
+      "name": "refuse",
+      "caps": 2,
+      "approve_live": false,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410219080000"
+        },
+        {
+          "request": "83010204",
+          "response": "8401020402"
+        },
+        {
+          "request": "83010305",
+          "response": "8401030502"
+        },
+        {
+          "request": "83010407",
+          "response": "8401040700"
+        }
+      ]
+    },
+    {
+      "name": "both",
+      "caps": 3,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410319080001"
+        },
+        {
+          "request": "8401020100",
+          "response": "8a01020100502b30e9cc0f4baded36fb56dcd4fb8e09011951c758202b30e9cc0f4baded36fb56dcd4fb8e095d9379f602f972d27a7d05a7a8cb6b676953616d706c6520303101"
+        },
+        {
+          "request": "83010304",
+          "response": "8601030400193e80190140"
+        },
+        {
+          "request": "8401040100",
+          "response": "8401040103"
+        },
+        {
+          "request": "83010507",
+          "response": "8401050703"
+        },
+        {
+          "request": "83010606",
+          "response": "8401060600"
+        },
+        {
+          "request": "87010702502b30e9cc0f4baded36fb56dcd4fb8e0901000c",
+          "response": "8401070204"
+        },
+        {
+          "request": "83010807",
+          "response": "8401080700"
+        }
+      ]
+    },
+    {
+      "name": "unknown",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "8301021affffffff",
+          "response": "8401021affffffff01"
+        },
+        {
+          "request": "8301031a00010000",
+          "response": "8401031a0001000001"
+        },
+        {
+          "request": "830104190100",
+          "response": "84010419010001"
+        },
+        {
+          "request": "8301051818",
+          "response": "840105181801"
+        },
+        {
+          "request": "83010607",
+          "response": "8401060700"
+        }
+      ]
+    },
+    {
+      "name": "repeat",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "83010100",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "skip",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "83010303",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "wrong-major",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "83020203",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "negative",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "83010220",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "short-read-id",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "8701020240010001",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "surplus",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "8301020300",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "non-minimal",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "8301180203",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "unknown-field",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "8401020700",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "indefinite",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "9f010203ff",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "tagged",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "c083010203",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "map",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "a10000",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "missing",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "84010201",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "uint64",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "8301021b0000000100000000",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "text-instead-of-index",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "840102016130",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "large-array",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "9affffffff",
+          "response": null
+        }
+      ]
+    },
+    {
+      "name": "cut-id",
+      "caps": 1,
+      "approve_live": true,
+      "steps": [
+        {
+          "request": "83010100",
+          "response": "8801010000654b697420410119080001"
+        },
+        {
+          "request": "87010202500102030405",
+          "response": null
+        }
+      ]
+    }
+  ]
+}
