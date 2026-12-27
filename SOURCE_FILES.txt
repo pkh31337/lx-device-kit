@@ -37,6 +37,8 @@ dart/tool/product.dart
 dart/tool/release.dart
 dart/tool/volume.dart
 dart/tool/wire.dart
+docs/AI.en.md
+docs/AI.md
 docs/BULK.md
 docs/CAPTURE.md
 docs/ESP32.en.md
@@ -87,6 +89,12 @@ docs/art/terminal-en.svg
 docs/art/terminal-ko.svg
 docs/art/wiring-en.svg
 docs/board.svg
+docs/screens/ai-key-en.png
+docs/screens/ai-key-ko.png
+docs/screens/ai-overview-en.png
+docs/screens/ai-overview-ko.png
+docs/screens/ai-setup-en.png
+docs/screens/ai-setup-ko.png
 docs/screens/coach-en.png
 docs/screens/coach-ko.png
 docs/screens/interpret-en.png

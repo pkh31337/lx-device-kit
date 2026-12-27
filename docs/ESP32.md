@@ -1,10 +1,12 @@
 # ESP32-S3로 만드는 첫 녹음기
 
-[English](ESP32.en.md) · [처음으로](../README.md) · [부품](#parts) · [설치](#install) · [폰 연결](#connect) · [배선](#wiring) · [녹음](#record) · [문제 해결](#help)
+[English](ESP32.en.md) · [처음으로](../README.md) · [Claude Code·Codex용 프롬프트](../README.md#agent) · [부품](#parts) · [설치](#install) · [폰 연결](#connect) · [배선](#wiring) · [녹음](#record) · [문제 해결](#help)
 
 **먼저 보드만 연결해 보세요.** 마이크를 달기 전에 폰으로 시험음을 받아 놓으면 나중에 소리가 안 들릴 때 어디부터 확인할지 알 수 있습니다. 프로그램은 처음에 한 번만 설치합니다. 선을 다 연결한 뒤에도 같은 프로그램을 씁니다.
 
-**람다엑스(λx) 앱 설치**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
+λx는 대화를 녹음하고 AI로 받아쓰기·통역·요약하는 iPhone·Android 앱입니다. 이번 실습에서 녹음을 가져와 들을 때는 키가 필요 없습니다. 나중에 OpenAI를 쓰려면 [직접 API 키를 발급받아 λx에 입력하세요](AI.md).
+
+**λx 앱 설치**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
 
 책상 위에 Mac이나 Linux 컴퓨터와 블루투스가 되는 휴대폰을 준비하세요. 메뉴 이름은 λx 앱 1.23.0 기준입니다. 앱을 아직 받을 수 없다면 [컴퓨터로 시험음 주고받기](START.md)까지 먼저 해 볼 수 있습니다. 폰에 등록하고 실제 소리를 받아 보는 단계에는 호환 앱이 필요합니다.
 
@@ -36,7 +38,7 @@
 
 ### 처음 한 번만 준비할 도구
 
-GitHub의 **Releases**에서 `lx-device-kit-0.2.0.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
+GitHub의 **Releases**에서 `lx-device-kit-0.2.1.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
 
 터미널은 컴퓨터에 명령을 입력하는 창입니다. 아래 명령은 같은 창에서 위부터 한 줄씩 실행하세요. 오류가 나면 다음 줄로 넘어가기 전에 원인을 확인합니다. 도구가 이미 설치돼 있다면 해당 단계는 건너뛰세요.
 

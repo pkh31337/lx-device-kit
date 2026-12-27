@@ -88,6 +88,14 @@ class ExportTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             package.check_name("docs/screens/user.png")
         name = "docs/screens/summary-ko.png"
+        for src in (name, 'docs/screens/other.png', 'https://example.org/image'):
+            tag = f'<img src="{src}" alt="Summary" width="100%">'.encode()
+            gallery = {'README.md': tag, name: b'image'}
+            if src == name:
+                package.check_links(gallery)
+            else:
+                with self.assertRaises(ValueError):
+                    package.check_links(gallery)
         raw = package.get_file(package.ROOT, name)
         (self.root / name).parent.mkdir(parents=True)
         (self.root / name).write_bytes(raw + b'extra')

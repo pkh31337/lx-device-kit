@@ -2,7 +2,11 @@
 
 [한국어 첫 화면](README.md) · [English](#english)
 
-## 0.2.0 · 람다엑스 앱과 첫 녹음
+## 0.2.1 · 에이전트와 함께 첫 녹음기 만들기
+
+[AI 설정 안내](docs/AI.md)에 OpenAI에서 키를 만드는 순서와 λx의 설정 화면을 담았습니다. [첫 화면](README.md#agent)에 Claude Code와 Codex에 복사할 프롬프트를 넣었습니다. 컴퓨터에서 실행할 명령과 직접 배선하고 폰에서 확인할 단계를 나눴습니다. 앱 이름은 λx로 통일하고 시연 화면을 같은 너비로 맞췄습니다. 0.2.0을 쓰고 있다면 앱을 다시 설치하거나 보드에 프로그램을 다시 쓸 필요가 없습니다.
+
+## 0.2.0 · λx 앱과 첫 녹음
 
 앱을 받을 수 있는 두 스토어와 시연 화면을 첫 페이지에 넣었습니다. 배선도는 앱의 색에 맞추고, 빵판 번호가 삭제선으로 보이던 표기를 바로잡았습니다. 0.2.0-dev.3에서 만든 기기 설정과 앱 통신 형식을 그대로 사용합니다.
 
@@ -19,7 +23,7 @@
 - [처음 만드는 분을 위한 안내](docs/ESP32.md)를 추가했습니다. 부품 고르기, USB 설치, λx 앱 등록, 시험음, 빵판 배선, 입력 확인과 3초 녹음을 한 순서로 설명합니다.
 - `--mode inmp441`로 INMP441 I²S 마이크를 사용할 수 있습니다. 버튼을 누르고 표시등을 확인하며 사용하는 실습입니다. 기존 PDM 예제는 `--mode pdm`을 그대로 사용합니다.
 - 새 단일 파일 프로젝트는 `device.json`에 이름만 넣습니다. 직전 개발판에서 만든 설정도 읽습니다. 기기와 앱이 주고받는 형식은 그대로입니다.
-- 통신 규격을 부르는 이름을 LX Device Kit으로 통일했습니다. 현재 앱 화면을 기준으로 설명하며, 처음 공개한 실험용 예제는 과거 태그에서만 제공합니다.
+- 통신 규격을 부르는 이름을 LX Device Kit으로 통일했습니다. 현재 앱 화면을 기준으로 설명하며, 처음 공개한 실험용 예제는 저장소의 이전 커밋에서 볼 수 있습니다.
 
 **확인 범위**　컴퓨터에서 빌드와 파일 전송, 입력 데이터 변환을 시험했습니다. 판매처의 실제 발송 옵션과 기판별 핀 구성, 마이크 음량과 표시등, 전원 차단 뒤 복귀, 독립 기기와 Android·iPhone의 반복 연결은 현장에서 확인해야 합니다. [실물 시험표](docs/TESTING.md#field-sheet)를 이용하세요.
 
@@ -28,7 +32,11 @@
 C 기기, Dart 앱과 독립 Python 예제에서 파일을 읽습니다. 기기가 지원하고 양쪽에서 승인한 범위 안에서 실시간 음성, 상태, 설정, 편집 결과, 사본, Wi-Fi와 서명 업데이트를 추가할 수 있습니다. 소스와 실습 자료, 합성 시험음만 배포합니다. 기존 제품의 설치 파일이나 등록 정보는 포함하지 않습니다.
 
 <a id="english"></a>
-## 0.2.0 · Your first recording with LambdaX
+## 0.2.1 · Build your first recorder with a coding agent
+
+The new [AI guide](docs/AI.en.md) walks you through creating an OpenAI key and setting up λx with screenshots. The [copyable prompt](README.en.md#agent) tells Claude Code or Codex which checks to run and when to pause for wiring and phone approval. The guides use the name λx throughout and display the app screenshots at equal widths. If you use 0.2.0, you can keep your existing app and board installation.
+
+## 0.2.0 · Your first recording with λx
 
 The home page now links to both stores and shows the app with sample conversations. The drawings follow the app palette, and breadboard ranges display correctly in Markdown viewers. Projects from 0.2.0-dev.3 use the same settings and message format.
 
@@ -45,7 +53,7 @@ The kit has its own version, independent of the app, product firmware and protoc
 - The [beginner walkthrough](docs/ESP32.en.md) covers ordering, USB installation, pairing in λx, playing the sample, breadboard wiring, a level check and a three-second recording.
 - Build with `--mode inmp441` for the INMP441 I²S module. The exercise requires a button press and a visible indicator. The existing PDM example still uses `--mode pdm`.
 - New single-file projects need only a name in `device.json`. Existing configurations from the previous preview still work. The messages exchanged by the phone and board are unchanged.
-- The guides use one name, LX Device Kit. The first experimental examples remain on their original tag.
+- The guides use one name, LX Device Kit. The first experimental examples are in the repository history.
 
 **Test coverage.** Builds, transfers and sample conversion were checked on a computer. Verify the shipped board and its pinout, light, audio, power-loss recovery and repeated pairing with physical Android and iOS devices. Independent builds remain to be tested. See the [field checklist](docs/TESTING.en.md#field-sheet).
 

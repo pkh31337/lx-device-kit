@@ -16,9 +16,15 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.2.0'
+VERSION = '0.2.1'
 # Only these reviewed demo captures may enter a release.
 SCREENSHOTS = {
+    'docs/screens/ai-key-en.png': '0143ea54a591749966e6c5526480119cfac8c6b35c52d6d83052ec9957238a64',
+    'docs/screens/ai-key-ko.png': '9b23ed24963612ae10a7a120e30a33fad0e3055f5a199b13e2fb66785a89bbbf',
+    'docs/screens/ai-overview-en.png': 'e3b5c30252afcb70142ae16a7cc3d9305c9968cb24517f663a8ab17ee1236ca9',
+    'docs/screens/ai-overview-ko.png': '63754c37c9c390cf1938c5017d2755a105f0cbf0fe841e815feae2ddb040156a',
+    'docs/screens/ai-setup-en.png': 'bf0b3e9c869e18c141e36397cc332067bd9169cd8cd68e8259602ba79751cb4f',
+    'docs/screens/ai-setup-ko.png': '2b6fc8a1e9e2ac72d8eed282748e0601d233d16cd98159d8c672b73339d7939c',
     'docs/screens/coach-en.png': 'e74ba4545e01ceecded6384a9f5cf0d40b5640b5c719e741ee2e9db38e567737',
     'docs/screens/coach-ko.png': '02ea1810ce0d4334e035c5bef96345db6940660ba4e2196573a1874ea130f19c',
     'docs/screens/interpret-en.png': '6f208d2c5e4d22c8f3b1a9295d1076e676b38e0be333e497fdd2221a189216c5',
@@ -35,7 +41,7 @@ SCREENSHOTS = {
 MANDATORY = set(SCREENSHOTS) | {MANIFEST, 'LICENSE', 'README.md', 'kit.py', 'SECURITY.md', 'AGENTS.md', 'CLAUDE.md',
              'THIRD_PARTY.md', 'protocol/profile.json', 'protocol/lx.cddl', '.gitignore', TONE,
              'scripts/distribution.py', 'scripts/trial.py', 'tests/trial_test.py',
-             'dart/pubspec.yaml', 'docs/PORTING.md', 'docs/TESTING.md'}
+             'dart/pubspec.yaml', 'docs/PORTING.md', 'docs/TESTING.md', 'docs/AI.md', 'docs/AI.en.md'}
 NAMES = {'.gitignore', 'LICENSE', MANIFEST, 'dart/pubspec.lock', 'dart/pubspec.yaml',
          'reference/python/requirements.txt', 'examples/esp32s3/main/Kconfig.projbuild'}
 SUFFIXES = {'.c', '.h', '.cpp', '.dart', '.py', '.md', '.svg', '.json', '.csv', '.cddl'}
@@ -128,6 +134,13 @@ def check_links(files):
     for name, data in files.items():
         if not name.endswith('.md'):
             continue
+        # GitHub galleries use explicit column and image widths. Check their
+        # HTML sources against the same approved captures as Markdown links.
+        for tag in re.findall(r'<img\b[^>]*>', data.decode(), re.I):
+            picture = re.fullmatch(r'<img src="([^"]+)" alt="[^"<>]+" width="100%">', tag)
+            target = posixpath.join(posixpath.dirname(name), picture[1]) if picture else ''
+            require(name in ('README.md', 'README.en.md', 'docs/AI.md', 'docs/AI.en.md') and
+                    target in SCREENSHOTS and target in files, 'Unexpected gallery image in ' + name)
         for image, ref in re.findall(r'(!?)\[[^\]\n]*\]\(([^)\n]+)\)', data.decode()):
             error = 'Check link in ' + name + ': ' + ref
             if ref.startswith('https://'):
