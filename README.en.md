@@ -15,15 +15,18 @@ Help me build a push-button recorder with an ESP32-S3-DevKitC-1 v1.1 N16R8
 and an INMP441. I want to hear three seconds of my voice in λx.
 Run the computer steps now, even if I have no board. Guide me one step at a time.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.2.3/AGENTS.md#english
-https://github.com/pkh31337/lx-device-kit/blob/v0.2.3/docs/ESP32.en.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.2.3
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.0/AGENTS.md#english
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.0/docs/ESP32.en.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.3.0
 
-On Windows, start with the Windows section of docs/START.en.md.
-Use the Ubuntu home folder in WSL 2 for the checkout, checks and build.
-Ask before installation, restart or USB sharing. Skip USB setup until I have a board.
+On Windows read docs/ESP32.en.md#native. Skip WSL 2 and Ubuntu.
+After step 1, use ESP-IDF 5.5.6 PowerShell to run python kit.py sample and
+python kit.py build --mode inmp441 --out ../lx-build, then continue at step 3.
+For a stock example on a board also explain docs/ESP32.en.md#browser.
+Only if I request PC pairing instead of a build, use docs/START.en.md#pc.
+Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
-1. Clone only tag v0.2.3 from the public repo at the last link into a new
+1. Clone only tag v0.3.0 from the public repo at the last link into a new
    lx-kit folder. Use another fresh workspace if it exists. Verify the tag
    and commit. Read the first two files locally. Use the included INMP441 example.
 2. Check my OS and tools. Save the path to Python 3.11+ for the kit before
@@ -62,7 +65,7 @@ Ask before installation, restart or USB sharing. Skip USB setup until I have a b
 
 [AI setup](docs/AI.en.md) · You can record and play back your first clip without a key.
 
-[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.3/lx-device-kit-0.2.3.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.3/LX-Device-Kit-Guide.html)
+[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.0/lx-device-kit-0.3.0.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.0/LX-Device-Kit-Guide.html)
 
 <a id="make"></a>
 ## Where can I start?
@@ -70,9 +73,12 @@ Ask before installation, restart or USB sharing. Skip USB setup until I have a b
 | What you have | What you can try |
 | --- | --- |
 | Just a phone | Choose **Try without a device** in λx or [see the app](#app). |
-| A Windows PC | [Listen in your browser](docs/START.en.md#windows) or [try a transfer in Ubuntu](docs/START.en.md#wsl). |
-| A Mac or Linux computer | [Send and receive the test clip](docs/START.en.md) on your computer. |
-| A board and a USB cable | [Start at step 2](docs/ESP32.en.md#install). The mic can wait until step 4. |
+| A Windows PC | [Connect the PC to λx](docs/START.en.md#pc) or [just listen](docs/START.en.md#windows). |
+| Mac or Linux | [Pair a Mac](docs/START.en.md#mac) or [try Linux](docs/FIELD.en.md#linux). |
+| Board and USB cable | [Install from a browser](docs/ESP32.en.md#browser) · [Open installer](https://pkh31337.github.io/lx-device-kit/#en) |
+| I want to change the code | [Build on a PC](docs/ESP32.en.md#native) · [Mac and Linux](docs/ESP32.en.md#install) |
+
+[Full developer checks](docs/START.en.md#wsl) are optional. You can get started without Ubuntu.
 
 ### 1. Match your parts to the picture
 
@@ -87,6 +93,8 @@ The **board** is a tiny computer that runs your recorder. When shopping for ① 
 The program that runs on the board is called **firmware**. A **build** turns the source code into files you can install. [Follow the build instructions](docs/ESP32.en.md#install) or [copy the prompt](#agent).
 
 ![The terminal shows tool checks and a successful test transfer](docs/art/terminal-en.svg)
+
+**First time?** Choose **Button recorder** in the [browser installer](docs/ESP32.en.md#browser). You can play the sample without the mic and skip the terminal checks.
 
 The **terminal** is the window where you type commands. After the checks, run the build and look for `Checked inmp441 example`.
 
@@ -171,4 +179,4 @@ These screens use demo conversations. Live interpretation needs the phone microp
 
 [Port to your board](docs/PORTING.en.md) · [Audio capture](docs/CAPTURE.md) · [Protocol](docs/PROTOCOL.en.md) · [Tests](docs/TESTING.en.md) · [Coding assistants](AGENTS.md#english) · [Dependencies](THIRD_PARTY.md) · [Report an issue](SECURITY.md)
 
-**LX Device Kit 0.2.3**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.3.0**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)

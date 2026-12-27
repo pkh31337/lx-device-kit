@@ -30,7 +30,7 @@ def tone_packets():
 
 
 class Session:
-    def __init__(self, name, revoke, *, caps=1, approve_live=None):
+    def __init__(self, name, revoke, *, caps=1, approve_live=None, clip=None):
         check(caps in (1, 2, 3, 5))
         self.name, self.revoke, self.caps = label(name), revoke, caps
         self.approve_live = approve_live
@@ -41,6 +41,16 @@ class Session:
         self.view = [1, SHA[16:], 1, len(SAMPLE)] if caps & 1 else [0, bytes(16), 1, (1 << 63)-1]
         self.item = [SHA[:16], 0, 1, len(SAMPLE), SHA, 'Sample 01', 1, SHA[16:], 0, 0, 500, 0]
 
+        self.payload = SAMPLE
+        if clip is not None:
+            check(caps == 1)
+            from pc_audio import validate
+            validate(clip)
+            self.payload = clip
+            digest = hashlib.sha256(clip).digest()
+            self.view = [1, SHA[16:], int.from_bytes(digest[:7], 'big') + 2, len(clip)]
+            self.item = [digest[:16], 0, 1, len(clip), digest, 'PC audio', 2,
+                         digest[16:], 0, 0, 0, 1]
         if caps == 5:
             # One finalized synthetic original, fixed nine-digit number.
             # No write, settings, microphone or firmware operations.
@@ -74,7 +84,7 @@ class Session:
             if op == 10:
                 return answer(0, 0, 0, len(SAMPLE), 0, 101, 0, self.caps)
             if op == 20:
-                return answer(0, 'LX Sample', 'Python', '0.2.3', b'', 1, 1, 0, 0, [])
+                return answer(0, 'LX Sample', 'Python', '0.3.0', b'', 1, 1, 0, 0, [])
             if op == 21:
                 return answer(0, 0, 1, bytes(16), 0, 0, self.caps, 0)
             if op == 24:
@@ -106,9 +116,9 @@ class Session:
             if not self.selected or args[:3] != self.item[:3]:
                 return answer(4)
             at, n = args[3:]
-            if at >= len(SAMPLE) or not 0 < n <= LIMITS['read']:
+            if at >= len(self.payload) or not 0 < n <= LIMITS['read']:
                 return answer(5)
-            return answer(0, at, SAMPLE[at:at+n])
+            return answer(0, at, self.payload[at:at+n])
         if op == 3:
             self.selected = False
             return answer(0)

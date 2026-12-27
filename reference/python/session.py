@@ -19,7 +19,7 @@ def pins(board, phone):
     print('PHONE  '+show(phone), flush=True)
 
 
-async def serve(identity, stream, name, deadline, show, approve, fragment=20, *, recorder=False):
+async def serve(identity, stream, name, deadline, show, approve, fragment=20, *, recorder=False, clip=None):
     if not identity.server:
         raise ValueError('need server identity')
     first = identity.pinned() is None
@@ -44,7 +44,7 @@ async def serve(identity, stream, name, deadline, show, approve, fragment=20, *,
             return request
         lifetime = deadline - time.monotonic() if first else 90
         body = await asyncio.wait_for(start(), lifetime)
-        provider = Session(label(name), lambda: identity.forget(tls.peer), caps=5 if recorder else 1)
+        provider = Session(label(name), lambda: identity.forget(tls.peer), caps=5 if recorder else 1, clip=clip)
         while True:
             if identity.pinned() != tls.peer:
                 raise PermissionError('grant ended')

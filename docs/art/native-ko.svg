@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img"><title>Windows에서 직접 만들기</title>
+<rect x="0" y="0" width="1080" height="560" rx="32" fill="#0b0b0e"/>
+<text x="42" y="60" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="34" font-weight="700" fill="white">Windows에서 직접 만들기</text>
+<text x="930" y="58" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="500" fill="#a0a4b0">λx    /  03</text>
+<rect x="38" y="95" width="553" height="395" rx="24" fill="#1a1a20"/>
+<circle cx="70" cy="126" r="6" fill="#797a86"/>
+<circle cx="91" cy="126" r="6" fill="#797a86"/>
+<circle cx="112" cy="126" r="6" fill="#797a86"/>
+<text x="145" y="134" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#babac4">ESP-IDF 5.5.6    /    PowerShell</text>
+<text x="67" y="191" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="27" font-weight="700" fill="white">설치 전에 확인할 세 가지</text>
+<rect x="62" y="216" width="504" height="68" rx="14" fill="#292a32"/>
+<text x="80" y="245" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="21" font-weight="600" fill="white">01    kit.py</text>
+<text x="80" y="270" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="18" font-weight="500" fill="#bec2ce">C:\lx\kit.py</text>
+<rect x="62" y="294" width="504" height="68" rx="14" fill="#292a32"/>
+<text x="80" y="323" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="21" font-weight="600" fill="white">02    Checked inmp441 example</text>
+<text x="80" y="348" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="18" font-weight="500" fill="#bec2ce">lx_starter.bin    +    flash_args</text>
+<rect x="62" y="372" width="504" height="68" rx="14" fill="#195cc6"/>
+<text x="80" y="401" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="21" font-weight="600" fill="white">03    COM7</text>
+<text x="80" y="426" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="18" font-weight="500" fill="#d5e6ff">예시 번호입니다. 내 포트를 쓰세요.</text>
+<circle cx="645" cy="124" r="22" fill="#16375d"/>
+<text x="638" y="133" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="650" fill="#81beff">1</text>
+<text x="686" y="133" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#fcfcfe">폴더 확인</text>
+<text x="686" y="170" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#c4c6d0">압축을 푼 폴더에 kit.py가</text>
+<text x="686" y="199" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#c4c6d0">바로 보여야 합니다.</text>
+<circle cx="645" cy="256" r="22" fill="#16375d"/>
+<text x="638" y="265" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="650" fill="#81beff">2</text>
+<text x="686" y="265" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#fcfcfe">빌드 결과 확인</text>
+<text x="686" y="302" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#c4c6d0">보드가 없어도 컴퓨터에서</text>
+<text x="686" y="331" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#c4c6d0">파일을 만들 수 있습니다.</text>
+<circle cx="645" cy="388" r="22" fill="#16375d"/>
+<text x="638" y="397" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="650" fill="#81beff">3</text>
+<text x="686" y="397" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#fcfcfe">연결 전후 비교</text>
+<text x="686" y="434" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#c4c6d0">USB를 꽂았을 때 생긴</text>
+<text x="686" y="463" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#c4c6d0">번호만 고르세요.</text>
+<text x="45" y="533" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="19" font-weight="500" fill="#9dcaff">단계별 예시   /   WSL 2와 Ubuntu는 선택 사항입니다.</text>
+</svg>

@@ -1,10 +1,12 @@
 # How to test an implementation
 
+For [Windows builds](ESP32.en.md#native) or [PC pairing](START.en.md#pc), skip Ubuntu. On Windows with Python 3.12 install `reference/python/windows.txt` and run `python -m unittest test_desktop test_apple_pipe test_provider` from that folder. Run `node web/test.mjs` from the root for simulated installation checks.
+
 [Start](../README.en.md) · [한국어](TESTING.md) · [Porting](PORTING.en.md) · [Hardware](FIELD.en.md)
 
 Run from the SDK root with normal Python assertions enabled. Avoid `-O` and `PYTHONOPTIMIZE`. Use synthetic audio and disposable test identities. Keep all keys, device identifiers and field observations outside source control.
 
-On Windows, [prepare Ubuntu in WSL 2](START.en.md#windows) and run the commands in Ubuntu.
+Only for the full host checks on Windows, [prepare Ubuntu in WSL 2](START.en.md#windows) and run the commands in Ubuntu.
 
 ## 1. First pass without hardware
 

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img"><title>보드 없이 폰으로 듣기</title>
+<rect x="0" y="0" width="1080" height="560" rx="32" fill="#0b0b0e"/>
+<text x="42" y="60" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="34" font-weight="700" fill="white">보드 없이 폰으로 듣기</text>
+<text x="930" y="58" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="500" fill="#a0a4b0">λx    /  03</text>
+<rect x="38" y="95" width="553" height="395" rx="24" fill="#1a1a20"/>
+<circle cx="70" cy="126" r="6" fill="#797a86"/>
+<circle cx="91" cy="126" r="6" fill="#797a86"/>
+<circle cx="112" cy="126" r="6" fill="#797a86"/>
+<text x="145" y="134" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#babac4">Windows   /   LX Device Kit</text>
+<text x="67" y="191" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="27" font-weight="700" fill="white">이 PC를 λx에 연결</text>
+<rect x="62" y="216" width="504" height="68" rx="14" fill="#292a32"/>
+<text x="80" y="245" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="21" font-weight="600" fill="white">10초 시험음</text>
+<text x="80" y="270" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="18" font-weight="500" fill="#bec2ce">마이크를 켜지 않고 먼저 확인</text>
+<rect x="62" y="294" width="504" height="68" rx="14" fill="#292a32"/>
+<text x="80" y="323" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="21" font-weight="600" fill="white">WAV 파일 선택   ·   내 목소리 3초 녹음</text>
+<text x="80" y="348" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="18" font-weight="500" fill="#bec2ce">선택한 소리 한 건만 공유</text>
+<rect x="62" y="372" width="504" height="68" rx="14" fill="#195cc6"/>
+<text x="80" y="401" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="21" font-weight="600" fill="white">폰에서 찾을 수 있게 열기</text>
+<text x="80" y="426" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="18" font-weight="500" fill="#d5e6ff">블루투스  ·  읽기 전용</text>
+<circle cx="645" cy="124" r="22" fill="#16375d"/>
+<text x="638" y="133" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="650" fill="#81beff">1</text>
+<text x="686" y="133" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#fcfcfe">PC에서 시험음 선택</text>
+<text x="686" y="170" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#c4c6d0">파란 버튼을 눌러 주세요.</text>
+<text x="686" y="199" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#c4c6d0">이제 폰에서 찾을 수 있습니다.</text>
+<circle cx="645" cy="256" r="22" fill="#16375d"/>
+<text x="638" y="265" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="650" fill="#81beff">2</text>
+<text x="686" y="265" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#fcfcfe">λx에서 기기 등록</text>
+<text x="686" y="302" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#c4c6d0">두 지문을 각각 비교하고</text>
+<text x="686" y="331" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#c4c6d0">폰과 PC 순서로 승인합니다.</text>
+<circle cx="645" cy="388" r="22" fill="#16375d"/>
+<text x="638" y="397" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="650" fill="#81beff">3</text>
+<text x="686" y="397" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#fcfcfe">폰으로 가져오기</text>
+<text x="686" y="434" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#c4c6d0">Sample 01을 선택한 뒤</text>
+<text x="686" y="463" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="20" font-weight="500" fill="#c4c6d0">기록에서 재생하세요.</text>
+<text x="45" y="533" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="19" font-weight="500" fill="#9dcaff">단계별 예시   /   90초 안에 연결을 시작하세요. 앱이 다시 연결되면 같은 PC에서 창을 다시 여세요.</text>
+</svg>

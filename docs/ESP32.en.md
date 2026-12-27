@@ -8,7 +8,7 @@
 
 **Get the λx app**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
 
-Use a Windows PC, Mac or Linux computer and a Bluetooth phone. On Windows, [open Ubuntu first](START.en.md#windows). Menu names match the λx 1.23.0 app. If the app is unavailable, you can [try a transfer on your computer](START.en.md) while you wait. Pairing and importing your voice require a compatible app.
+Use a Windows PC, Mac or Linux computer and a Bluetooth phone. Start with the [browser installer](#browser). Menu names match the λx 1.23.0 app. If the app is unavailable, you can [try a transfer on your computer](START.en.md) while you wait. Pairing and importing your voice require a compatible app.
 
 <a id="parts"></a>
 ## 1. Choose the parts
@@ -36,11 +36,51 @@ The links in the first column go to example AliExpress listings. Many sellers of
 <a id="install"></a>
 ## 2. Install the example before attaching the mic
 
-### Tools to install once
+<a id="browser"></a>
+### Easiest route · Install from a browser
 
-**Windows.** Once you have [WSL 2 and the project folder](START.en.md#windows), skip extraction and the Mac block. Start at **Ubuntu** below. Stay in Ubuntu unless a step names PowerShell.
+![Choose the example and select the board’s UART port in your browser](art/browser-en.svg)
 
-In **Releases** on GitHub, download `lx-device-kit-0.2.3.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
+1. Check the label on a spare **ESP32-S3-DevKitC-1 v1.1 N16R8**. Unplug other boards and products. The installer replaces the program. Leave the microphone disconnected for now.
+2. Open the [USB installer](https://pkh31337.github.io/lx-device-kit/#en) in desktop Chrome or Edge. For offline use, [download the installer](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.0/LX-Device-Kit-USB.html) first and open it in the same browser. Use a computer for this step.
+3. Choose **Button recorder** to get both the sample and the microphone feature. **Listen to a sample** is for a board that will only serve the sample. Connect a USB data cable to **UART**.
+4. Check the box only if the board can be overwritten. Select **Choose USB port and install** and pick the port that appeared when you connected the board. If unsure, cancel and check which port disappears when unplugged. Confirm installation after the checks.
+5. Leave USB connected until you see **Verified**. Click **Open console**, choose the same port and press `status`. In [step 3](#connect), press the button matching each command.
+6. After unplugging USB for [wiring](#wiring), reconnect and use **Open console** without reinstalling. Use `meter` and `capture` only with consent. If you picked the sample-only build, switch to Button recorder before wiring.
+
+**No port?** Try a USB data cable and close other serial terminals. Check [USB driver instructions](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/establish-serial-connection.html). Protected boards are unsupported. Physical installation from this page is still pending verification.
+
+<a id="native"></a>
+### Build your changes directly on Windows
+
+![Find the kit folder, check the build result and identify the new COM port](art/native-en.svg)
+
+**First use**　Follow [Espressif’s Windows installer guide](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html). Choose **ESP-IDF 5.5.6** and **ESP32-S3**. Extract the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.0/lx-device-kit-0.3.0.zip) into a fresh folder so you can see `C:\lx\kit.py`. Keep paths short and free of spaces. You can skip WSL 2, Ubuntu and a host C compiler.
+
+**Build without a board**　Open **ESP-IDF 5.5.6 PowerShell** from the Start menu. Run one line at a time.
+
+```powershell
+cd C:\lx
+python kit.py sample
+python kit.py build --mode inmp441 --out C:\lx-build
+```
+
+Look for `Checked inmp441 example` and the four files listed below. Choose another output folder if one already exists. Skip `kit.py check` here. It runs separate host developer tests.
+
+**When your board arrives**　Run `python kit.py ports` before and after connecting the board's UART socket. Use the new port in both lines instead of the example `COM7`.
+
+```powershell
+python kit.py install --mode inmp441 --out C:\lx-install --port COM7
+python kit.py monitor --port COM7
+```
+
+The first line rebuilds and verifies a fresh image. Only type `INSTALL COM7` with the correct number if you want to replace the program on this spare board. Enter alone cancels. After installation, run the second line. When `status` answers, continue to [step 3](#connect). Close the terminal with Ctrl+]. After wiring, check the port again and use monitor only.
+
+### Build on Mac or Linux
+
+**Optional WSL 2 route**　[Set up Ubuntu](START.en.md#windows) and follow the Ubuntu instructions below.
+
+In **Releases** on GitHub, download `lx-device-kit-0.3.0.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
 
 Open a terminal, the window for typing commands on your computer. Run the lines in order, in the same window. Stop at any error before continuing. Skip tools you already have.
 
@@ -101,7 +141,7 @@ Wait for `Checked inmp441 example`. The new `lx-build` folder sits next to `lx-k
 **Check the build folder.** Keep the recorder program `lx_starter.bin`, startup code `bootloader/bootloader.bin` and storage layout `partition_table/partition-table.bin` together in `lx-build`. The file named `flash_args` tells the installer where each one goes. You can get this far with the board unplugged.
 
 <a id="windows-usb"></a>
-### Connect the board to Ubuntu on Windows
+### Connect USB to Ubuntu only if you chose WSL 2
 
 **On a Mac or native Linux, [find the port](#port).** If you have no board yet, you can stop here.
 
@@ -239,7 +279,7 @@ Use your own voice. Explain the exercise to anyone nearby and get consent first.
 ![Check the level, capture a short clip, then import it within five minutes](art/take-en.svg)
 
 1. **Disconnect temporarily.** If you can do so without interrupting other devices, turn Bluetooth off in the phone’s Settings. Keep the pairing. Leave the device in the app.
-2. **Restore power.** Plug USB back into UART. On Windows, [reattach USB](#windows-usb) and check the current port. Run `python -m serial.tools.miniterm "$PORT" 115200` again. If the port changed, [find it again](#install). Send `status`. Check for `mode=0`, `controllers=1` and `serving=0`. Exactly one phone must be enrolled.
+2. **Restore power.** Plug USB back into UART. Only in WSL 2, [reattach USB](#windows-usb) and check the current port. Run `python -m serial.tools.miniterm "$PORT" 115200` again. If the port changed, [find it again](#install). Send `status`. Check for `mode=0`, `controllers=1` and `serving=0`. Exactly one phone must be enrolled.
 3. **Check the level.** Enter `meter`. When the RGB LED turns red, press the button within 15 seconds. Count to three while holding it until the light goes out, about 3 to 4 seconds. Look for changing `LX level` numbers followed by `LX meter done, nothing saved`. The meter discards the samples.
 4. **Record.** Release the button and enter `capture`. Check for red again, then press and hold. Allow about 0.3 seconds for the mic to settle before speaking. Release after the light goes out. Releasing early cancels the take. If the light never turns red, leave the button alone and unplug the board.
 5. **Keep USB connected.** `LX RAM WAV 3 s.` means the board has a three-second clip in temporary memory. Unplugging it or reopening a serial port that resets the board loses the clip.
@@ -263,7 +303,7 @@ Use your own voice. Explain the exercise to anyone nearby and get consent first.
 | Only the sample appears | `meter` discards the audio. Check for the `capture` success message and five-minute window. Reopen the paired board’s file list. |
 
 <a id="usb-help"></a>
-### If the board is missing on Windows
+### If the board is missing in WSL 2
 
 - **Windows.** Look for version 2 in `wsl -l -v` and `Attached` in `usbipd list`. Close any Windows programs using the port.
 - **Ubuntu.** If the port appears but reports `Permission denied`, use `ls -l /dev/ttyUSB0` with the actual path. Only if the device belongs to `dialout` and `id -nG` does not include that group, run `sudo usermod -aG dialout "$USER"`. Save your work, log out of Ubuntu, reopen it and [check USB again](#windows-usb). [Espressif serial guide](https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32s3/get-started/establish-serial-connection.html)

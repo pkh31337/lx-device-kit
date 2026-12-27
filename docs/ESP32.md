@@ -8,7 +8,7 @@
 
 **λx 앱 설치**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
 
-Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하세요. Windows에서는 [Ubuntu 창 열기](START.md#windows)부터 시작합니다. 메뉴 이름은 λx 앱 1.23.0 기준입니다. 앱을 아직 받을 수 없다면 [컴퓨터로 시험음 주고받기](START.md)까지 먼저 해 볼 수 있습니다. 폰에 등록하고 실제 소리를 받아 보는 단계에는 호환 앱이 필요합니다.
+Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하세요. 가장 간단한 [브라우저 설치](#browser)부터 보세요. 메뉴 이름은 λx 앱 1.23.0 기준입니다. 앱을 아직 받을 수 없다면 [컴퓨터로 시험음 주고받기](START.md)까지 먼저 해 볼 수 있습니다. 폰에 등록하고 실제 소리를 받아 보는 단계에는 호환 앱이 필요합니다.
 
 <a id="parts"></a>
 ## 1. 부품 고르기
@@ -36,11 +36,51 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 <a id="install"></a>
 ## 2. 마이크를 달기 전에 보드에 프로그램 넣기
 
-### 처음 한 번만 준비할 도구
+<a id="browser"></a>
+### 가장 쉬운 방법 · 브라우저로 설치
 
-**Windows**　[WSL 2와 실습 폴더](START.md#windows)를 준비했다면 압축 풀기와 Mac 설치는 건너뛰고 아래 **Ubuntu**부터 진행하세요. PowerShell이라고 적힌 부분만 Windows에서 실행하고 나머지는 Ubuntu에서 실행합니다.
+![브라우저에서 예제를 고르고 UART 포트를 선택하는 과정](art/browser-ko.svg)
 
-GitHub의 **Releases**에서 `lx-device-kit-0.2.3.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
+1. **ESP32-S3-DevKitC-1 v1.1 N16R8** 실습 보드인지 확인합니다. 기존 프로그램을 덮어쓰므로 기존 제품과 다른 보드는 빼세요. 배선은 나중에 합니다.
+2. 컴퓨터의 Chrome이나 Edge에서 [USB 설치 화면](https://pkh31337.github.io/lx-device-kit/#ko)을 여세요. 인터넷 없이 사용하려면 [USB 설치 파일](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.0/LX-Device-Kit-USB.html)을 미리 내려받아 같은 브라우저에서 엽니다. 모바일 브라우저에서는 설치할 수 없습니다.
+3. **버튼 녹음기**를 고르면 시험음과 녹음을 모두 쓸 수 있습니다. 마이크를 달지 않고 시험음만 들으려면 **시험음 듣기**를 선택하세요. USB 데이터 선을 보드의 **UART** 단자에 꽂습니다.
+4. 기존 프로그램이 사라져도 되는 보드라면 확인란을 선택하세요. **USB 포트 선택 후 설치**를 누르고 방금 연결한 보드의 포트만 고릅니다. 모르겠으면 취소한 뒤 USB를 뽑았을 때 사라지는 항목을 확인하세요. 보드 검사가 끝나면 마지막으로 설치를 승인합니다.
+5. **설치와 검사가 끝났습니다**가 보일 때까지 선을 빼지 마세요. **보드와 대화 열기**에서 같은 포트를 선택하고 `status`를 누릅니다. 아래 [폰으로 시험음 받기](#connect)에서 명령을 입력하라는 곳마다 같은 이름의 버튼을 누르세요.
+6. USB를 뽑고 [배선](#wiring)을 마쳤다면 다시 연결해 **보드와 대화 열기**만 누릅니다. `meter`와 `capture`는 동의를 받고 버튼 녹음기에서 사용하세요. 시험음 전용을 골랐다면 배선 전에 버튼 녹음기를 설치하세요.
+
+**포트가 안 보이나요?** 충전 전용 선과 데이터 선은 모양이 비슷합니다. 다른 데이터 선으로 바꾸고 다른 터미널을 닫으세요. 필요하면 [USB 드라이버 안내](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/establish-serial-connection.html)를 확인하세요. 보호된 기기에는 설치하지 않습니다. 단자와 모델을 먼저 확인하세요. 이 페이지에서의 실물 설치 검증은 남아 있습니다.
+
+<a id="native"></a>
+### 소스를 바꿨다면 · Windows에서 직접 빌드
+
+![Windows에서 확인할 폴더와 빌드 완료 문구, COM 번호](art/native-ko.svg)
+
+**처음 한 번**　[Espressif 공식 설치 안내](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html)에서 Windows 설치 프로그램을 받아 **ESP-IDF 5.5.6**과 **ESP32-S3**를 선택합니다. [소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.0/lx-device-kit-0.3.0.zip)을 풀고 `C:\lx\kit.py`가 보이게 놓으세요. 빈 폴더를 사용하고 공백이 없는 짧은 경로를 권합니다. WSL 2, Ubuntu와 별도 C 컴파일러는 필요 없습니다.
+
+**보드 없이 프로그램 만들기**　시작 메뉴의 **ESP-IDF 5.5.6 PowerShell**을 엽니다. 아래 명령을 한 줄씩 실행하세요.
+
+```powershell
+cd C:\lx
+python kit.py sample
+python kit.py build --mode inmp441 --out C:\lx-build
+```
+
+`Checked inmp441 example`과 아래의 설치 파일 네 개가 보이면 성공입니다. 이미 출력 폴더가 있다면 새 이름으로 바꿔 실행하세요. `kit.py check`는 개발자용 별도 검사입니다. 이 실습에서는 건너뜁니다.
+
+**보드가 왔을 때**　USB를 꽂기 전과 UART 단자에 꽂은 후에 각각 `python kit.py ports`를 입력합니다. 새로 생긴 번호가 내 포트입니다. 아래의 `COM7`을 두 군데 모두 직접 확인한 번호로 바꾸세요.
+
+```powershell
+python kit.py install --mode inmp441 --out C:\lx-install --port COM7
+python kit.py monitor --port COM7
+```
+
+첫 줄은 새 폴더에 다시 빌드하고 확인합니다. 연결한 보드가 맞고 기존 프로그램을 덮어써도 될 때만 `INSTALL COM7`처럼 해당 번호를 입력하세요. Enter만 누르면 취소합니다. 설치가 끝나면 두 번째 줄로 보드와 대화합니다. `status`가 응답하면 [3단계](#connect)로 가세요. 터미널을 닫을 때는 Ctrl+]를 누릅니다. 배선 후 다시 연결하면 포트 번호를 확인한 뒤 monitor만 실행합니다.
+
+### Mac과 Linux에서 직접 빌드
+
+**WSL 2를 선택한 경우**　[Ubuntu 준비](START.md#windows)를 마치고 아래 Ubuntu부터 진행합니다.
+
+GitHub의 **Releases**에서 `lx-device-kit-0.3.0.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
 
 터미널은 컴퓨터에 명령을 입력하는 창입니다. 아래 명령은 같은 창에서 위부터 한 줄씩 실행하세요. 오류가 나면 다음 줄로 넘어가기 전에 원인을 확인합니다. 도구가 이미 설치돼 있다면 해당 단계는 건너뛰세요.
 
@@ -101,7 +141,7 @@ idf.py --version
 **설치 파일 확인**　`lx-build`에 녹음 프로그램 `lx_starter.bin`, 보드를 시작하는 `bootloader/bootloader.bin`, 저장공간을 나누는 `partition_table/partition-table.bin`이 있어야 합니다. `flash_args`는 이 세 파일을 어디에 쓸지 알려 줍니다. 파일을 따로 옮기지 마세요. 여기까지는 USB를 꽂을 필요가 없습니다.
 
 <a id="windows-usb"></a>
-### Windows에서 USB를 Ubuntu에 연결하기
+### WSL 2를 선택한 경우에만 USB를 Ubuntu에 연결하기
 
 **Mac과 일반 Linux는 [포트 확인](#port)으로 넘어가세요.** 보드 없이 프로그램만 만들었다면 여기서 멈춰도 됩니다.
 
@@ -239,7 +279,7 @@ python -m serial.tools.miniterm "$PORT" 115200
 ![meter로 입력 크기 확인, capture로 녹음, 5분 안에 가져오기](art/take-ko.svg)
 
 1. **폰과의 연결만 잠시 끊습니다.** 다른 블루투스 장치에 영향이 없다면 폰 설정에서 블루투스를 잠시 꺼 두는 방법이 간단합니다. 페어링 해제나 기기 삭제는 누르지 마세요.
-2. **보드를 다시 켭니다.** UART에 USB를 꽂습니다. Windows에서는 [USB를 Ubuntu에 다시 연결](#windows-usb)하고 현재 포트를 확인하세요. 위에서 사용한 `python -m serial.tools.miniterm "$PORT" 115200`을 다시 실행합니다. 포트가 바뀌었다면 [설치 단계](#install)에서처럼 다시 찾으세요. `status`에서 `mode=0`, `controllers=1`, `serving=0`을 확인합니다. 등록된 폰은 한 대여야 합니다.
+2. **보드를 다시 켭니다.** UART에 USB를 꽂습니다. WSL 2 사용자만 [USB를 Ubuntu에 다시 연결](#windows-usb)하고 현재 포트를 확인하세요. 위에서 사용한 `python -m serial.tools.miniterm "$PORT" 115200`을 다시 실행합니다. 포트가 바뀌었다면 [설치 단계](#install)에서처럼 다시 찾으세요. `status`에서 `mode=0`, `controllers=1`, `serving=0`을 확인합니다. 등록된 폰은 한 대여야 합니다.
 3. **입력을 확인합니다.** `meter`를 보내고 RGB 등이 빨갛게 바뀌면 15초 안에 버튼을 누르세요. “하나, 둘, 셋”이라고 말하면서 불이 꺼질 때까지 3초에서 4초 정도 누릅니다. `LX level` 뒤 숫자가 목소리에 따라 달라지고 `LX meter done, nothing saved`가 나오면 성공입니다. 이때는 아무 소리도 저장되지 않습니다.
 4. **녹음합니다.** 버튼을 떼고 `capture`를 보냅니다. 빨간불을 확인한 뒤 다시 누르고 짧게 말합니다. 처음 약 0.3초는 마이크가 준비되기를 기다립니다. 불이 꺼진 뒤 놓으세요. 중간에 손을 떼면 취소됩니다. 빨간불이 들어오지 않으면 버튼을 누르지 말고 전원을 분리하세요.
 5. **보드 전원을 유지합니다.** `LX RAM WAV 3 s.`가 보이면 성공입니다. 마이크가 받은 소리 3초가 보드의 임시 메모리에 남습니다. USB를 빼거나 터미널을 다시 열어 보드를 재시작하면 사라집니다.
@@ -263,7 +303,7 @@ python -m serial.tools.miniterm "$PORT" 115200
 | 시험음만 보임 | `meter`는 저장하지 않습니다. `capture` 완료 문구와 5분 제한을 확인하고 등록한 보드의 파일 목록을 다시 여세요. |
 
 <a id="usb-help"></a>
-### Windows에서 포트가 보이지 않을 때
+### WSL 2에서 포트가 보이지 않을 때
 
 - **Windows**　`wsl -l -v`에서 Ubuntu가 버전 2인지, `usbipd list`에 보드가 `Attached`인지 확인하세요. Windows에서 포트를 쓰는 프로그램을 닫으세요.
 - **Ubuntu**　경로는 보이는데 `Permission denied`가 나오면 `ls -l /dev/ttyUSB0`에 실제 포트 경로를 넣어 확인하세요. 소속 그룹이 `dialout`이고 내 `id -nG`에 그 그룹이 없을 때만 `sudo usermod -aG dialout "$USER"`로 추가합니다. Ubuntu 작업을 저장하고 로그아웃한 뒤 다시 열어 [USB 연결](#windows-usb)부터 확인하세요. [Espressif 포트 안내](https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32s3/get-started/establish-serial-connection.html)

@@ -1,12 +1,14 @@
 # 기능별 검증과 실물 시험
 
+Windows에서 보드에 [직접 설치](ESP32.md#native)하거나 [PC와 연결](START.md#pc)할 때는 Ubuntu를 생략합니다. Windows의 Python 3.12 환경에서 `reference/python/windows.txt`를 설치하고 해당 폴더에서 `python -m unittest test_desktop test_apple_pipe test_provider`를 실행하세요. 웹 설치기는 루트에서 `node web/test.mjs`로 모의 시험합니다.
+
 [English](TESTING.en.md) · [처음으로](../README.md) · [이식](PORTING.md) · [보드 실습](FIELD.md) · [규격](PROTOCOL.md)
 
 아래 명령은 SDK 최상위 폴더에서 실행합니다. 검증에 쓸 데이터는 합성음과 직접 만든 예시입니다. 기기에서 얻은 키, 실제 녹음, 민감한 로그는 결과물로 보관하지 않습니다. 모든 시험은 일반 Python 모드에서 실행하세요. `-O`와 `PYTHONOPTIMIZE`는 일부 검사를 생략합니다.
 
 ## 1. 보드 없이 파일 전송 시험하기
 
-Windows라면 [Ubuntu 준비](START.md#windows)를 먼저 마치고 Ubuntu 창에서 실행하세요. Mac 또는 Linux에서 Python 3.11 이상과 C11 컴파일러를 준비하세요. 별도의 무선 장치나 서비스가 필요 없습니다. 첫 명령이 도구를 찾고 두 번째 명령이 파일과 기기 코드를 시험합니다.
+전체 개발자 검사를 Windows에서 실행할 때만 [Ubuntu 준비](START.md#windows)를 먼저 마치고 Ubuntu 창에서 실행하세요. Mac 또는 Linux에서 Python 3.11 이상과 C11 컴파일러를 준비하세요. 별도의 무선 장치나 서비스가 필요 없습니다. 첫 명령이 도구를 찾고 두 번째 명령이 파일과 기기 코드를 시험합니다.
 
 ```sh
 python3 kit.py doctor

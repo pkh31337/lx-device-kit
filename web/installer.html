@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__SRI__'; base-uri 'none'; form-action 'none'">
+<title>λx · ESP32-S3</title>
+<style>
+*{box-sizing:border-box}body{background:#08080a;color:#f7f7fa;margin:0;font:16px/1.6 Pretendard,"Segoe UI","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:680px;margin:auto;padding:22px 18px 56px}header,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:25px;color:#bbbdc8}strong{color:white;font-size:21px}h1{font-size:clamp(26px,5vw,34px);letter-spacing:-.04em;margin:6px 0}
+h2{font-size:19px;margin:0 0 8px}p{margin:8px 0 15px;color:#bcbcc5}small{font-size:14px;color:#acadb7;display:block}
+section,details{background:#19191d;border-radius:22px;padding:20px;margin:14px 0}
+label{display:flex;align-items:flex-start;gap:10px;padding:11px 0;cursor:pointer}label+label{border-top:1px solid #34343b}
+button{border:0;background:#303037;border-radius:22px;font:inherit;font-weight:600;cursor:pointer;color:white;min-height:42px;padding:7px 16px}
+button:not(:disabled):hover{background:#42424c}button:disabled{opacity:.46;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c8ff}
+button.primary{background:#1365de;width:100%;min-height:50px;margin-top:12px}button.primary:not(:disabled):hover{background:#2375ed}
+input{accent-color:#419dff;height:19px;width:19px;flex:none;margin:3px 0}i{color:#77b6ff;font-style:normal;padding-right:8px}
+#state{color:#93c5ff;margin:12px 0 0;white-space:pre-line}#state.err{color:#ffac97}
+pre{font:14px/1.5 "IBM Plex Mono",Consolas,monospace;overflow:auto;white-space:pre-wrap;word-break:break-all;max-height:270px;padding:12px;background:#09090b;border-radius:12px}
+summary{cursor:pointer}progress{width:100%;accent-color:#419dff}b{font-weight:600}
+#tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#tools button{font-size:14px}
+.en,[lang=en] .ko{display:none}[lang=en] .en{display:inline}
+@media(max-width:420px){section,details{padding:16px}main{padding:16px 12px}header{font-size:14px}}
+</style></head><body><main>
+<header><span><strong>λx</strong>　Device Kit　0.3.0</span><button id="language">English</button></header>
+<h1><span class="ko">녹음기 만들기</span><span class="en">Build a recorder</span></h1>
+<b>ESP32-S3-DevKitC-1 v1.1 · N16R8</b>
+<p><span class="ko">컴퓨터의 Chrome 또는 Edge에서 여세요. 보드의 UART 단자에 USB 데이터 선을 연결하세요. 실습용 보드 전용입니다.</span><span class="en">Open in desktop Chrome or Edge. Connect a USB data cable to UART. Use only a spare practice board.</span></p>
+<section><h2><i>01</i> <span class="ko">설치할 예제</span><span class="en">Choose your example</span></h2>
+<label><input type="radio" name="example" value="basic" checked><span><b class="ko">시험음 듣기</b><b class="en">Listen to a sample</b><small><span class="ko">보드만 연결해 λx에서 10초 소리를 확인합니다.</span><span class="en">Bring a 10-second sample into λx. No microphone required.</span></small></span></label>
+<label><input type="radio" name="example" value="inmp441"><span><b class="ko">버튼 녹음기</b><b class="en">Button recorder</b><small><span class="ko">시험음 포함 · 나중에 INMP441과 버튼을 연결해 3초간 녹음합니다.</span><span class="en">Includes the sample. Add the INMP441 and button later for a 3-second recording.</span></small></span></label>
+</section>
+<section><h2><i>02</i> <span class="ko">보드에 설치</span><span class="en">Install on the board</span></h2>
+<label><input type="checkbox" id="consent"><span class="ko">다른 USB 보드는 뺐습니다. 선택한 N16R8 실습 보드의 부트로더, 파티션 표와 프로그램을 덮어써도 됩니다. 기존 데이터에 접근하지 못할 수 있습니다.</span><span class="en">I've unplugged other boards. I agree to replace the bootloader, partition table and program on this spare N16R8. Existing data may become inaccessible.</span></label>
+<button class="primary" id="flash" disabled><span class="ko">USB 포트 선택 후 설치</span><span class="en">Choose USB port and install</span></button>
+<p role="status" id="state"></p><progress hidden id="progress" max="100"></progress></section>
+<section><h2><i>03</i> <span class="ko">λx와 연결</span><span class="en">Connect to λx</span></h2>
+<p><span class="ko">설치가 끝나면 같은 USB 포트를 다시 선택하세요. 이미 설치했을 때도 여기서 시작합니다.</span><span class="en">After installing, select the same port again. Start here if already installed.</span></p>
+<button id="open"><span class="ko">보드와 대화 열기</span><span class="en">Open console</span></button>
+<button id="close" disabled><span class="ko">닫기</span><span class="en">Close</span></button>
+<div id="panel" hidden><p><span class="ko">pair를 누른 뒤 폰에서 기기를 등록하세요. pins로 두 지문을 비교하고 폰에서 먼저 승인하세요. 일치할 때만 match를 누르세요.</span><span class="en">Press pair, then add a device in λx. Compare both IDs with pins. Approve on the phone first. Use match only if both match.</span></p>
+<pre id="log" tabindex="0"></pre><div id="tools"></div>
+<p><span class="ko">녹음할 때는 주변의 동의를 먼저 받으세요. 배선은 USB를 뺀 상태에서 합니다. meter는 소리 크기 확인, capture는 녹음입니다. 빨간불을 보고 버튼을 3초간 누르세요.</span><span class="en">Ask for consent. Unplug USB before wiring. Use meter to check levels and capture to record. Hold the button for 3 seconds when the red light appears.</span></p></div></section>
+<small><span class="ko">기판 실측 전 실습판입니다. 설치 파일이 포함되어 있습니다. 페이지는 USB 응답을 서버로 보내지 않습니다.</span><span class="en">Lab build pending physical board tests. Images are embedded. USB responses stay local.</span></small>
+<details><summary>Credits · Licenses</summary><pre>__LICENSE__</pre></details>
+</main><script>__SCRIPT__</script></body></html>

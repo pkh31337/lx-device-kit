@@ -4,6 +4,8 @@
 
 이 지침은 이 키트의 소스와 예제에 적용합니다. 첫 목표는 컴퓨터에서 합성음을 온전히 읽는 것입니다. 실제 기기 이름, 인증 정보, 녹음과 식별 가능한 로그는 예제로 쓰지 않습니다.
 
+**Windows는 여기서 시작하세요.** [직접 빌드](docs/ESP32.md#native)에서는 ESP-IDF 5.5.6 PowerShell과 `python kit.py sample`을 쓰고 아래의 Unix 전용 doctor와 check를 건너뜁니다. [웹 설치](docs/ESP32.md#browser)와 [보드 없는 PC](docs/START.md#pc)도 가능합니다. 설치, 포트 선택과 쓰기, 마이크, 폰과 PC의 승인은 사용자에게 맡기세요.
+
 ## 1. 대상을 정하기
 
 1. [시작 안내](README.md)를 읽고 Python 3.11 이상에서 `python3 kit.py doctor`와 `python3 kit.py check`를 실행합니다. 컴퓨터와 C11 컴파일러만으로 시작합니다.
@@ -28,6 +30,8 @@
 
 <a id="english"></a>
 ## Working with LX Device Kit
+
+**Windows:** Use [native build](docs/ESP32.en.md#native), [browser install](docs/ESP32.en.md#browser) or [PC pairing](docs/START.en.md#pc). In ESP-IDF 5.5.6 PowerShell run `python kit.py sample` and skip the Unix-only doctor and check. Leave software installation, port choice, writes, microphone access and approvals to the user.
 
 1. Read [the English guide](README.en.md). Run `python3 kit.py doctor` and `python3 kit.py check` from the SDK root. Confirm 20,935 bytes and 160,000 valid samples.
 2. Start a new workspace with `python3 kit.py new ../my-recorder --name "Desk recorder"`. Inspect it before `python3 kit.py test-project ../my-recorder`. Keep the [storage exercise](docs/PORTING.en.md#practice) on the host.

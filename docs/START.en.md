@@ -2,7 +2,7 @@
 
 The kit runs two programs. One sends a test clip as if it were a recorder. The other receives it as a phone would. No microphone or board is needed.
 
-**On Windows?** [Set up Ubuntu first](#windows), then come back here.
+**Windows**　[Pair without a board](#pc) · [Install in a browser](ESP32.en.md#browser) · [Build locally](ESP32.en.md#native)
 
 <a id="check"></a>
 ## Send and receive the test clip
@@ -24,15 +24,48 @@ Look for `LX Device Kit checks passed`, followed by the name you chose. The chec
 
 [Start](../README.en.md) · [한국어](START.md) · [Use a board](ESP32.en.md) · [Troubleshooting](#help)
 
-You have three ways to start. Stay on one computer to see what a file provider does. Use a Mac and a phone to hear the clip in the app. Move to the [board guide](ESP32.en.md) when you want to connect a button or microphone. On Windows, skip the Mac Bluetooth exercise below.
+You have three ways to start. Stay on one computer to see what a file provider does. Use a Windows PC or Mac and a phone to hear the clip in the app. Move to the [board guide](ESP32.en.md) when you want to connect a button or microphone. On Windows, skip the Mac Bluetooth exercise below.
 
 <a id="windows"></a>
 ## Start on Windows
 
 **Hear the clip now.** Download the **Offline handbook** from the [GitHub home page](../README.en.md) and open the HTML file in your browser. Press ▶ below the “Where can I start?” table on the first page. The ten-second clip needs no board or development tools.
 
+<a id="pc"></a>
+## Use your Windows PC as the recorder
+
+You need a Windows 11 x64 PC and a phone running λx. Your Bluetooth adapter needs **peripheral mode**. This lets the PC announce itself to your phone. A PC that can pair with headphones may still lack this feature. The program checks when you make it visible.
+
+![Choose a sample on Windows, check both IDs and import it in λx](art/desk-en.svg)
+
+### 1. Launch the program
+
+1. Download the **Source ZIP** from the [home page](../README.en.md). Right-click it and select **Extract All**. Open the extracted folder.
+2. If you do not have Python 3.12, get the **Windows installer (64-bit)** from [Python 3.12.10](https://www.python.org/downloads/release/python-31210/). Keep the Python launcher and Tcl/Tk options selected.
+3. Right-click an empty area of the folder containing `Start-PC.cmd` and choose **Open in Terminal**. Run `.\Start-PC.cmd --en`. Double-clicking the file opens the Korean interface.
+4. On first use, press `Y` to download dependencies into a separate environment for your account. Press `N` to cancel. Use the same command next time. If your workplace blocks scripts, check with your administrator.
+
+### 2. Get the sample on your phone
+
+1. Choose **10-second sample → Make visible to phone**. Keep the phone nearby. Start pairing within 90 seconds.
+2. Open **λx → Devices → Add device** and select the PC. Windows may show your computer name. Choose approval on the device.
+3. Compare **DEVICE** with the device ID on your phone and **PHONE** with the phone ID. Check all 64 characters of each. Approve on the phone first, then click **Both fingerprints match · Approve** on the PC within 50 seconds. If either differs, select **Stop and clear clip**.
+4. Allow reading on the phone. Under **Available files**, select **Sample 01**, import it, and play it from Records. You should hear ten seconds of audio. If the session ends, select the same clip on the PC and use the blue button again. Your paired phone can reconnect.
+
+### 3. Try your own clip
+
+- **Choose a WAV file** opens one 16-bit PCM WAV, mono or stereo, up to ten seconds. The PC converts a copy to 16 kHz mono. The phone sees **PC audio** in place of the original filename.
+- **Record my voice for 3 seconds** asks before opening the microphone. Get everyone's consent first. The phone can only read the result after you press the blue button.
+- One phone can read one clip at a time. Stopping or closing the window clears the temporary clip from the PC. Files already imported remain on the phone. To change phones, choose **Forget phone on this PC** and remove the PC on the old phone separately. The Windows account protects your registration.
+
+**Troubleshooting**　Check Bluetooth on both devices. If peripheral mode is unavailable, use the sample player or [install on a board](ESP32.en.md#browser). Check desktop app microphone permission in **Settings → Privacy & security → Microphone**. Automated Windows tests cover the window, registration storage and a simulated connection. Over-the-air transfer from Windows to a physical phone still needs verification.
+
 <a id="wsl"></a>
-**Build it yourself.** Windows can run Linux through **WSL 2**. We use Ubuntu inside WSL 2. These steps target Windows 11. Testing on a physical Windows PC with a board is still pending.
+## Optional developer exercise in Ubuntu
+
+Use Ubuntu to run the host C checks and simulate a full transfer inside your computer. Skip this section for [browser installation](ESP32.en.md#browser), [native Windows builds](ESP32.en.md#native) or [PC pairing](#pc).
+
+**Developer environment.** Windows can run Linux through **WSL 2**. We use Ubuntu inside WSL 2. These steps target Windows 11. Testing on a physical Windows PC with a board is still pending.
 
 | Window | Use it for |
 | --- | --- |

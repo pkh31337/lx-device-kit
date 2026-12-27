@@ -1,6 +1,6 @@
 # 구성 요소와 출처
 
-이 키트의 직접 작성한 소스와 문서, 도해 및 10초 합성 시험음은 [Apache-2.0](LICENSE)으로 제공합니다. [원문](https://www.apache.org/licenses/LICENSE-2.0)과 함께 확인하세요. 키트는 외부 런타임, 플랫폼 도구, 설치 파일, 폰트나 제조사 바이너리를 포함하지 않습니다.
+이 키트의 직접 작성한 소스와 문서, 도해 및 10초 합성 시험음은 [Apache-2.0](LICENSE)으로 제공합니다. [원문](https://www.apache.org/licenses/LICENSE-2.0)과 함께 확인하세요. 소스 ZIP은 외부 런타임, 플랫폼 도구, 설치 파일, 폰트나 제조사 바이너리를 포함하지 않습니다.
 
 `docs/screens/`의 이미지는 λx 앱에서 예시 대화로 만든 화면입니다. 사용자 녹음이나 실제 상담 내용은 들어 있지 않습니다.
 
@@ -20,3 +20,19 @@ The screenshots in `docs/screens/` show the λx app with scripted conversations 
 | 컴퓨터 검증 | 시스템 저장소 API, 오디오 대조 | [OpenSSL](https://www.openssl.org/) 또는 macOS 시스템 라이브러리 · [PyAV](https://pyav.org/) · [FFmpeg](https://ffmpeg.org/legal.html) · [NumPy](https://numpy.org/) |
 
 사용한 표준은 [CBOR](https://www.rfc-editor.org/rfc/rfc8949), [TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446), [Ogg Opus](https://www.rfc-editor.org/rfc/rfc7845)입니다. BLE 특성, 등록 과정과 메시지 의미는 [LX 규격](docs/PROTOCOL.md)에서 정합니다.
+
+## USB 설치 페이지와 PC 실습 · USB installer and desktop exercise
+
+브라우저 설치 파일은 별도로 배포합니다. ESP-IDF 5.5.6으로 만든 두 실습 이미지, [esptool-js](https://github.com/espressif/esptool-js), esp-flasher-stub, pako와 atob-lite를 포함합니다. 페이지 아래의 Credits에서 라이선스를 확인할 수 있습니다. [버전과 무결성 값](web/package-lock.txt), [생성 코드](web/bundle.mjs), [Windows 패키지](reference/python/windows.txt)를 따로 확인할 수 있습니다. Windows 패키지는 사용자 PC에 설치합니다.
+
+The standalone installer embeds both ESP-IDF builds and bundles esptool-js, esp-flasher-stub, pako and atob-lite. See Credits in the installer for notices. The Windows Python packages are installed separately.
+
+**설치 페이지 재현 / Rebuild the installer**　Node 22와 ESP-IDF 5.5.6을 준비합니다. 키트 루트에서 basic과 inmp441을 각각 ../basic과 ../inmp441에 빌드한 뒤 복사한 키트의 web 폴더에서 실행하세요. Use Node 22. Build basic and inmp441 in separate folders beside a disposable copy of the kit. Run from its web folder with IDF_PATH set.
+
+```sh
+cp package-lock.txt package-lock.json
+node -e "require('fs').writeFileSync('package.json',JSON.stringify(require('./package-lock.json').packages['']))"
+npm ci --ignore-scripts --no-audit --no-fund
+node test.mjs
+node bundle.mjs ../../basic ../../inmp441 "$IDF_PATH" ../../LX-Device-Kit-USB.html
+```

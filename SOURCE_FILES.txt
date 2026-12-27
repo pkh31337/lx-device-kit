@@ -7,6 +7,7 @@ README.en.md
 README.md
 SECURITY.md
 SOURCE_FILES.txt
+Start-PC.cmd
 THIRD_PARTY.md
 dart/bin/first_record.dart
 dart/lib/gatt.dart
@@ -59,8 +60,12 @@ docs/TESTING.en.md
 docs/TESTING.md
 docs/art/boot-en.svg
 docs/art/boot-ko.svg
+docs/art/browser-en.svg
+docs/art/browser-ko.svg
 docs/art/cover-en.svg
 docs/art/cover-ko.svg
+docs/art/desk-en.svg
+docs/art/desk-ko.svg
 docs/art/detail-en.svg
 docs/art/detail-ko.svg
 docs/art/files-en.svg
@@ -71,6 +76,8 @@ docs/art/mac-en.svg
 docs/art/mac-ko.svg
 docs/art/map-en.svg
 docs/art/map-ko.svg
+docs/art/native-en.svg
+docs/art/native-ko.svg
 docs/art/pair-en.svg
 docs/art/pair-ko.svg
 docs/art/parts-en.svg
@@ -209,10 +216,13 @@ reference/python/first_owner.py
 reference/python/handoff.py
 reference/python/lxwire.py
 reference/python/macos.py
+reference/python/pc.py
+reference/python/pc_audio.py
 reference/python/reader.py
 reference/python/requirements.txt
 reference/python/session.py
 reference/python/test_apple_pipe.py
+reference/python/test_desktop.py
 reference/python/test_first_owner.py
 reference/python/test_handoff.py
 reference/python/test_link.py
@@ -220,6 +230,9 @@ reference/python/test_macos.py
 reference/python/test_provider.py
 reference/python/tlsio.py
 reference/python/tone.py
+reference/python/win_store.py
+reference/python/windows.txt
+reference/python/windows_ble.py
 scripts/align_provision.py
 scripts/board_check.py
 scripts/bulk.py
@@ -231,6 +244,7 @@ scripts/fixture.py
 scripts/generate.py
 scripts/interop.py
 scripts/media.py
+scripts/native.py
 scripts/project.py
 scripts/recorder_project.py
 scripts/release_pack.py
@@ -263,3 +277,8 @@ tests/unit.c
 tests/volume.c
 tests/wire.c
 vectors/ten-seconds.opus
+web/bundle.mjs
+web/install.js
+web/installer.html
+web/package-lock.txt
+web/test.mjs

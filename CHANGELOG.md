@@ -2,6 +2,10 @@
 
 [한국어 첫 화면](README.md) · [English](#english)
 
+## 0.3.0 · 컴퓨터에서 바로 시작하기
+
+[브라우저로 설치](docs/ESP32.md#browser)하거나 [Windows에서 직접 빌드](docs/ESP32.md#native)할 수 있습니다. 보드가 없다면 [PC에 있는 소리 하나를 폰으로 가져와 보세요](docs/START.md#pc). Windows에서 두 예제 빌드와 PC 창, 등록 저장, 모의 전송을 확인했습니다. 실제 USB 설치와 Windows에서 폰으로 보내는 무선 시험은 남아 있습니다. 앱 통신 규격을 유지했습니다. 기존 기기에 재설치할 필요가 없습니다.
+
 ## 0.2.3 · Windows에서 시작하기
 
 [Windows 안내](docs/START.md#windows)에서 브라우저로 시험음을 들어 보세요. 프로그램을 만들 때는 WSL 2의 Ubuntu를 쓰고, 실제 보드는 [USB 연결 순서](docs/ESP32.md#windows-usb)에 따라 연결합니다. PowerShell과 Ubuntu에서 할 일을 나눴습니다. Windows 실물 시험은 남아 있습니다. 0.2.2의 앱과 기기 연결 방식은 그대로입니다.
@@ -40,6 +44,10 @@
 C 기기, Dart 앱과 독립 Python 예제에서 파일을 읽습니다. 기기가 지원하고 양쪽에서 승인한 범위 안에서 실시간 음성, 상태, 설정, 편집 결과, 사본, Wi-Fi와 서명 업데이트를 추가할 수 있습니다. 소스와 실습 자료, 합성 시험음만 배포합니다. 기존 제품의 설치 파일이나 등록 정보는 포함하지 않습니다.
 
 <a id="english"></a>
+## 0.3.0 · Start from your computer
+
+[Install in a browser](docs/ESP32.en.md#browser), [build on Windows](docs/ESP32.en.md#native), or [send a clip from a PC](docs/START.en.md#pc) without a board. Both builds, the desktop window, registration storage and simulated transfers passed on Windows. Physical USB flashing and over-the-air phone tests on Windows remain open. The protocol is unchanged. Keep your existing app and device installation.
+
 ## 0.2.3 · Start on Windows
 
 [Listen in a browser](docs/START.en.md#windows) or build the example in Ubuntu on WSL 2. The [USB instructions](docs/ESP32.en.md#windows-usb) show which commands to run in PowerShell and which to run in Ubuntu. Testing with a physical Windows PC and board is pending. The app and device protocol are unchanged from 0.2.2.

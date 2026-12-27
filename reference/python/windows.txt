@@ -1,0 +1,9 @@
+# Windows x64. Install in a new Python 3.12 environment.
+cryptography==51.0.1
+pyOpenSSL==26.5.1
+pywin32==311
+sounddevice==0.5.6
+winrt-runtime==4.2.1
+winrt-Windows.Devices.Bluetooth==4!10.0.28000.3231
+winrt-Windows.Devices.Bluetooth.GenericAttributeProfile==4!10.0.28000.3231
+winrt-Windows.Storage.Streams==4!10.0.28000.3231

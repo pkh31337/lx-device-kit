@@ -16,7 +16,7 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.2.3'
+VERSION = '0.3.0'
 # Only these reviewed demo captures may enter a release.
 SCREENSHOTS = {
     'docs/screens/ai-key-en.png': '0143ea54a591749966e6c5526480119cfac8c6b35c52d6d83052ec9957238a64',
@@ -43,7 +43,9 @@ MANDATORY = set(SCREENSHOTS) | {MANIFEST, 'LICENSE', 'README.md', 'kit.py', 'SEC
              'scripts/distribution.py', 'scripts/trial.py', 'tests/trial_test.py',
              'dart/pubspec.yaml', 'docs/PORTING.md', 'docs/TESTING.md', 'docs/AI.md', 'docs/AI.en.md'}
 NAMES = {'.gitignore', 'LICENSE', MANIFEST, 'dart/pubspec.lock', 'dart/pubspec.yaml',
-         'reference/python/requirements.txt', 'examples/esp32s3/main/Kconfig.projbuild'}
+         'reference/python/requirements.txt', 'reference/python/windows.txt',
+         'web/installer.html', 'web/install.js', 'web/package-lock.txt', 'web/bundle.mjs',
+         'web/test.mjs', 'Start-PC.cmd', 'examples/esp32s3/main/Kconfig.projbuild'}
 SUFFIXES = {'.c', '.h', '.cpp', '.dart', '.py', '.md', '.svg', '.json', '.csv', '.cddl'}
 EXTRA = {'CMakeLists.txt', 'sdkconfig.button', 'sdkconfig.live', 'sdkconfig.defaults',
          'sdkconfig.pdm', 'sdkconfig.inmp441', 'sdkconfig.usb', 'sdkconfig.arduino'}

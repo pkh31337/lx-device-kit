@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""LX Device Kit. Run from any directory. No command installs on a board."""
+"""LX Device Kit. Run from any directory. Only install writes a board, after local confirmation."""
 import argparse
 from pathlib import Path
 import os
@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 sys.dont_write_bytecode = True
 import fixture
 import project
+import native
 
 
 def sample(library=None):
@@ -123,7 +124,7 @@ def board(args):
         profiles += ['arduino']
     if args.project and args.mode not in ('basic', 'button'):
         raise ValueError('The generated provider exports one file only')
-    if not shutil.which('idf.py'):
+    if os.name != 'nt' and not shutil.which('idf.py'):
         raise ValueError('Activate the ESP-IDF 5.5.6 environment first')
     src = ROOT / 'examples/esp32s3'
     dest = args.out.absolute()
@@ -131,8 +132,9 @@ def board(args):
         raise ValueError('Use a new build directory. Inputs and artifacts must not overlap.')
     dest.mkdir(mode=0o700, parents=True)
     settings = [src / 'sdkconfig.defaults', *(src / ('sdkconfig.' + item) for item in profiles)]
-    cmd = ['idf.py', '-B', dest, '-DSDKCONFIG=' + str(dest / 'sdkconfig'),
-           '-DSDKCONFIG_DEFAULTS=' + ';'.join(map(str, settings))]
+    entry = native.idf_command() if os.name == 'nt' else ['idf.py']
+    cmd = [*entry, '-B', dest, '-DSDKCONFIG=' + (dest / 'sdkconfig').as_posix(),
+           '-DSDKCONFIG_DEFAULTS=' + ';'.join(item.as_posix() for item in settings)]
     if args.project:
         project.stage(args.project, dest / 'provider')
         cmd += ['-DLX_PROVIDER=' + str(dest / 'provider')]
@@ -142,6 +144,8 @@ def board(args):
                    env=dict(os.environ, IDF_COMPONENT_MANAGER='0'))
     from board_check import verify
     verify(dest, args.mode, bool(args.project))
+    if args.action == 'install':
+        native.install(dest, args.port)
 
 
 def main():
@@ -175,6 +179,13 @@ def main():
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--arduino', type=Path)
     p.add_argument('--project', type=Path)
+    p = sub.add_parser('install', help='Windows only. Fresh build, board checks and explicit INSTALL confirmation.')
+    p.add_argument('--mode', choices=['basic', 'inmp441'], default='inmp441')
+    p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--port', required=True, type=native.port_name)
+    p.set_defaults(project=None, arduino=None)
+    sub.add_parser('monitor', help='Windows serial console, no flash').add_argument('--port', required=True)
+    sub.add_parser('ports', help='List connected serial ports, no flash')
     p = sub.add_parser('trial', help='Create or check a local field sheet. No device access or upload.')
     p.add_argument('file', type=Path)
     mode = p.add_mutually_exclusive_group()
@@ -205,8 +216,14 @@ def main():
         if a.project:
             opts += ['--project', a.project.resolve()]
         run('interop', *opts, *(['--sanitize'] if a.sanitize else []))
-    elif a.action == 'build':
+    elif a.action in ('build', 'install'):
+        if a.action == 'install' and (os.name != 'nt' or not sys.stdin.isatty()):
+            raise ValueError('Install interactively from ESP-IDF PowerShell on Windows.')
         board(a)
+    elif a.action == 'ports':
+        subprocess.run([native.idf_command()[0], '-m', 'serial.tools.list_ports'], check=True)
+    elif a.action == 'monitor':
+        native.console(a.port)
     elif a.action == 'trial':
         import trial
         trial.run(a)

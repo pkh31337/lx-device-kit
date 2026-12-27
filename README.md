@@ -15,15 +15,18 @@ ESP32-S3-DevKitC-1 v1.1 N16R8과 INMP441로 버튼 녹음기를 만들어
 내 목소리 3초를 λx에서 듣고 싶어. 한국어로 한 단계씩 도와줘.
 보드가 아직 없어도 컴퓨터에서 가능한 단계는 지금 직접 실행해 줘.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.2.3/AGENTS.md
-https://github.com/pkh31337/lx-device-kit/blob/v0.2.3/docs/ESP32.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.2.3
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.0/AGENTS.md
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.0/docs/ESP32.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.3.0
 
-Windows라면 먼저 docs/START.md의 Windows 안내를 참고해 줘.
-WSL 2의 Ubuntu 홈 폴더에서 소스를 받고 검사와 빌드를 실행해 줘.
-도구 설치, 재시작, USB 공유는 먼저 물어보고 보드가 없으면 USB 단계는 건너뛰어 줘.
+Windows에서는 docs/ESP32.md#native를 우선 읽어 줘. WSL 2와 Ubuntu는 설치하지 마.
+1번을 마친 뒤 ESP-IDF 5.5.6 PowerShell에서 python kit.py sample을 실행하고
+python kit.py build --mode inmp441 --out ../lx-build로 만든 뒤 3번으로 가 줘.
+보드가 있고 소스를 바꾸지 않을 때는 docs/ESP32.md#browser도 안내해 줘.
+내가 PC 자체를 폰에 연결하려는 경우에만 빌드 대신 docs/START.md#pc를 따라 줘.
+설치, USB 쓰기, 블루투스 공개, 마이크와 등록 승인은 내가 직접 확인할게.
 
-1. 마지막 링크의 공개 저장소에서 태그 v0.2.3만 새 폴더 lx-kit에 받아 줘.
+1. 마지막 링크의 공개 저장소에서 태그 v0.3.0만 새 폴더 lx-kit에 받아 줘.
    같은 이름이 있으면 다른 작업 폴더를 써 줘. 태그와 커밋을 확인하고
    위 두 문서를 내려받은 폴더에서 먼저 읽어 줘. 기존 INMP441 예제를 써 줘.
 2. 운영체제와 도구를 확인해 줘. 키트용 Python 3.11 이상의 경로를 저장하고
@@ -59,7 +62,7 @@ WSL 2의 Ubuntu 홈 폴더에서 소스를 받고 검사와 빌드를 실행해 
 
 [AI 설정 안내](docs/AI.md) · 첫 녹음과 재생은 키 없이 가능합니다.
 
-[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.3/lx-device-kit-0.2.3.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.3/LX-Device-Kit-Guide.html)
+[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.0/lx-device-kit-0.3.0.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.0/LX-Device-Kit-Guide.html)
 
 <a id="make"></a>
 ## 어디서 시작할까요?
@@ -67,9 +70,12 @@ WSL 2의 Ubuntu 홈 폴더에서 소스를 받고 검사와 빌드를 실행해 
 | 지금 가진 것 | 먼저 해 볼 일 |
 | --- | --- |
 | 폰만 있어요 | λx에서 **기기 없이 둘러보기**를 열거나 [앱 화면](#app)을 보세요. |
-| Windows 컴퓨터가 있어요 | [설치 없이 시험음 듣기](docs/START.md#windows) 또는 [Ubuntu에서 파일 전송 시험하기](docs/START.md#wsl) |
-| Mac이나 Linux 컴퓨터가 있어요 | [시험음 주고받기](docs/START.md)로 소리가 잘 전달되는지 확인하세요. |
-| 보드와 USB 선이 있어요 | [2단계](docs/ESP32.md#install)부터 시작하세요. 마이크는 4단계에서 연결합니다. |
+| Windows PC가 있어요 | [PC를 폰에 연결](docs/START.md#pc) · [설치 없이 시험음 듣기](docs/START.md#windows) |
+| Mac이나 Linux 컴퓨터가 있어요 | [Mac을 폰에 연결](docs/START.md#mac) · [Linux 실습](docs/FIELD.md#linux) |
+| 보드와 USB 선이 있어요 | [브라우저로 설치](docs/ESP32.md#browser) · [설치 화면 열기](https://pkh31337.github.io/lx-device-kit/#ko) |
+| 소스를 직접 바꾸고 싶어요 | [직접 빌드](docs/ESP32.md#native) · [Mac과 Linux](docs/ESP32.md#install) |
+
+[전체 개발자 검사](docs/START.md#wsl)는 선택 사항입니다. 첫 실습에는 Ubuntu가 필요 없습니다.
 
 ### 1. 그림과 같은 부품 고르기
 
@@ -80,6 +86,8 @@ WSL 2의 Ubuntu 홈 폴더에서 소스를 받고 검사와 빌드를 실행해 
 [부품별 구매 예시와 필요한 수량 보기](docs/ESP32.md#parts) · USB로 전원을 공급합니다. 배터리와 SD 카드는 필요 없습니다.
 
 ### 2. 마이크 없이 보드부터 켜기
+
+**처음이라면**　[브라우저 설치](docs/ESP32.md#browser)에서 **버튼 녹음기**를 고르세요. 마이크를 연결하기 전에도 시험음을 들을 수 있습니다. 아래의 터미널 검사는 직접 빌드하는 경우에만 필요합니다.
 
 보드에서 돌아가는 프로그램을 **펌웨어**, 컴퓨터에서 설치 파일을 만드는 과정을 **빌드**라고 합니다. [직접 빌드하기](docs/ESP32.md#install) · [에이전트에 맡기기](#agent)
 
@@ -168,4 +176,4 @@ WSL 2의 Ubuntu 홈 폴더에서 소스를 받고 검사와 빌드를 실행해 
 
 [다른 보드에 이식하기](docs/PORTING.md) · [녹음기 설계](docs/RECORDER.md) · [통신 규격](docs/PROTOCOL.md) · [시험 방법](docs/TESTING.md) · [코딩 도구 안내](AGENTS.md) · [외부 구성요소](THIRD_PARTY.md) · [문제 신고](SECURITY.md)
 
-**LX Device Kit 0.2.3**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.3.0**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)
