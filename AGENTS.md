@@ -1,5 +1,7 @@
 # LX Device Kit을 이용한 작업 순서
 
+[연속 녹음과 실시간 AI](docs/LIVE.md)는 기기에서 직접 시작합니다. 등록만으로 마이크를 켜지 마세요.
+
 UNO R3, Raspberry Pi 4B 또는 Arduino 방식 ESP32-S3는 [목소리 실습](docs/BOARDS.md#cost)을 따릅니다. 마지막에 [키 발급과 받아쓰기](docs/AI.md#imported)까지 안내하세요. 키는 사용자가 λx에 직접 입력하며 에이전트가 읽거나 저장하지 않습니다.
 
 첫 보드는 [ESP32-S3와 INMP441 실습](docs/ESP32.md)에서 시작하세요. [ESP32-S3 walkthrough](docs/ESP32.en.md).
@@ -31,6 +33,8 @@ UNO R3, Raspberry Pi 4B 또는 Arduino 방식 ESP32-S3는 [목소리 실습](doc
 - 배포에 필요한 새 파일은 [소스 목록](SOURCE_FILES.txt)에서 한 경로씩 검토합니다. `python3 kit.py audit` 후 별도 폴더에 푼 ZIP에서 예제를 다시 실행합니다. 이 과정은 로컬에서 끝납니다. 사용자 확인 없이 배포하거나 하드웨어의 보호 설정을 바꾸지 않습니다.
 
 <a id="english"></a>
+
+[Live recording](docs/LIVE.en.md) starts locally. Never start a microphone on pairing.
 ## Working with LX Device Kit
 
 For Uno R3, Raspberry Pi 4B and Arduino on ESP32-S3, follow the [voice labs](docs/BOARDS.en.md#cost). Finish with [key setup and transcription](docs/AI.en.md#imported). Leave key entry to the phone owner. Never read or store a key.

@@ -12,16 +12,23 @@ if(LX_PROVIDER)
     set(ASSET "${LX_PROVIDER}/sample.opus")
     set(FILE_ONLY --files-only)
 endif()
+if(NOT "$ENV{LX_CODEC}" STREQUAL "")
+    list(APPEND EXTRA_SRC "studio.c" "${KIT}/lx_live.c" "${KIT}/recorder/ogg_opus.c")
+    list(APPEND EXTRA_REQ esp_audio_codec esp_driver_spi sdmmc fatfs)
+endif()
 idf_component_register(
     SRCS "starter.c" "local.c" "${KIT}/lx_device.c" "${KIT}/lx_secure.c" "${KIT}/lx_access.c"
          "${KIT}/lx_wire.c" "${KIT}/esp/lx_pair.c" "${KIT}/esp/lx_radio.c"
          "${DEVICE_SOURCE}" ${EXTRA_SRC}
-    INCLUDE_DIRS "." "${KIT}/include" "${KIT}/esp" "${TONE}"
+    INCLUDE_DIRS "." "${KIT}/recorder" "${KIT}/include" "${KIT}/esp" "${TONE}"
     PRIV_REQUIRES bootloader_support bt nvs_flash mbedtls esp_timer esp_driver_gpio esp_driver_rmt esp_driver_i2s
         esp_driver_usb_serial_jtag esp_psram ${EXTRA_REQ})
 if(NOT CONFIG_BT_NIMBLE_ENABLED OR NOT CONFIG_MBEDTLS_SSL_PROTO_TLS1_3 OR
    NOT CONFIG_MBEDTLS_SSL_KEEP_PEER_CERTIFICATE OR CONFIG_BT_NIMBLE_NVS_PERSIST)
     message(FATAL_ERROR "Review BLE and TLS settings")
+endif()
+if(LX_CODEC)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE LX_VOICE_EXAMPLE=1)
 endif()
 if(CONFIG_LX_USB_EXERCISE)
     if(CONFIG_LX_BUTTON OR CONFIG_LX_PDM OR CONFIG_LX_INMP441 OR CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE

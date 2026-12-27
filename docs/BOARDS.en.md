@@ -16,11 +16,9 @@
 
 **About the prices**　These examples use complete packs offered on AliExpress for delivery to Korea on 27 December 2026, before welcome discounts. Allow separately for a phone, computer, soldering, Pi setup accessories and API usage. Recheck options and shipping at checkout.
 
-### Why only three seconds?
+### Choose a quick test or a full conversation
 
-Each board example stops after three seconds so you can say “one, two, three” and check the microphone and phone connection right away. The ESP32-S3 holds the clip in memory without a storage card. Import it before turning off the board.
-
-These examples send a file after recording stops. Playback needs no key. You can [transcribe an imported file with AI](AI.en.md#imported) or [use your phone microphone](AI.en.md#phone) for live transcription and interpretation of a longer conversation.
+Say “one, two, three” to check new wiring. For a full conversation, [start and stop at the push of a button](LIVE.en.md). The ESP32-S3 price covers live streaming without a card. [See extra parts for local storage](LIVE.en.md#esp).
 
 ## ESP32-S3
 
@@ -61,9 +59,9 @@ The Pi is the computer. If you have power and Pi OS ready, add an INMP441, a but
 ## Ask Claude Code or Codex
 
 ```text
-https://github.com/pkh31337/lx-device-kit/tree/v0.4.0
+https://github.com/pkh31337/lx-device-kit/tree/v0.5.0
 Read AGENTS.md, then docs/BOARDS.en.md if it exists.
-Use only my board’s instructions in docs/ARDUINO.en.md, docs/RASPBERRY_PI.en.md or docs/ESP32.en.md. For missing pages in 0.4.0 use the matching section of docs/PORTING.en.md.
+Use only my board’s instructions in docs/ARDUINO.en.md, docs/RASPBERRY_PI.en.md or docs/ESP32.en.md. Continue through live recording and interpretation in docs/LIVE.en.md.
 Show the parts and pin table. I will wire the board. Ask before installing anything.
 Use synthetic data for tests. I handle USB writes, microphone, pairing and sharing.
 Help me play my clip in λx, then use docs/AI.en.md to guide me through creating

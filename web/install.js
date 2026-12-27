@@ -125,11 +125,12 @@ $('open').onclick=async()=>{
   }catch{message('포트를 열지 못했습니다. 다른 터미널을 닫고 다시 시도하세요.','Port not opened. Close any other serial console and retry.',true)}
   finally{lock(false)}
 };
-for(const command of ['status','pair','pins','match','reject','meter','capture','clear']){
+for(const command of ['status','pair','pins','match','reject','meter','capture','clear','stream','studio']){
   const btn=document.createElement('button');
   btn.textContent=command;
   btn.onclick=async()=>{
     if(!consolePort||busy)return;
+    if(['stream','studio'].includes(command)&&!confirm(tr(command==='studio'?'카드의 녹음을 승인한 폰에서 읽을 수 있습니다. 계속할까요?':'카드에 원본이 남지 않습니다. 계속할까요?',command==='studio'?'The approved phone can read all kit recordings on the card. Continue?':'Live only. No local original. Continue?')))return;
     if(command==='match'&&!confirm(tr('두 지문이 모두 같고 폰에서 먼저 승인했나요?','Both IDs match and the phone approved first?')))return;
     if(['meter','capture'].includes(command)&&!confirm(tr('마이크 사용에 동의했나요? 빨간불이 켜질 때만 버튼을 누르세요.','Everyone consents? Press the button only while the red light is on.')))return;
     try{

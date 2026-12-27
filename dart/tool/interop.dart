@@ -192,6 +192,34 @@ Future<void> main(List<String> args) async {
     print(
         'ok  mutual TLS, enrollment, both refusals, mismatches and expiration');
     if (python) {
+      await connect((c) async {
+        final status = await c.activity();
+        expect(status.recording && status.frames == 1, 'physical capture');
+        expect((await c.catalog()).recorder && (await c.state()).recording,
+            'recorder report');
+        expect((await c.describe()).controllers == 1, 'one owner');
+        await c.startLive();
+        final id = c.liveCapture!.toList();
+        var n = 1;
+        while (true) {
+          final batch = await c.pull();
+          expect(batch.first == n && batch.missing == 0, 'live sequence');
+          n += batch.packets.length;
+          if (batch.last) break;
+        }
+        await c.stopLive();
+        await c.refresh();
+        final file = (await c.list()).single;
+        expect(
+            n == 102 &&
+                file.frames == n &&
+                file.capture.join(',') == id.join(','),
+            'original matches live');
+        final transfer = LxDownload(files, file);
+        expect(await transfer.receive(c) == n * 320, 'original length');
+        await transfer.discard();
+      }, mode: 'voice', caps: 7, fragment: 185);
+      print('ok  live microphone adapter, late join, linked original');
       for (final mode in ['uno-wav', 'pi-wav']) {
         await connect((c) async {
           final wav = (await c.list()).single;

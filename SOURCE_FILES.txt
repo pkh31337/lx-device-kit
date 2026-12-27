@@ -50,6 +50,8 @@ docs/ESP32.en.md
 docs/ESP32.md
 docs/FIELD.en.md
 docs/FIELD.md
+docs/LIVE.en.md
+docs/LIVE.md
 docs/PAIRING.md
 docs/PORTING.en.md
 docs/PORTING.md
@@ -169,6 +171,9 @@ docs/bench/uno-board.jpg
 docs/bench/uno-detail.jpg
 docs/bench/uno-top.jpg
 docs/bench/usb.jpg
+docs/bench/voice-assembly.jpg
+docs/bench/voice-slot.jpg
+docs/bench/voice-top.jpg
 docs/board.svg
 docs/icons/app.svg
 docs/icons/board.svg
@@ -237,6 +242,7 @@ examples/esp32s3/main/kit_runtime.h
 examples/esp32s3/main/local.c
 examples/esp32s3/main/starter.c
 examples/esp32s3/main/starter.h
+examples/esp32s3/main/studio.c
 examples/esp32s3/partitions.csv
 examples/esp32s3/sdkconfig.arduino
 examples/esp32s3/sdkconfig.button
@@ -320,6 +326,7 @@ reference/python/pc_audio.py
 reference/python/reader.py
 reference/python/requirements.txt
 reference/python/session.py
+reference/python/studio.py
 reference/python/test_apple_pipe.py
 reference/python/test_bench.py
 reference/python/test_desktop.py
@@ -328,8 +335,10 @@ reference/python/test_handoff.py
 reference/python/test_link.py
 reference/python/test_macos.py
 reference/python/test_provider.py
+reference/python/test_studio.py
 reference/python/tlsio.py
 reference/python/tone.py
+reference/python/voice.py
 reference/python/win_store.py
 reference/python/windows.txt
 reference/python/windows_ble.py
@@ -337,6 +346,7 @@ scripts/align_provision.py
 scripts/board_check.py
 scripts/bulk.py
 scripts/capture.py
+scripts/codec.py
 scripts/console.py
 scripts/contract.py
 scripts/distribution.py

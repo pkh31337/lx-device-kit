@@ -1,5 +1,11 @@
 # ESP32-S3로 만드는 첫 녹음기
 
+**[대화를 길게 녹음하고 실시간으로 받아쓰려면 →](LIVE.md#esp)**　아래 3초 녹음은 배선과 연결을 확인할 때 씁니다.
+
+새 버전에서는 같은 버튼 녹음기 프로그램으로 세 가지를 할 수 있습니다. `capture`는 3초 점검, `stream`은 실시간 전송, `studio`는 카드에 원본도 보관합니다.
+
+![microSD · ESP32-S3 · INMP441](bench/voice-assembly.jpg)
+
 [English](ESP32.en.md) · [처음으로](../README.md) · [Claude Code·Codex용 프롬프트](../README.md#agent) · [부품](#parts) · [설치](#install) · [폰 연결](#connect) · [배선](#wiring) · [녹음](#record) · [문제 해결](#help) · [보드 고르기](BOARDS.md#cost)
 
 **먼저 보드만 연결해 보세요.** 마이크를 달기 전에 폰으로 시험음을 받아 놓으면 나중에 소리가 안 들릴 때 어디부터 확인할지 알 수 있습니다. 프로그램은 처음에 한 번만 설치합니다. 선을 다 연결한 뒤에도 같은 프로그램을 씁니다.
@@ -64,7 +70,7 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 이제부터 컴퓨터에 명령을 입력할 필요가 없습니다. **실습용 보드의 기존 프로그램과 데이터가 사라질 수 있습니다.**
 
 1. **ESP32-S3-DevKitC-1 v1.1 N16R8** 실습 보드인지 확인합니다. 기존 프로그램을 덮어쓰므로 기존 제품과 다른 보드는 빼세요. 배선은 나중에 합니다.
-2. 컴퓨터의 Chrome이나 Edge에서 [USB 설치 화면](https://pkh31337.github.io/lx-device-kit/#ko)을 여세요. 인터넷 없이 사용하려면 [USB 설치 파일](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/LX-Device-Kit-USB.html)을 미리 내려받아 같은 브라우저에서 엽니다. 모바일 브라우저에서는 설치할 수 없습니다.
+2. 컴퓨터의 Chrome이나 Edge에서 [USB 설치 화면](https://pkh31337.github.io/lx-device-kit/#ko)을 여세요. 인터넷 없이 사용하려면 [USB 설치 파일](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/LX-Device-Kit-USB.html)을 미리 내려받아 같은 브라우저에서 엽니다. 모바일 브라우저에서는 설치할 수 없습니다.
 
 ![윗부분의 안테나와 아래쪽 UART 단자 위치](art/pins-ko.svg)
 
@@ -103,7 +109,7 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 ![두 지문은 생체 지문이 아니라 화면에서 비교할 코드입니다](art/compare-ko.svg)
 
 5. **폰**에서 **둘 다 일치합니다**를 누릅니다. 보드에서 `status`를 보냈을 때 `mode=3`이면 `match`를 누르세요. 지문 확인 시간은 최대 60초입니다. 시간이 지났다면 지난 창을 닫고 2번부터 다시 시작합니다.
-6. **폰**에서 **기기 연결 → 확인**을 누릅니다. 이 예제는 녹음을 가져오는 기능만 제공합니다. 기기 탭에서 보드 카드를 누르고 **저장공간**으로 들어가세요. **모든 파일과 트랙**이 있다면 그 목록을 엽니다.
+6. **폰**에서 **기기 연결 → 확인**을 누릅니다. 시험음 모드에서는 파일만 가져옵니다. 기기 탭에서 보드 카드를 누르고 **저장공간**으로 들어가세요. **모든 파일과 트랙**이 있다면 그 목록을 엽니다.
 7. `Sample 01`을 골라 **폰으로 가져오기 → 기록 열기**를 누릅니다. 음량을 작게 두고 10초 시험음을 재생합니다. 이 소리는 보드에 미리 들어 있으므로 마이크가 없어도 됩니다.
 
 **시험음이 들리면 여기서 끝내도 됩니다.** 목소리도 녹음하려면 **버튼 녹음기**가 설치되어 있어야 합니다. 시험음 전용을 설치했다면 [2단계](#browser)에서 버튼 녹음기로 바꾸고 연결을 확인한 뒤 진행하세요.
@@ -174,6 +180,8 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 
 **전원을 넣기 전에** 8번 줄에는 3V3와 VDD만, 10번 줄에는 보드 G와 저항 한쪽, L/R, GND가 있는지 확인합니다. **5V는 비워 둡니다.** 마이크의 L/R은 어느 채널로 보낼지 고정하는 핀이고, WS는 보드에서 오는 신호를 받는 핀입니다. 마이크에 난 작은 소리 구멍을 책상이나 테이프로 막지 마세요.
 
+**[대화를 길게 녹음하고 실시간으로 받아쓰려면 →](LIVE.md#esp)**　아래 3초 녹음은 배선과 연결을 확인할 때 씁니다.
+
 <a id="record"></a>
 ## 5. 내 목소리를 녹음하고 폰으로 가져오기
 
@@ -233,7 +241,7 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 
 ![Windows에서 확인할 폴더와 빌드 완료 문구, COM 번호](art/native-ko.svg)
 
-**처음 한 번**　[Espressif 공식 설치 안내](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html)에서 Windows 설치 프로그램을 받아 **ESP-IDF 5.5.6**과 **ESP32-S3**를 선택합니다. [소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip)을 풀고 `C:\lx\kit.py`가 보이게 놓으세요. 빈 폴더를 사용하고 공백이 없는 짧은 경로를 권합니다. WSL 2, Ubuntu와 별도 C 컴파일러는 필요 없습니다.
+**처음 한 번**　[Espressif 공식 설치 안내](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html)에서 Windows 설치 프로그램을 받아 **ESP-IDF 5.5.6**과 **ESP32-S3**를 선택합니다. [소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/lx-device-kit-0.5.0.zip)을 풀고 `C:\lx\kit.py`가 보이게 놓으세요. 빈 폴더를 사용하고 공백이 없는 짧은 경로를 권합니다. WSL 2, Ubuntu와 별도 C 컴파일러는 필요 없습니다.
 
 **보드 없이 프로그램 만들기**　시작 메뉴의 **ESP-IDF 5.5.6 PowerShell**을 엽니다. 아래 명령을 한 줄씩 실행하세요.
 
@@ -259,7 +267,7 @@ python kit.py monitor --port COM7
 
 **WSL 2를 선택한 경우**　[Ubuntu 준비](START.md#wsl)를 마치고 아래 Ubuntu부터 진행합니다.
 
-GitHub의 **Releases**에서 `lx-device-kit-0.4.0.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
+GitHub의 **Releases**에서 `lx-device-kit-0.5.0.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
 
 터미널은 컴퓨터에 명령을 입력하는 창입니다. 아래 명령은 같은 창에서 위부터 한 줄씩 실행하세요. 오류가 나면 다음 줄로 넘어가기 전에 원인을 확인합니다. 도구가 이미 설치돼 있다면 해당 단계는 건너뛰세요.
 
@@ -456,3 +464,6 @@ python kit.py monitor --port COM7
 
 3. [폰 등록](#connect)과 [배선](#wiring)을 마친 뒤 [입력 확인과 녹음](#record)에서 `meter`, `capture` 순으로 진행하세요. 이 보드는 빨간불이 꺼질 때까지 버튼을 계속 누릅니다.
 4. USB와 터미널을 유지하고 5분 안에 **저장공간 → Button test → 폰으로 가져오기**를 선택하세요. 재생 후 [λx에 API 키를 넣고 그 녹음을 받아 적으세요](AI.md#imported).
+
+
+**소스 빌드 참고**　마이크 빌드에서 [Espressif 음성 코덱 2.6.2](https://components.espressif.com/components/espressif/esp_audio_codec/versions/2.6.2)를 받고 지문을 검사합니다. 오프라인에서는 미리 받은 ZIP 경로를 `ESP_AUDIO_CODEC_ZIP`에 설정하세요. ESP32-S3 전용입니다.

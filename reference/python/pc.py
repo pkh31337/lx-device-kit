@@ -86,6 +86,8 @@ class Desktop:
         self.pick = [button(t('10초 시험음', '10-second sample'), lambda: self.set_clip(None)),
                      button(t('WAV 파일 선택', 'Choose a WAV file'), self.file),
                      button(t('내 목소리 3초 녹음', 'Record my voice for 3 seconds'), self.record)]
+        self.pick.append(button(t('연속 녹음과 실시간 AI · 새 창', 'Continuous recording and live AI'),
+                                self.voice))
         self.selected = text('', 11, '#80bdff')
         self.start = button(t('폰에서 찾을 수 있게 열기', 'Make visible to phone'), self.share, True)
         self.state = text(t('휴대폰에서 λx를 열어 주세요.', 'Open λx on your phone.'))
@@ -132,6 +134,12 @@ class Desktop:
         self.selected.config(text=(self.t('선택한 소리', 'Selected') + '   ·   ' +
             (self.t('시험음 10초', 'Sample, 10 s') if data is None else
              'WAV   %.2f s' % ((len(data)-44)/32000))))
+
+    def voice(self):
+        import subprocess
+        if not self.running:
+            subprocess.Popen([sys.executable, '-B', str(Path(__file__).with_name('voice.py')), 'pc'],
+                             creationflags=subprocess.CREATE_NEW_CONSOLE)
 
     def file(self):
         path = filedialog.askopenfilename(filetypes=[('PCM WAV','*.wav')])

@@ -1,6 +1,6 @@
 # LX Device Kit
 
-[한국어](README.md) · [Choose a goal](#make) · [Downloads](#downloads) · [Help](docs/ESP32.en.md#help)
+[한국어](README.md) · [Choose a goal](#make) · [Downloads](#downloads) · [Live recording](docs/LIVE.en.md) · [Help](docs/ESP32.en.md#help)
 
 **λx records conversations on iPhone and Android. AI transcribes or interprets speech in real time and can summarize the recording afterward.** Start with your phone. Use this kit to connect a recorder you build.
 
@@ -27,19 +27,19 @@ Paste the whole block into a new chat. Your agent can build the files before you
 
 ```text
 Help me build a push-button recorder with an ESP32-S3-DevKitC-1 v1.1 N16R8
-and an INMP441. I want to hear three seconds of my voice in λx.
+and an INMP441. I want live transcription and interpretation in λx.
 Run the computer steps now, even if I have no board. Guide me one step at a time.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.4.0/AGENTS.md#english
-https://github.com/pkh31337/lx-device-kit/blob/v0.4.0/docs/ESP32.en.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.4.0
+https://github.com/pkh31337/lx-device-kit/blob/v0.5.0/AGENTS.md#english
+https://github.com/pkh31337/lx-device-kit/blob/v0.5.0/docs/ESP32.en.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.5.0
 
 Ask which board I have. Default to the ESP32-S3 path below. Use docs/ARDUINO.en.md for Uno R3,
 or docs/RASPBERRY_PI.en.md for Pi 4B. Follow just one path.
-If these pages are missing in 0.4.0 use the matching section in docs/PORTING.en.md. Show me the costs and pins.
+Read the matching section of docs/LIVE.en.md. Show me the costs and pins.
 Run builds and synthetic tests. Let me wire and approve all hardware operations.
-Help me import my own 3-second recording into λx and follow docs/AI.en.md#imported
-through transcription. I enter the API key on my phone. Never request or store it.
+After the short test, follow docs/LIVE.en.md through local start and stop, live
+transcription, interpreting and original playback. Explain any storage limits. I enter the API key on my phone. Never request or store it.
 
 For Uno or Pi, clone the source in step 1 and continue in the matching board guide.
 Only ESP32-S3 uses ESP-IDF and steps 2 to 5 below.
@@ -51,7 +51,7 @@ If I only want to pair a computer, skip building and use docs/START.en.md
 #pc for Windows or #mac for Mac. For a phone alone, show README.en.md#app and stop.
 Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
-1. Clone only tag v0.4.0 from the public repo at the last link into a new
+1. Clone only tag v0.5.0 from the public repo at the last link into a new
    lx-kit folder. Use another fresh workspace if it exists. Verify the tag
    and commit. Read AGENTS.md and the selected board guide locally.
 2. Check my OS and tools. Save the path to Python 3.11+ for the kit before
@@ -84,7 +84,7 @@ Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
 <a id="downloads"></a>
 
-[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/LX-Device-Kit-Guide.html)
+[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/lx-device-kit-0.5.0.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/LX-Device-Kit-Guide.html)
 
 <a id="app"></a>
 ## 1. Record on your phone and follow the live transcript
@@ -184,9 +184,13 @@ Follow [Pair your board](docs/ESP32.en.md#connect) and import **Sample 01**. Hea
 <a id="voice"></a>
 ## 4. Record your voice with a mic and button
 
-With any of the three boards, say “one, two, three” and play the **three-second** clip in λx. This quick check tests both your microphone wiring and the phone connection. Playback needs no key.
+**Press once to start and again to stop.** Read along in λx as you speak, or hold a conversation in two languages. You can also use just a computer and a phone.
 
-[Transcribe the recording you imported](docs/AI.en.md#imported). To transcribe or interpret a longer conversation live today, [use the phone microphone](docs/AI.en.md#phone).
+![From left to right, microSD, ESP32-S3, button and INMP441](docs/bench/voice-assembly.jpg)
+
+**[Continuous recording and live AI](docs/LIVE.en.md)** · [Use a computer microphone](docs/LIVE.en.md#pc) · [API key and billing](docs/AI.en.md#billing)
+
+ESP32-S3 can stream without a card. To keep originals on the board, [add a microSD breakout and six leads](docs/LIVE.en.md#esp). Uno saves to a computer. Pi uses its own storage. For new wiring, try the three-second check below first.
 
 [ESP32-S3](docs/ESP32.en.md#wiring) · [Arduino UNO R3](docs/ARDUINO.en.md#wiring) · [Raspberry Pi 4B](docs/RASPBERRY_PI.en.md#wiring)
 
@@ -268,4 +272,4 @@ These screens use demo conversations. Live interpretation needs the phone microp
 
 [Port to your board](docs/PORTING.en.md) · [Audio capture](docs/CAPTURE.md) · [Protocol](docs/PROTOCOL.en.md) · [Tests](docs/TESTING.en.md) · [Coding assistants](AGENTS.md#english) · [Dependencies](THIRD_PARTY.md) · [Report an issue](SECURITY.md)
 
-**LX Device Kit 0.4.0**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.5.0**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)

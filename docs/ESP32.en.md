@@ -1,5 +1,11 @@
 # Build a push-button recorder with an ESP32-S3
 
+**[Record a conversation and follow it live →](LIVE.en.md#esp)**　The short recording below checks wiring and pairing.
+
+The same button recorder supports three modes. Use `capture` for a three-second check, `stream` for live audio, and `studio` to save originals on a card too.
+
+![microSD · ESP32-S3 · INMP441](bench/voice-assembly.jpg)
+
 [한국어](ESP32.md) · [Home](../README.en.md) · [Use Claude Code or Codex](../README.en.md#agent) · [Parts](#parts) · [Install](#install) · [Pair](#connect) · [Wire the mic](#wiring) · [Record](#record) · [Troubleshooting](#help) · [Compare boards](BOARDS.en.md#cost)
 
 **Start with just the board.** Transfer a built-in test tone to your phone first. That way, if your own recording is silent later, you know the Bluetooth connection worked. Install the program once. It can play the sample and read the microphone.
@@ -64,7 +70,7 @@ The photos load from the sellers’ listings. The downloadable guide includes or
 You can follow this path without typing commands. **Installation can replace software and make existing data inaccessible. Use a spare board.**
 
 1. Check the label on a spare **ESP32-S3-DevKitC-1 v1.1 N16R8**. Unplug other boards and products. The installer replaces the program. Leave the microphone disconnected for now.
-2. Open the [USB installer](https://pkh31337.github.io/lx-device-kit/#en) in desktop Chrome or Edge. For offline use, [download the installer](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/LX-Device-Kit-USB.html) first and open it in the same browser. Use a computer for this step.
+2. Open the [USB installer](https://pkh31337.github.io/lx-device-kit/#en) in desktop Chrome or Edge. For offline use, [download the installer](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/LX-Device-Kit-USB.html) first and open it in the same browser. Use a computer for this step.
 
 ![Locate the antenna and the UART connector](art/pins-en.svg)
 
@@ -174,6 +180,8 @@ J1 and J3 label the left and right headers. J1-4 is the fourth pin from the top 
 
 **Before restoring power**, row 8 should contain only 3V3 and VDD. Row 10 should contain G from the board, one resistor lead, L/R and GND. **Leave 5V unused.** L/R fixes the mic to the left channel. WS receives timing pulses from the board. Keep the tiny sound port clear of tape and the desk.
 
+**[Record a conversation and follow it live →](LIVE.en.md#esp)**　The short recording below checks wiring and pairing.
+
 <a id="record"></a>
 ## 5. Record your voice and bring it back to the phone
 
@@ -233,7 +241,7 @@ If you used the browser above, there is no need to reinstall. A **build** create
 
 ![Find the kit folder, check the build result and identify the new COM port](art/native-en.svg)
 
-**First use**　Follow [Espressif’s Windows installer guide](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html). Choose **ESP-IDF 5.5.6** and **ESP32-S3**. Extract the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip) into a fresh folder so you can see `C:\lx\kit.py`. Keep paths short and free of spaces. You can skip WSL 2, Ubuntu and a host C compiler.
+**First use**　Follow [Espressif’s Windows installer guide](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html). Choose **ESP-IDF 5.5.6** and **ESP32-S3**. Extract the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/lx-device-kit-0.5.0.zip) into a fresh folder so you can see `C:\lx\kit.py`. Keep paths short and free of spaces. You can skip WSL 2, Ubuntu and a host C compiler.
 
 **Build without a board**　Open **ESP-IDF 5.5.6 PowerShell** from the Start menu. Run one line at a time.
 
@@ -259,7 +267,7 @@ The first line rebuilds and verifies a fresh image. Only type `INSTALL COM7` wit
 
 **Optional WSL 2 route**　[Set up Ubuntu](START.en.md#wsl) and follow the Ubuntu instructions below.
 
-In **Releases** on GitHub, download `lx-device-kit-0.4.0.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
+In **Releases** on GitHub, download `lx-device-kit-0.5.0.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
 
 Open a terminal, the window for typing commands on your computer. Run the lines in order, in the same window. Stop at any error before continuing. Skip tools you already have.
 
@@ -456,3 +464,6 @@ python kit.py monitor --port COM7
 
 3. [Pair your phone](#connect) and [wire the board](#wiring). [Check input and record](#record) with `meter`, then `capture`. On this board hold the button until the red light goes out.
 4. Keep USB connected and the console open. Within five minutes choose **Storage → Button test → Import**. Play the clip, then [add the API key in λx and transcribe it](AI.en.md#imported).
+
+
+**Source builds** download [Espressif Audio Codec 2.6.2](https://components.espressif.com/components/espressif/esp_audio_codec/versions/2.6.2) for microphone modes and check its digest. For offline builds, set `ESP_AUDIO_CODEC_ZIP` to the downloaded archive. For use with ESP32-S3 only.

@@ -62,7 +62,12 @@ static bool save(void *unused,const uint8_t *table,size_t n) {
 }
 
 static bool provision(uint8_t address[6]) {
-    if (nvs_open("lx_open2",NVS_READWRITE,&kv)!=ESP_OK) return false;
+    const char *store="lx_open2";
+#ifdef LX_VOICE_EXAMPLE
+    extern const char *studio_store(void);
+    store=studio_store();
+#endif
+    if (nvs_open(store,NVS_READWRITE,&kv)!=ESP_OK) return false;
     size_t n=sizeof identity;
     esp_err_t rc=nvs_get_blob(kv,"identity",&identity,&n);
     uint8_t saved[LX_ACCESS_SIZE];

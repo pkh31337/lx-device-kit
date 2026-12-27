@@ -16,9 +16,13 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.4.0'
+VERSION = '0.5.0'
 # Only these reviewed demo captures may enter a release.
 SCREENSHOTS = {
+    'docs/bench/voice-assembly.jpg': '25e9833e209062dbfb7ca8960145ead1e4b3366958bff6926163c01dd7b9400b',
+    'docs/bench/voice-top.jpg': '50d583ea0346fbc22c28bac8fc4d5daa2acfc305021909f78cfbac101056c5fe',
+    'docs/bench/voice-slot.jpg': '24e58ff72cf76c2ec0805d3e94e442b62afa91b5ae667ab2b6457058b17bd7ca',
+
     'docs/bench/uno-board.jpg': 'd019921e6a537915bcc4efb8b54cca0a72e1836e877b3bbc6ac995662dbae248',
     'docs/bench/max4466.jpg': '9b52b9f85e72ee209e7b9321239d6879d2c3b23ba8468c6a615343d67d0a0e44',
     'docs/bench/jumper-mm.jpg': '6cf3924db25d3244283cc664b9e98fc86ccd7b02d97125810ed6de32235e97e5',
@@ -80,7 +84,7 @@ SCREENSHOTS = {
     'docs/screens/transcript-en.png': '1f3ff94c06c25cc2e39ae4410676ec19af01b0d90974da145a1fad73a29e8769',
     'docs/screens/transcript-ko.png': '201190a6597288df5d2db4da3b11fcc7b11ce6f65456d6516f113c18117e0930',
 }
-BOARD_GUIDES = {f'docs/{board}{suffix}.md' for board in ('BOARDS', 'ARDUINO', 'RASPBERRY_PI')
+BOARD_GUIDES = {f'docs/{board}{suffix}.md' for board in ('BOARDS', 'ARDUINO', 'RASPBERRY_PI', 'LIVE')
                 for suffix in ('', '.en')}
 MANDATORY = BOARD_GUIDES | set(SCREENSHOTS) | {MANIFEST, 'LICENSE', 'README.md', 'kit.py', 'SECURITY.md', 'AGENTS.md', 'CLAUDE.md',
              'THIRD_PARTY.md', 'protocol/profile.json', 'protocol/lx.cddl', '.gitignore', TONE,
@@ -246,7 +250,7 @@ def collect(root):
     require(names == sorted(names) and len(names) == len({n.lower() for n in names}) and
             len(names) <= 500 and MANDATORY <= set(names), 'Incomplete, duplicated or unsorted source list')
     files = {name: raw if name == MANIFEST else get_file(root, name) for name in names}
-    require(sum(map(len, files.values())) <= 8 * LIMIT, 'Source bundle too large')
+    require(sum(map(len, files.values())) <= 9 * LIMIT, 'Source bundle too large')
     profile = json.loads(files['protocol/profile.json'])
     require(profile['wire'] == 2 and profile['stage'] == 'release' and profile['version'] == VERSION and
             profile['sample'] == dict(file=TONE, bytes=len(files[TONE]), sha256=digest(files[TONE]),

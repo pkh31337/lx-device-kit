@@ -116,6 +116,8 @@ Tap **Live → Transcribe → Record on phone**. The first time, tap **Continue*
 
 Say “Let's meet Friday at three.” When your words appear, it worked. Tap the red stop button. Open the new item in **Recordings**, select **Transcript**, then tap a sentence to hear it again.
 
+**For a board or computer**, [connect a live recorder and try interpreting](LIVE.en.md#ai).
+
 <a id="imported"></a>
 
 ## Already imported a recording from your device or computer?

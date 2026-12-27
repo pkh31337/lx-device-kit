@@ -132,9 +132,9 @@ async def runloop():
         await asyncio.sleep(0.004)
 
 
-async def connect(delegate, identity, name, show, confirm, recorder, clip=None):
+async def connect(delegate, identity, name, show, confirm, recorder, clip=None, studio=None):
     await asyncio.wait_for(delegate.advertising.wait(), 10)
-    print('Advertising LX Kit. One read-only file. Ctrl-C stops this session.', flush=True)
+    print('LX Voice ready' if studio else 'Advertising LX Kit. One read-only file. Ctrl-C stops this session.', flush=True)
     deadline = time.monotonic() + 90
     if identity.pinned() is None:
         print('Pairing window open for 90 s.', flush=True)
@@ -142,7 +142,7 @@ async def connect(delegate, identity, name, show, confirm, recorder, clip=None):
     await asyncio.wait_for(pipe.ready.wait(), 90)
     if pipe.ended.is_set():
         raise ConnectionError('closed')
-    await serve(identity, pipe, name, deadline, show, confirm, fragment=pipe.limit, recorder=recorder, clip=clip)
+    await serve(identity, pipe, name, deadline, show, confirm, fragment=pipe.limit, recorder=recorder, clip=clip, studio=studio)
     # Core Bluetooth has no callback for each indication. Keep the service
     # alive for CLOSE until the central unsubscribes or the drain period ends.
     try:
@@ -151,7 +151,7 @@ async def connect(delegate, identity, name, show, confirm, recorder, clip=None):
         pass
 
 
-async def peripheral(identity, name, show=pins, confirm=approve, *, recorder=False, clip=None):
+async def peripheral(identity, name, show=pins, confirm=approve, *, recorder=False, clip=None, studio=None):
     delegate = LXDelegate.alloc().init()
     delegate.service = delegate.central = delegate.tx = None
     delegate.advertising = asyncio.Event()
@@ -163,12 +163,12 @@ async def peripheral(identity, name, show=pins, confirm=approve, *, recorder=Fal
     delegate.pipe = Pipe(indicate)
     manager = cb.CBPeripheralManager.alloc().initWithDelegate_queue_options_(
         delegate, None, {cb.CBPeripheralManagerOptionShowPowerAlertKey: False})
-    task = asyncio.create_task(connect(delegate, identity, name, show, confirm, recorder, clip))
+    task = asyncio.create_task(connect(delegate, identity, name, show, confirm, recorder, clip, studio))
     closed = asyncio.create_task(delegate.pipe.ended.wait())
     pumping = asyncio.create_task(runloop())
     try:
         done, _ = await asyncio.wait([pumping, task, closed],
-                                     return_when=asyncio.FIRST_COMPLETED, timeout=180)
+                                     return_when=asyncio.FIRST_COMPLETED, timeout=None if studio is not None else 180)
         if not done:
             raise TimeoutError('session expired')
         if pumping in done:

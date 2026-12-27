@@ -20,7 +20,7 @@ def verify(out, mode, custom=False):
     require(mode in ('basic', 'usb', 'button', 'live', 'pdm', 'inmp441'), 'unknown mode')
     require(not custom or mode in ('basic', 'button'), 'unexpected provider')
     require(desc['target'] == 'esp32s3' and desc['app_bin'] == 'lx_starter.bin'
-            and desc['project_name'] == 'lx_starter' and desc['project_version'] == '0.3.0',
+            and desc['project_name'] == 'lx_starter' and desc['project_version'] == '0.5.0',
             'wrong project, target or release')
     require(cfg.get('CONFIG_IDF_INIT_VERSION') == '"5.5.6"', 'use ESP-IDF v5.5.6')
     require(cfg.get('CONFIG_BT_NIMBLE_MAX_CONNECTIONS') == '1', 'BLE connection count')
@@ -52,7 +52,7 @@ def verify(out, mode, custom=False):
                         (0, 0, 0x10000, 1500 * 1024, b'lx_starter')], 'wrong flash layout')
     image = (out / 'lx_starter.bin').read_bytes()
     require(256 < len(image) <= entries[-1][3] and image[0] == 0xe9 and image[12:14] == b'\t\0'
-            and image[32:36] == b'2T\xcd\xab' and image[48:80].rstrip(b'\0') == b'0.3.0'
+            and image[32:36] == b'2T\xcd\xab' and image[48:80].rstrip(b'\0') == b'0.5.0'
             and image[80:112].rstrip(b'\0') == b'lx_starter', 'unexpected app descriptor')
     require(image[23] == 1 and hashlib.sha256(image[:-32]).digest() == image[-32:],
             'application integrity')
@@ -62,6 +62,8 @@ def verify(out, mode, custom=False):
                 'lx_nimble_end', 'lx_serve', 'lx_file_source' if custom else 'lx_tone_source'}
     forbidden = {'esp_wifi_init', 'nvs_flash_erase', 'esp_ota_begin', 'esp_vfs_fat_sdmmc_mount',
                  'lx_tone_source' if custom else 'lx_file_source'}
+    (required if mic else forbidden).update({'lx_live_begin', 'esp_opus_enc_process',
+                                             'esp_vfs_fat_sdspi_mount', 'ogg_opus_last'})
     if usb:
         forbidden.update({'nvs_flash_init', 'nvs_open', 'nvs_set_blob', 'nvs_commit',
                           'gpio_set_direction', 'gpio_config', 'rmt_new_tx_channel'})

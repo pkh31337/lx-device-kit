@@ -31,8 +31,8 @@ class Pipe:
 
 
 async def test(folder, caps, mode, limit):
-    if (not 1 <= limit <= 512 or caps not in (1, 2, 3, 5)
-            or mode not in ('open', 'closed', 'hidden', 'refuse', 'expire', 'deny-live', 'uno-wav', 'pi-wav')):
+    if (not 1 <= limit <= 512 or caps not in (1, 2, 3, 5, 7)
+            or mode not in ('open', 'closed', 'hidden', 'refuse', 'expire', 'deny-live', 'uno-wav', 'pi-wav', 'voice')):
         raise ValueError('use the local interoperability runner')
     secure(folder, True)
     home = Identity(folder, server=True)
@@ -60,14 +60,36 @@ async def test(folder, caps, mode, limit):
             from bench import uno_wave, pi_wave
             from test_bench import uno_frame, pi_frame
             clip = uno_wave(uno_frame()) if mode == 'uno-wav' else pi_wave(pi_frame())
-        s = Session('My Device', lambda: home.forget(tls.peer), caps=caps, clip=clip,
-                    approve_live=lambda: mode != 'deny-live')
+        if mode == 'voice':
+            import threading
+            from studio import Reader, Studio
+            from test_studio import pulse
+            audio = Studio(folder/'audio', 'PC')
+            s = Reader(audio, 'My Device', lambda: home.forget(tls.peer))
+            ready, resume = threading.Event(), threading.Event()
+            def source():
+                yield pulse()
+                ready.set()
+                if not resume.wait(8):
+                    raise TimeoutError('test subscription')
+                for _ in range(101):
+                    yield pulse()
+            worker = threading.Thread(target=audio.record, args=(source(),), daemon=True)
+            worker.start()
+            assert ready.wait(3)
+        else:
+            s = Session('My Device', lambda: home.forget(tls.peer), caps=caps, clip=clip,
+                        approve_live=lambda: mode != 'deny-live')
         while not s.finished:
             body = initial if count == 0 else await tls.receive()
             if (mode == 'expire' and count >= 2) or home.pinned() != tls.peer:
                 return
             count += 1
             await tls.send(s.handle(body))
+            if mode == 'voice' and s.following and not resume.is_set():
+                resume.set()
+                worker.join(5)
+                assert not worker.is_alive()
     except (SSL.Error, BrokenPipeError, ConnectionError):
         pass  # Deliberate disconnects and refusals are part of this fixture.
     finally:

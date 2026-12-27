@@ -1,5 +1,7 @@
 # Advanced examples and alternative board configurations
 
+**[Record a conversation and follow it live →](LIVE.en.md#esp)**　The short recording below checks wiring and pairing.
+
 **For voice capture**, [choose your board](BOARDS.en.md#cost) then [create a key and transcribe your clip](AI.en.md#imported). Use the tone below for diagnostics.
 
 Start with the [ESP32-S3 and INMP441 walkthrough](ESP32.en.md). This chapter covers a board without a microphone, a separate PDM module and desktop receivers. Do not use the PDM wiring with the INMP441.

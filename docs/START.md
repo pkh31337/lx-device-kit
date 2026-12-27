@@ -1,12 +1,14 @@
 # 보드 없이 컴퓨터와 폰 연결하기
 
+**[대화를 길게 녹음하고 실시간으로 받아쓰려면 →](LIVE.md#pc)**　아래 3초 녹음은 배선과 연결을 확인할 때 씁니다.
+
 [Windows로 연결](#pc) · [Mac으로 연결](#mac) · [문제 해결](#help) · [첫 화면](../README.md#make)
 
 **[Windows](#voice) 또는 [Mac·Linux](#computer-mic)에서 내 목소리를 녹음**해 보세요. 10초 시험음은 연결을 먼저 점검할 때만 씁니다. 마지막에는 [키를 만들고 방금 한 말을 글로 확인](AI.md#imported)합니다.
 
 **폰 준비**　λx를 설치하고 블루투스를 켭니다. 상단에 **둘러보기 중**이 보이면 스위치를 끄고 **끝내기**를 누르세요. 컴퓨터는 폰 옆에 두세요.
 
-**컴퓨터 준비**　[소스 ZIP 받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip)를 누르세요. 필요한 파일이 한 묶음으로 들어 있습니다. 이 파일을 컴퓨터에서 풀어 사용합니다.
+**컴퓨터 준비**　[소스 ZIP 받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/lx-device-kit-0.5.0.zip)를 누르세요. 필요한 파일이 한 묶음으로 들어 있습니다. 이 파일을 컴퓨터에서 풀어 사용합니다.
 
 <a id="windows"></a>
 ## 소리만 먼저 들어 볼까요?
@@ -97,7 +99,7 @@ Mac이 블루투스 녹음기처럼 동작합니다. 읽을 수 있는 파일은
 
 ### 1. 압축을 푼 폴더에서 터미널 열기
 
-1. [소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip)을 두 번 클릭하고, 폴더를 열어 `kit.py`가 있는지 보세요.
+1. [소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/lx-device-kit-0.5.0.zip)을 두 번 클릭하고, 폴더를 열어 `kit.py`가 있는지 보세요.
 2. **Command + 스페이스**를 누르고 **터미널**을 찾아 엽니다. 이 창에 명령을 입력합니다.
 3. `cd`를 입력하고 스페이스를 한 번 누릅니다. Finder에서 `kit.py`가 든 **폴더**를 이 창에 끌어다 놓고 Enter를 누르세요.
 4. `ls kit.py`라고 입력했을 때 `kit.py`가 나오면 준비됐습니다. 아래 명령은 같은 창에 한 줄씩 붙여 넣으세요.

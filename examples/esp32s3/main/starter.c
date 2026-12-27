@@ -20,6 +20,9 @@ static lx_tone tone;
 
 static lx_source src;
 static bool running,shown;
+#if CONFIG_LX_INMP441 || CONFIG_LX_PDM
+static bool studio;
+#endif
 static lx_panel_state seen;
 static atomic_uint live_until;
 static bool failed;
@@ -70,6 +73,8 @@ static void help(void) {
     puts("LX tone = offer the synthetic live signal once, for 30 seconds");
 #endif
 #if CONFIG_LX_PDM || CONFIG_LX_INMP441
+    if(studio) { puts("LX Voice | press GPIO6 to start/stop | reboot to return to bench");return; }
+    else puts("LX studio (microSD) | stream (live only, no card) | hold GPIO6 at boot for studio");
     puts("LX meter | capture | clear (one authorized phone, hold the button, check the red light)");
 #endif
 #if CONFIG_LX_USB_EXERCISE
@@ -80,6 +85,9 @@ static void help(void) {
 static void operate(const char *line) {
     if(failed) return;
     if(!strcmp(line,"help")) { help();return; }
+#if CONFIG_LX_INMP441 || CONFIG_LX_PDM
+    if(studio && studio_busy() && strcmp(line,"status")) {puts("LX stop with GPIO6 first");return;}
+#endif
     if(!running) {
         if(!strcmp(line,"start")) (void)start();
         else puts("LX paused");
@@ -91,6 +99,10 @@ static void operate(const char *line) {
         printf("LX Device Kit mode=%u caps=%lu controllers=%u serving=%u\n",
             (unsigned)p.mode,(unsigned long)src.caps,controllers(),lx_link_serving());
     } else if(!strcmp(line,"pair")) {
+#if CONFIG_LX_INMP441 || CONFIG_LX_PDM
+        if(studio && controllers()) { puts("LX Voice has an owner");return; }
+        if(studio) puts("LX approval allows this phone to read recordings and follow live audio.");
+#endif
         shown=false;
         puts(!local_busy() && lx_link_open(src.caps)?"LX pair 120s":"LX busy");
     } else if(!strcmp(line,"pins")) {
@@ -131,8 +143,18 @@ static void operate(const char *line) {
         else { live_until=(uint32_t)kit_millis()+30000u;puts("LX tone ready"); }
 #endif
 #if CONFIG_LX_PDM || CONFIG_LX_INMP441
+    } else if(!strcmp(line,"studio") || !strcmp(line,"stream")) {
+        if(studio || p.mode!=LX_IDLE || local_busy() || lx_link_serving()) {
+            puts("LX disconnect first or restart");return;
+        }
+        if(!pause_link()) return;
+        studio=true;
+        if(!studio_init(&src,!strcmp(line,"studio"))) {
+            failed=true;puts("LX check FAT32 card and wiring. No format. Restart.");return;
+        }
+        if(start()) help();
     } else if(!strcmp(line,"meter") || !strcmp(line,"capture")) {
-        if(p.mode!=LX_IDLE || controllers()!=1 || lx_link_serving() || local_busy()) {
+        if(studio || p.mode!=LX_IDLE || controllers()!=1 || lx_link_serving() || local_busy()) {
             puts("LX use one paired phone, disconnect, clear any test file");
             return;
         }
@@ -166,6 +188,14 @@ void lx_starter_setup(void) {
     src=lx_tone_source(&tone,CONFIG_LX_DEMO_NAME,caps);
 #endif
     local_add_file(&src);
+#if CONFIG_LX_INMP441 || CONFIG_LX_PDM
+    if(local_boot_voice()) {
+        studio=true;
+        if(!studio_init(&src,true)) {
+            failed=true;puts("LX check FAT32 card and wiring. No format. Restart.");return;
+        }
+    }
+#endif
     if(start()) help();
 }
 
@@ -188,6 +218,11 @@ void lx_starter_loop(void) {
         }
         local_expire();
         if(local_busy() && controllers()!=1) local_clear();
+#if CONFIG_LX_INMP441 || CONFIG_LX_PDM
+        if(studio) {
+            if(local_pressed() && (studio_busy() || p.mode==LX_IDLE || p.mode==LX_CONNECTED)) studio_toggle();
+        } else
+#endif
         if(!local_busy() && local_pressed() && p.mode==LX_IDLE) operate("pair");
     }
     char block[64];size_t n=lx_console_poll(block,sizeof block);

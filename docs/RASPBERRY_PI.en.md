@@ -1,5 +1,7 @@
 # Build a recorder with Raspberry Pi 4B
 
+**[Record a conversation and follow it live →](LIVE.en.md#pi)**　The short recording below checks wiring and pairing.
+
 [한국어](RASPBERRY_PI.md) · [Compare boards](BOARDS.en.md#cost) · [Parts](#parts) · [Setup](#setup) · [Wiring](#wiring) · [Record](#record) · [Import](#listen) · [Help](#solve)
 
 <a id="pi"></a>
@@ -97,6 +99,8 @@ Face the large USB ports down. Locate the two rows along the right edge. **Pin 1
 Holes a through e in each numbered row are connected. Place each jumper socket on a header pin and its pointed end in the breadboard. Insert a **100 kΩ resistor between c10 and c14**. Never bridge these holes with a wire. Grounding L/R selects the left channel. [Pi header](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html) · [Mic data sheet](https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf)
 
 ![Button, resistor, GND and L/R connections](art/detail-en.svg)
+
+**[Record a conversation and follow it live →](LIVE.en.md#pi)**　The short recording below checks wiring and pairing.
 
 <a id="record"></a>
 ## 5. Find the input and record

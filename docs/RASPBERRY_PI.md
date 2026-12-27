@@ -1,5 +1,7 @@
 # Raspberry Pi 4B 녹음기 만들기
 
+**[대화를 길게 녹음하고 실시간으로 받아쓰려면 →](LIVE.md#pi)**　아래 3초 녹음은 배선과 연결을 확인할 때 씁니다.
+
 [English](RASPBERRY_PI.en.md) · [보드 고르기](BOARDS.md#cost) · [부품](#parts) · [준비](#setup) · [배선](#wiring) · [녹음](#record) · [폰으로 가져오기](#listen) · [문제 해결](#solve)
 
 <a id="pi"></a>
@@ -97,6 +99,8 @@ dtoverlay=adau7002-simple
 빵판은 한 줄에서 a부터 e까지 이어집니다. 구멍 쪽을 기판 핀에, 뾰족한 쪽을 빵판에 꽂습니다. **100 kΩ 저항은 c10과 c14**에 걸칩니다. 전선으로 대신하지 마세요. L/R을 GND에 연결하면 왼쪽 소리만 받습니다. [Pi 핀 안내](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html) · [마이크 자료](https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf)
 
 ![버튼과 저항, GND와 L/R을 한 줄에 꽂은 확대 그림](art/detail-ko.svg)
+
+**[대화를 길게 녹음하고 실시간으로 받아쓰려면 →](LIVE.md#pi)**　아래 3초 녹음은 배선과 연결을 확인할 때 씁니다.
 
 <a id="record"></a>
 ## 5. 마이크 번호를 찾고 녹음하기

@@ -5,3 +5,4 @@ cbor2==6.3.0
 dbus-next==0.2.3
 bleak==3.1.0
 pyobjc-framework-CoreBluetooth==13.1; sys_platform == "darwin"
+av==19.1.0

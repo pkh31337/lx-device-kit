@@ -106,6 +106,69 @@ void local_expire(void) { enter();if(wav && kit_millis()>=expires) wipe();leave(
 static void put32(uint8_t *p,unsigned n) {
     for(unsigned i=0;i<4;i++) p[i]=(uint8_t)(n>>(8*i));
 }
+bool local_boot_voice(void) {
+    if(gpio_get_level(BUTTON)) return false;
+    wait_ms(500);
+    return !gpio_get_level(BUTTON);
+}
+static atomic_bool overrun;
+static bool dropped(i2s_chan_handle_t channel,i2s_event_data_t *e,void *ctx) {
+    overrun=true;
+    return false;
+}
+bool local_audio(bool (*consume)(void *,int16_t *),void *ctx,atomic_bool *stop) {
+    i2s_chan_handle_t channel=NULL;
+    i2s_chan_config_t common=I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0,I2S_ROLE_MASTER);
+    common.dma_frame_num=BLOCK;
+    common.dma_desc_num=12;
+    if(i2s_new_channel(&common,NULL,&channel)!=ESP_OK) return false;
+    bool ok=false;
+    overrun=false;
+    i2s_event_callbacks_t callbacks={.on_recv_q_ovf=dropped};
+    if(i2s_channel_register_event_callback(channel,&callbacks,NULL)!=ESP_OK) goto done;
+#if CONFIG_LX_INMP441
+    // Philips I2S, 64 SCK pulses per frame. L/R is tied low.
+    i2s_std_config_t config={
+        .clk_cfg=I2S_STD_CLK_DEFAULT_CONFIG(16000),
+        .slot_cfg=I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_32BIT,I2S_SLOT_MODE_STEREO),
+        .gpio_cfg={.mclk=I2S_GPIO_UNUSED,.bclk=GPIO_NUM_4,.ws=GPIO_NUM_7,
+                   .dout=I2S_GPIO_UNUSED,.din=GPIO_NUM_5}
+    };
+    if(i2s_channel_init_std_mode(channel,&config)!=ESP_OK ||
+       i2s_channel_enable(channel)!=ESP_OK) goto done;
+    uint32_t slots[2*BLOCK];
+    unsigned warmup=15; // 300 ms at 16 kHz covers the initial 2^18 clocks.
+#else
+    i2s_pdm_rx_config_t config={
+        .clk_cfg=I2S_PDM_RX_CLK_DEFAULT_CONFIG(16000),
+        .slot_cfg=I2S_PDM_RX_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_16BIT,I2S_SLOT_MODE_MONO),
+        .gpio_cfg={.clk=GPIO_NUM_4,.din=GPIO_NUM_5}
+    };
+    config.clk_cfg.dn_sample_mode=I2S_PDM_DSR_16S;
+    config.slot_cfg.slot_mask=I2S_PDM_SLOT_LEFT;
+    if(i2s_channel_init_pdm_rx_mode(channel,&config)!=ESP_OK ||
+       i2s_channel_enable(channel)!=ESP_OK) goto done;
+#endif
+    int16_t samples[BLOCK];
+    while(!*stop && !overrun) {
+        size_t got=0;
+#if CONFIG_LX_INMP441
+        if(i2s_channel_read(channel,slots,sizeof(slots),&got,300)!=ESP_OK || got!=sizeof(slots)) break;
+        if(warmup) { warmup--;continue; }
+        lx_inmp441_left(slots,samples,BLOCK);
+#else
+        if(i2s_channel_read(channel,samples,sizeof(samples),&got,300)!=ESP_OK || got!=sizeof(samples)) break;
+#endif
+        if(!consume(ctx,samples)) goto disable;
+    }
+    ok=*stop && !overrun;
+disable:
+    i2s_channel_disable(channel);
+    mbedtls_platform_zeroize(samples,sizeof samples);
+done:
+    i2s_del_channel(channel);
+    return ok;
+}
 static bool capture(i2s_chan_handle_t channel,bool keep) {
 #if CONFIG_LX_INMP441
     // Philips I2S, 64 SCK pulses per frame. L/R is tied low.

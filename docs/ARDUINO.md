@@ -1,5 +1,7 @@
 # Arduino UNO R3 녹음기 만들기
 
+**[대화를 길게 녹음하고 실시간으로 받아쓰려면 →](LIVE.md#uno)**　아래 3초 녹음은 배선과 연결을 확인할 때 씁니다.
+
 [English](ARDUINO.en.md) · [보드 고르기](BOARDS.md#cost) · [부품](#parts) · [준비](#setup) · [배선](#wiring) · [녹음](#record) · [폰으로 가져오기](#listen) · [문제 해결](#solve)
 
 <a id="uno"></a>
@@ -86,6 +88,8 @@ python3.12 -m venv ../lx-uno
 python -m pip install -r reference/python/requirements.txt pyserial==3.5
 python -m serial.tools.list_ports
 ```
+
+**[대화를 길게 녹음하고 실시간으로 받아쓰려면 →](LIVE.md#uno)**　아래 3초 녹음은 배선과 연결을 확인할 때 씁니다.
 
 <a id="record"></a>
 ## 5. 녹음하고 보내기

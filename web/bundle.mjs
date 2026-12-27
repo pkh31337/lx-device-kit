@@ -30,6 +30,7 @@ for(const [mode,folder] of [['basic',basic],['inmp441',button]]){
 }
 const notice=['LX Device Kit · Apache-2.0. ESP32-S3 practice builds only. Built with ESP-IDF v5.5.6.',
   'Installer bundles esptool-js and esp-flasher-stub, pako and atob-lite. Source code available with the same release.'];
+notice.push(bin(button,'esp_audio_codec/LICENSE').toString());
 for(const item of ['esptool-js/LICENSE','esp-flasher-stub/LICENSE-MIT','atob-lite/LICENSE.md','pako/LICENSE']){
   notice.push(item,bin('node_modules',item).toString());
 }

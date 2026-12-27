@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""One-user file-only port. All media requests are inside TLS.
+"""One-user file or recorder port. All media requests are inside TLS.
 Button/terminal approval belongs to the transport owner.
 """
 import asyncio
@@ -19,13 +19,14 @@ def pins(board, phone):
     print('PHONE  '+show(phone), flush=True)
 
 
-async def serve(identity, stream, name, deadline, show, approve, fragment=20, *, recorder=False, clip=None):
+async def serve(identity, stream, name, deadline, show, approve, fragment=20, *, recorder=False, clip=None, studio=None):
     if not identity.server:
         raise ValueError('need server identity')
     first = identity.pinned() is None
     if first and time.monotonic() >= deadline:
         raise PermissionError('pairing closed')
     tls = Channel(identity, stream, enrollment=first, limit=fragment)
+    provider = None
     try:
         async def start():
             await tls.handshake()
@@ -44,7 +45,11 @@ async def serve(identity, stream, name, deadline, show, approve, fragment=20, *,
             return request
         lifetime = deadline - time.monotonic() if first else 90
         body = await asyncio.wait_for(start(), lifetime)
-        provider = Session(label(name), lambda: identity.forget(tls.peer), caps=5 if recorder else 1, clip=clip)
+        if studio is not None:
+            from studio import Reader as VoiceReader
+            provider = VoiceReader(studio, name, lambda: identity.forget(tls.peer))
+        else:
+            provider = Session(label(name), lambda: identity.forget(tls.peer), caps=5 if recorder else 1, clip=clip)
         while True:
             if identity.pinned() != tls.peer:
                 raise PermissionError('grant ended')
@@ -54,6 +59,8 @@ async def serve(identity, stream, name, deadline, show, approve, fragment=20, *,
                 return
             body = await tls.receive()
     finally:
+        if studio is not None and provider is not None:
+            provider.reset()
         await tls.close()
 
 

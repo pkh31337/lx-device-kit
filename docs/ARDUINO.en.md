@@ -1,5 +1,7 @@
 # Build a recorder with Arduino UNO R3
 
+**[Record a conversation and follow it live →](LIVE.en.md#uno)**　The short recording below checks wiring and pairing.
+
 [한국어](ARDUINO.md) · [Compare boards](BOARDS.en.md#cost) · [Parts](#parts) · [Setup](#setup) · [Wiring](#wiring) · [Record](#record) · [Import](#listen) · [Help](#solve)
 
 <a id="uno"></a>
@@ -86,6 +88,8 @@ python3.12 -m venv ../lx-uno
 python -m pip install -r reference/python/requirements.txt pyserial==3.5
 python -m serial.tools.list_ports
 ```
+
+**[Record a conversation and follow it live →](LIVE.en.md#uno)**　The short recording below checks wiring and pairing.
 
 <a id="record"></a>
 ## 5. Record and send

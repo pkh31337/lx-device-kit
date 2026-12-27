@@ -1,6 +1,6 @@
 # LX Device Kit
 
-[English](README.en.md) · [처음 시작하기](#make) · [파일 받기](#downloads) · [도움말](docs/ESP32.md#help)
+[English](README.en.md) · [처음 시작하기](#make) · [파일 받기](#downloads) · [연속 녹음](docs/LIVE.md) · [도움말](docs/ESP32.md#help)
 
 **λx는 대화를 녹음하면서 AI로 실시간 받아쓰기와 통역을 하고, 녹음이 끝나면 내용을 요약해 주는 앱입니다.** 폰으로 바로 녹음할 수 있어요. 직접 만든 녹음기를 연결할 때 이 키트를 쓰세요.
 
@@ -27,18 +27,19 @@
 
 ```text
 ESP32-S3-DevKitC-1 v1.1 N16R8과 INMP441로 버튼 녹음기를 만들어
-내 목소리 3초를 λx에서 듣고 싶어. 한국어로 한 단계씩 도와줘.
+직접 만든 녹음기로 λx에서 실시간 받아쓰기와 통역을 해 보고 싶어. 한국어로 한 단계씩 도와줘.
 보드가 아직 없어도 컴퓨터에서 가능한 단계는 지금 직접 실행해 줘.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.4.0/AGENTS.md
-https://github.com/pkh31337/lx-device-kit/blob/v0.4.0/docs/ESP32.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.4.0
+https://github.com/pkh31337/lx-device-kit/blob/v0.5.0/AGENTS.md
+https://github.com/pkh31337/lx-device-kit/blob/v0.5.0/docs/ESP32.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.5.0
 
 내가 가진 보드를 확인해 줘. ESP32-S3이면 아래 기본 경로를, UNO R3라면 docs/ARDUINO.md를,
 Raspberry Pi 4B라면 docs/RASPBERRY_PI.md를 따라 줘. 한 가지 경로만 안내해 줘.
-이 파일이 없는 0.4.0에서는 docs/PORTING.md에서 보드 이름을 찾아 줘. 부품값과 핀 표를 보여 줘.
+docs/LIVE.md에서 내 보드의 연속 녹음 방법까지 읽어 줘. 부품값과 핀 표를 보여 줘.
 코드와 모의 시험은 네가, 조립과 실행 승인은 내가 할게. 시험음에서 끝내지 말고
-내 목소리 3초를 λx로 가져와 듣고 docs/AI.md#imported에서 받아쓰기까지 안내해 줘.
+3초 점검 후 docs/LIVE.md에 따라 버튼으로 시작과 정지, 실시간 받아쓰기와 통역,
+원본 확인까지 안내해 줘. SD 카드가 없으면 보드에 파일이 남지 않는다고 알려 줘.
 API 키는 내가 폰에 입력해. 어디에도 요청하거나 저장하지 마.
 
 UNO와 Pi는 아래 1번에서 소스를 받은 뒤 해당 보드 설명서로 넘어가 줘.
@@ -51,7 +52,7 @@ python kit.py build --mode inmp441 --out ../lx-build로 만든 뒤 3번으로 �
 Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈춰 줘.
 설치, USB 쓰기, 블루투스 공개, 마이크와 등록 승인은 내가 직접 확인할게.
 
-1. 마지막 링크의 공개 저장소에서 태그 v0.4.0만 새 폴더 lx-kit에 받아 줘.
+1. 마지막 링크의 공개 저장소에서 태그 v0.5.0만 새 폴더 lx-kit에 받아 줘.
    같은 이름이 있으면 다른 작업 폴더를 써 줘. 태그와 커밋을 확인하고
    AGENTS.md와 내 보드의 설명서를 내려받은 폴더에서 먼저 읽어 줘.
 2. 운영체제와 도구를 확인해 줘. 키트용 Python 3.11 이상의 경로를 저장하고
@@ -81,7 +82,7 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 
 <a id="downloads"></a>
 
-[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/LX-Device-Kit-Guide.html)
+[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/lx-device-kit-0.5.0.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/LX-Device-Kit-Guide.html)
 
 <a id="app"></a>
 ## 1. 내 폰으로 녹음하고 실시간으로 받아써 보세요
@@ -181,9 +182,13 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 <a id="voice"></a>
 ## 4. 마이크와 버튼으로 내 목소리 녹음하기
 
-세 보드 모두 **3초** 동안 “하나, 둘, 셋”을 말하고 λx에서 재생해 봅니다. 짧은 녹음으로 마이크 배선과 폰 연결을 한 번에 확인할 수 있어요. 재생까지는 키가 필요 없습니다.
+**한 번 눌러 시작하고 다시 눌러 끝내세요.** λx에서 말하는 대로 글을 보거나 두 언어로 대화할 수 있습니다. 컴퓨터만 있어도 해 볼 수 있어요.
 
-보드로 녹음했다면 [가져온 소리를 글로 바꿔 보세요](docs/AI.md#imported). 지금 긴 대화를 실시간으로 받아쓰거나 통역하려면 [폰 마이크로 시작하세요](docs/AI.md#phone).
+![왼쪽부터 microSD, ESP32-S3, 버튼과 INMP441](docs/bench/voice-assembly.jpg)
+
+**[연속 녹음과 실시간 AI 따라 하기](docs/LIVE.md)** · [보드 없이 컴퓨터 마이크 쓰기](docs/LIVE.md#pc) · [키 발급과 첫 충전](docs/AI.md#billing)
+
+ESP32-S3는 카드 없이 폰으로 보낼 수 있습니다. 보드에 원본도 남기려면 [카드 모듈과 선 여섯 개](docs/LIVE.md#esp)를 추가하세요. UNO는 컴퓨터에, Pi는 자체 저장공간에 녹음합니다. 처음 배선했다면 아래에서 보드별 3초 점검을 먼저 해 보세요.
 
 [ESP32-S3](docs/ESP32.md#wiring) · [Arduino UNO R3](docs/ARDUINO.md#wiring) · [Raspberry Pi 4B](docs/RASPBERRY_PI.md#wiring)
 
@@ -265,4 +270,4 @@ Windows에서는 바로 빌드할 수 있습니다. [WSL 2와 Ubuntu](docs/START
 
 [다른 보드에 이식하기](docs/PORTING.md) · [녹음기 설계](docs/RECORDER.md) · [통신 규격](docs/PROTOCOL.md) · [시험 방법](docs/TESTING.md) · [코딩 도구 안내](AGENTS.md) · [외부 구성요소](THIRD_PARTY.md) · [문제 신고](SECURITY.md)
 
-**LX Device Kit 0.4.0**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.5.0**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)

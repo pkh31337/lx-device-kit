@@ -40,3 +40,9 @@ npm ci --ignore-scripts --no-audit --no-fund
 node test.mjs
 node bundle.mjs ../../basic ../../inmp441 "$IDF_PATH" ../../LX-Device-Kit-USB.html
 ```
+
+## Microphone examples
+
+ESP32-S3 microphone builds use Espressif's [esp_audio_codec 2.6.2](https://components.espressif.com/components/espressif/esp_audio_codec/versions/2.6.2). Its Espressif Modified MIT License limits use to Espressif products. The USB installer includes the license. The kit source ZIP does not contain the codec binary. Keep the license with redistributed device images.
+
+The computer and Pi adapters use [PyAV](https://pyav.org/) with the libopus encoder in FFmpeg. The Python packages are installed separately.

@@ -74,7 +74,7 @@ class WinPipe(Pipe):
             deferred.complete()
 
 
-async def peripheral(identity, name, show, approve, *, clip=None, ready=lambda: None):
+async def peripheral(identity, name, show, approve, *, clip=None, studio=None, ready=lambda: None):
     from winrt.windows.devices.bluetooth import BluetoothAdapter
     from winrt.windows.devices.bluetooth import genericattributeprofile as g
     adapter = await BluetoothAdapter.get_default_async()
@@ -125,7 +125,7 @@ async def peripheral(identity, name, show, approve, *, clip=None, ready=lambda: 
         await asyncio.wait_for(pipe.ready.wait(), 90)
         if pipe.ended.is_set():
             raise ConnectionError('Disconnected')
-        await serve(identity, pipe, name, deadline, show, approve, fragment=pipe.limit, clip=clip)
+        await serve(identity, pipe, name, deadline, show, approve, fragment=pipe.limit, clip=clip, studio=studio)
 
     try:
         attach(boot, 'read_requested', lambda _, a: receive(a, True))
@@ -143,7 +143,7 @@ async def peripheral(identity, name, show, approve, *, clip=None, ready=lambda: 
         job = asyncio.create_task(interact())
         end = asyncio.create_task(pipe.ended.wait())
         try:
-            done, _ = await asyncio.wait([job, end], timeout=300, return_when=asyncio.FIRST_COMPLETED)
+            done, _ = await asyncio.wait([job, end], timeout=None if studio is not None else 300, return_when=asyncio.FIRST_COMPLETED)
             if job in done:
                 await job
             elif not done:

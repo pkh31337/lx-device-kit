@@ -6,7 +6,7 @@ set "PYTHONUTF8=1"
 set "PYTHONNOUSERSITE=1"
 set "PYTHONPATH="
 set "PYTHONHOME="
-set "ENV=%LOCALAPPDATA%\LX Device Kit\pc-0.3.0"
+set "ENV=%LOCALAPPDATA%\LX Device Kit\pc-0.5.0"
 if exist "%ENV%\ready.txt" if exist "%ENV%\Scripts\python.exe" goto run
 py -3.12 -V || goto missing
 echo This creates a local Python environment and downloads packages from PyPI.

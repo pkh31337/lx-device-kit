@@ -87,7 +87,7 @@ def check(args):
 
 def python_port():
     import shlex
-    examples = ['test_provider', 'test_link', 'test_apple_pipe']
+    examples = ['test_provider', 'test_link', 'test_apple_pipe', 'test_studio', 'test_bench', 'test_desktop']
     if sys.platform == 'darwin':
         examples.append('test_macos')
     subprocess.run([sys.executable, '-B', '-m', 'unittest', '-v', *examples],
@@ -135,6 +135,9 @@ def board(args):
     entry = native.idf_command() if os.name == 'nt' else ['idf.py']
     cmd = [*entry, '-B', dest, '-DSDKCONFIG=' + (dest / 'sdkconfig').as_posix(),
            '-DSDKCONFIG_DEFAULTS=' + ';'.join(item.as_posix() for item in settings)]
+    if args.mode in ('inmp441', 'pdm'):
+        import codec
+        cmd += ['-DLX_CODEC=' + codec.stage(dest)]
     if args.project:
         project.stage(args.project, dest / 'provider')
         cmd += ['-DLX_PROVIDER=' + str(dest / 'provider')]

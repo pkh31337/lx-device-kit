@@ -1,12 +1,14 @@
 # Connect your computer to λx without a board
 
+**[Record a conversation and follow it live →](LIVE.en.md#pc)**　The short recording below checks wiring and pairing.
+
 [Use Windows](#pc) · [Use Mac](#mac) · [Troubleshooting](#help) · [Home](../README.en.md#make)
 
 **Record your own voice on [Windows](#voice) or [Mac and Linux](#computer-mic).** Use the ten-second tone to check the connection first. Finish by [creating a key and transcribing your words](AI.en.md#imported).
 
 **On the phone**　Install λx and turn on Bluetooth. If you see **Demo mode**, turn the virtual switch off and tap **Exit**. Keep the phone near the computer.
 
-**On the computer**　[Download the source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip) and extract it on your computer. It contains all the kit files.
+**On the computer**　[Download the source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/lx-device-kit-0.5.0.zip) and extract it on your computer. It contains all the kit files.
 
 <a id="windows"></a>
 ## Want to hear the sample first?
@@ -97,7 +99,7 @@ The Mac advertises a read-only recorder with a single synthetic original. Keep t
 
 ### 1. Open the extracted folder in Terminal
 
-1. Double-click the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip) and find the folder containing `kit.py`.
+1. Double-click the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/lx-device-kit-0.5.0.zip) and find the folder containing `kit.py`.
 2. Press **Command + Space**, find **Terminal** and open it. This is where you enter commands.
 3. Type `cd` followed by a space. Drag the **folder** containing `kit.py` from Finder into Terminal. Press Return.
 4. Enter `ls kit.py`. If it prints `kit.py`, you are in the right place. Paste the commands below one line at a time.
