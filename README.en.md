@@ -13,13 +13,11 @@
 | :---: | --- |
 | ![](docs/icons/app.svg)<br>[Record on my phone and try AI](#app) | A smartphone |
 | ![](docs/icons/computer.svg)<br>[Test the connection before buying parts](#computer) | A [Windows PC](docs/START.en.md#pc) or [Mac](docs/START.en.md#mac) and a phone |
-| ![](docs/icons/board.svg)<br>[Build a recorder](#board) | An ESP32-S3, a USB data cable and a [computer for setup](docs/ESP32.en.md#browser) |
-| ![](docs/icons/voice.svg)<br>[Record my voice with the board](#voice) | The board plus a [microphone, a button and wiring supplies](docs/ESP32.en.md#parts) |
+| ![](docs/icons/board.svg)<br>[Build a recorder](#board) | Start with [ESP32-S3](docs/ESP32.en.md#browser) or use your [Arduino Uno R3](docs/ARDUINO.en.md) or [Raspberry Pi 4B](docs/RASPBERRY_PI.en.md) |
+| ![](docs/icons/voice.svg)<br>[Connect a mic and a button](#voice) | [Check the parts and wiring for your board](docs/BOARDS.en.md#cost) |
 | ![](docs/icons/develop.svg)<br>[Write my own firmware](#develop) | A development setup on [Windows](docs/ESP32.en.md#native), [Mac or Linux](docs/ESP32.en.md#unix) |
 
 **Pick just one row.** Start with the first row to try live transcription. Recording and playback need no key. [Listen to the sample first](docs/START.en.md#windows)
-
-**Already have a board?**　[Uno R3 and mic](docs/PORTING.en.md#uno) · [Raspberry Pi 4B](docs/PORTING.en.md#pi) · [Arduino on ESP32-S3](docs/PORTING.en.md#arduino) · [Compare costs](docs/PORTING.en.md#cost)
 
 <a id="agent"></a>
 <details>
@@ -36,12 +34,15 @@ https://github.com/pkh31337/lx-device-kit/blob/v0.4.0/AGENTS.md#english
 https://github.com/pkh31337/lx-device-kit/blob/v0.4.0/docs/ESP32.en.md
 https://github.com/pkh31337/lx-device-kit/tree/v0.4.0
 
-If I choose Uno R3, Pi 4B or Arduino code, skip the default ESP32 instructions below.
-Read docs/PORTING.en.md from this tag. Show me the cost and pin table for my board.
+Ask which board I have. Default to the ESP32-S3 path below. Use docs/ARDUINO.en.md for Uno R3,
+or docs/RASPBERRY_PI.en.md for Pi 4B. Follow just one path.
+If these pages are missing in 0.4.0 use the matching section in docs/PORTING.en.md. Show me the costs and pins.
 Run builds and synthetic tests. Let me wire and approve all hardware operations.
 Help me import my own 3-second recording into λx and follow docs/AI.en.md#imported
 through transcription. I enter the API key on my phone. Never request or store it.
 
+For Uno or Pi, clone the source in step 1 and continue in the matching board guide.
+Only ESP32-S3 uses ESP-IDF and steps 2 to 5 below.
 On Windows read docs/ESP32.en.md#native. Skip WSL 2 and Ubuntu.
 After step 1, use ESP-IDF 5.5.6 PowerShell to run python kit.py sample and
 python kit.py build --mode inmp441 --out ../lx-build, then continue at step 3.
@@ -52,7 +53,7 @@ Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
 1. Clone only tag v0.4.0 from the public repo at the last link into a new
    lx-kit folder. Use another fresh workspace if it exists. Verify the tag
-   and commit. Read the first two files locally. Use the included INMP441 example.
+   and commit. Read AGENTS.md and the selected board guide locally.
 2. Check my OS and tools. Save the path to Python 3.11+ for the kit before
    activating ESP-IDF 5.5.6. For a missing Python environment, see
    docs/ESP32.en.md#python. Keep the microphone in inmp441 mode.
@@ -145,14 +146,22 @@ Your computer acts as the recorder. Find it in λx and bring a ten-second test c
 
 Once you hear the tone, record your own voice on [Windows](docs/START.en.md#voice) or [Mac and Linux](docs/START.en.md#computer-mic). [Create your key and transcribe the imported clip](docs/AI.en.md#imported).
 
-[Build the Uno recorder](docs/PORTING.en.md#uno)　·　[Find the Pi pins](docs/PORTING.en.md#pi)
-
-![Arduino Uno R3 with microphone and button](docs/bench/uno-assembly.jpg)
-
-![Raspberry Pi 4B with microphone and button](docs/bench/pi-assembly.jpg)
-
 <a id="board"></a>
-## 3. Hear your first sound from the board
+## 3. Which board should I use?
+
+**ESP32-S3 is the easiest first build.** Install from your browser, then connect the board directly to your phone.
+
+**No ESP32?** Pick the board you already own and follow just that guide.
+
+| Board | Choose this if… | Microphone |
+| --- | --- | --- |
+| ![ESP32-S3](docs/bench/board.jpg)<br>[ESP32-S3](docs/ESP32.en.md) | You want the browser installer for a first build. | [INMP441](docs/ESP32.en.md#parts) |
+| ![Arduino UNO R3](docs/bench/uno-board.jpg)<br>[Arduino UNO R3](docs/ARDUINO.en.md) | You have an Uno and can leave it connected to a computer over USB. | [MAX4466](docs/ARDUINO.en.md#parts) |
+| ![Raspberry Pi 4B](docs/bench/pi-board.jpg)<br>[Raspberry Pi 4B](docs/RASPBERRY_PI.en.md) | You want your Pi to send audio directly to the phone. | [INMP441](docs/RASPBERRY_PI.en.md#parts) |
+
+[Compare costs and finished builds](docs/BOARDS.en.md#cost)
+
+### Try the test tone on your ESP32-S3
 
 ![3D assembly with the ESP32-S3 on the left, breadboard in the middle and microphone on the right](docs/bench/assembly.jpg)
 
@@ -173,7 +182,15 @@ Follow [Pair your board](docs/ESP32.en.md#connect) and import **Sample 01**. Hea
 ![Pair the board and play Sample 01](docs/art/pair-en.svg)
 
 <a id="voice"></a>
-## 4. Add a microphone and button
+## 4. Record your voice with a mic and button
+
+With any of the three boards, say “one, two, three” and play the **three-second** clip in λx. This quick check tests both your microphone wiring and the phone connection. Playback needs no key.
+
+[Transcribe the recording you imported](docs/AI.en.md#imported). To transcribe or interpret a longer conversation live today, [use the phone microphone](docs/AI.en.md#phone).
+
+[ESP32-S3](docs/ESP32.en.md#wiring) · [Arduino UNO R3](docs/ARDUINO.en.md#wiring) · [Raspberry Pi 4B](docs/RASPBERRY_PI.en.md#wiring)
+
+### Wiring example for ESP32-S3
 
 If you have the board and cable, get items ② through ⑥. The white **breadboard** connects parts when you push the wires into the holes. [Shopping list and quantities](docs/ESP32.en.md#parts)
 

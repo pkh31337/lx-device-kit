@@ -13,13 +13,11 @@
 | :---: | --- |
 | ![](docs/icons/app.svg)<br>[폰으로 실시간 받아쓰기를 하고 싶어요](#app) | 스마트폰 |
 | ![](docs/icons/computer.svg)<br>[부품을 사기 전에 기기 연동을 시험하고 싶어요](#computer) | [Windows PC](docs/START.md#pc) 또는 [Mac](docs/START.md#mac)과 스마트폰 |
-| ![](docs/icons/board.svg)<br>[직접 녹음기를 만들고 싶어요](#board) | ESP32-S3와 USB 데이터 케이블 · [컴퓨터로 설치](docs/ESP32.md#browser) |
-| ![](docs/icons/voice.svg)<br>[내 녹음기로 목소리를 담고 싶어요](#voice) | 보드에 [마이크와 버튼 등](docs/ESP32.md#parts) 추가 |
+| ![](docs/icons/board.svg)<br>[직접 녹음기를 만들고 싶어요](#board) | [ESP32-S3](docs/ESP32.md#browser) 권장 · 가지고 있는 [Arduino UNO R3](docs/ARDUINO.md) 또는 [Raspberry Pi 4B](docs/RASPBERRY_PI.md)도 가능 |
+| ![](docs/icons/voice.svg)<br>[마이크와 버튼을 연결하고 싶어요](#voice) | [보드에 맞는 마이크와 배선 고르기](docs/BOARDS.md#cost) |
 | ![](docs/icons/develop.svg)<br>[나만의 펌웨어를 개발하고 싶어요](#develop) | [Windows](docs/ESP32.md#native), [Mac 또는 Linux](docs/ESP32.md#unix) 개발 환경 |
 
 **한 가지만 골라 시작하세요.** 실시간 받아쓰기를 해 보려면 첫 줄을 고르세요. 녹음과 재생에는 키가 필요 없습니다. [시험음만 먼저 듣기](docs/START.md#windows)
-
-**Arduino나 Raspberry Pi를 갖고 계세요?**　[UNO R3와 마이크](docs/PORTING.md#uno) · [Raspberry Pi 4B](docs/PORTING.md#pi) · [Arduino 방식의 ESP32-S3](docs/PORTING.md#arduino) · [세 가지 가격 비교](docs/PORTING.md#cost)
 
 <a id="agent"></a>
 <details>
@@ -36,12 +34,15 @@ https://github.com/pkh31337/lx-device-kit/blob/v0.4.0/AGENTS.md
 https://github.com/pkh31337/lx-device-kit/blob/v0.4.0/docs/ESP32.md
 https://github.com/pkh31337/lx-device-kit/tree/v0.4.0
 
-내가 UNO R3, Raspberry Pi 4B 또는 Arduino 코드를 선택하면 아래 ESP32 기본 경로를
-건너뛰고 같은 태그의 docs/PORTING.md에서 그 보드의 가격과 핀 표를 먼저 확인해 줘.
+내가 가진 보드를 확인해 줘. ESP32-S3이면 아래 기본 경로를, UNO R3라면 docs/ARDUINO.md를,
+Raspberry Pi 4B라면 docs/RASPBERRY_PI.md를 따라 줘. 한 가지 경로만 안내해 줘.
+이 파일이 없는 0.4.0에서는 docs/PORTING.md에서 보드 이름을 찾아 줘. 부품값과 핀 표를 보여 줘.
 코드와 모의 시험은 네가, 조립과 실행 승인은 내가 할게. 시험음에서 끝내지 말고
 내 목소리 3초를 λx로 가져와 듣고 docs/AI.md#imported에서 받아쓰기까지 안내해 줘.
 API 키는 내가 폰에 입력해. 어디에도 요청하거나 저장하지 마.
 
+UNO와 Pi는 아래 1번에서 소스를 받은 뒤 해당 보드 설명서로 넘어가 줘.
+ESP-IDF와 2번부터 5번까지는 ESP32-S3만 해당해.
 Windows에서는 docs/ESP32.md#native를 우선 읽어 줘. WSL 2와 Ubuntu는 설치하지 마.
 1번을 마친 뒤 ESP-IDF 5.5.6 PowerShell에서 python kit.py sample을 실행하고
 python kit.py build --mode inmp441 --out ../lx-build로 만든 뒤 3번으로 가 줘.
@@ -52,7 +53,7 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 
 1. 마지막 링크의 공개 저장소에서 태그 v0.4.0만 새 폴더 lx-kit에 받아 줘.
    같은 이름이 있으면 다른 작업 폴더를 써 줘. 태그와 커밋을 확인하고
-   위 두 문서를 내려받은 폴더에서 먼저 읽어 줘. 기존 INMP441 예제를 써 줘.
+   AGENTS.md와 내 보드의 설명서를 내려받은 폴더에서 먼저 읽어 줘.
 2. 운영체제와 도구를 확인해 줘. 키트용 Python 3.11 이상의 경로를 저장하고
    ESP-IDF 5.5.6을 활성화해 줘. Python 환경을 찾지 못하면
    docs/ESP32.md의 Python 문제 해결을 봐 줘. 마이크 모드는 inmp441이야.
@@ -142,14 +143,22 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 
 시험음이 들리면 **[Windows에서 내 목소리 녹음](docs/START.md#voice)** 또는 **[Mac과 Linux에서 녹음](docs/START.md#computer-mic)**을 따라 하세요. [OpenAI 키를 발급받고 방금 가져온 녹음 받아쓰기](docs/AI.md#imported)
 
-[UNO 조립 순서](docs/PORTING.md#uno)　·　[Pi 핀 찾기](docs/PORTING.md#pi)
-
-![Arduino UNO R3의 마이크와 버튼 연결](docs/bench/uno-assembly.jpg)
-
-![Raspberry Pi 4B의 마이크와 버튼 연결](docs/bench/pi-assembly.jpg)
-
 <a id="board"></a>
-## 3. 내 녹음기의 첫 소리를 들어 보세요
+## 3. 어떤 보드로 만들까요?
+
+처음 부품을 사신다면 **ESP32-S3**를 권합니다. 브라우저에서 설치하고 폰에 바로 연결할 수 있어요.
+
+**ESP32가 없어도** UNO나 Pi로 만들 수 있어요. 아래에서 가진 보드 하나만 고르세요.
+
+| 보드 | 연결 방법 | 필요한 마이크 |
+| --- | --- | --- |
+| ![ESP32-S3](docs/bench/board.jpg)<br>[ESP32-S3](docs/ESP32.md) | 브라우저로 설치한 뒤 폰에 바로 연결해요. | [INMP441](docs/ESP32.md#parts) |
+| ![Arduino UNO R3](docs/bench/uno-board.jpg)<br>[Arduino UNO R3](docs/ARDUINO.md) | 컴퓨터에 USB로 연결해 써요. | [MAX4466](docs/ARDUINO.md#parts) |
+| ![Raspberry Pi 4B](docs/bench/pi-board.jpg)<br>[Raspberry Pi 4B](docs/RASPBERRY_PI.md) | Pi에 설치하고 폰에 바로 연결해요. | [INMP441](docs/RASPBERRY_PI.md#parts) |
+
+[세 보드의 부품값과 완성 모습 비교](docs/BOARDS.md#cost)
+
+### ESP32-S3로 시작했다면 시험음 듣기
 
 ![조립한 녹음기의 3D 모습. 왼쪽은 보드, 가운데는 버튼과 저항을 꽂은 빵판, 오른쪽은 마이크](docs/bench/assembly.jpg)
 
@@ -170,7 +179,15 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 ![보드를 폰에 등록하고 Sample 01 재생하기](docs/art/pair-ko.svg)
 
 <a id="voice"></a>
-## 4. 마이크와 버튼을 달고 내 목소리를 들어 보세요
+## 4. 마이크와 버튼으로 내 목소리 녹음하기
+
+세 보드 모두 **3초** 동안 “하나, 둘, 셋”을 말하고 λx에서 재생해 봅니다. 짧은 녹음으로 마이크 배선과 폰 연결을 한 번에 확인할 수 있어요. 재생까지는 키가 필요 없습니다.
+
+보드로 녹음했다면 [가져온 소리를 글로 바꿔 보세요](docs/AI.md#imported). 지금 긴 대화를 실시간으로 받아쓰거나 통역하려면 [폰 마이크로 시작하세요](docs/AI.md#phone).
+
+[ESP32-S3](docs/ESP32.md#wiring) · [Arduino UNO R3](docs/ARDUINO.md#wiring) · [Raspberry Pi 4B](docs/RASPBERRY_PI.md#wiring)
+
+### ESP32-S3 배선 예시
 
 이미 보드가 있다면 ② 마이크부터 ⑥ 저항까지 준비하세요. 구멍에 선을 꽂는 흰색 판을 **빵판**이라고 합니다. [구매 예시와 수량](docs/ESP32.md#parts)
 

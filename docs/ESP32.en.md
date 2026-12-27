@@ -1,6 +1,6 @@
 # Build a push-button recorder with an ESP32-S3
 
-[한국어](ESP32.md) · [Home](../README.en.md) · [Use Claude Code or Codex](../README.en.md#agent) · [Parts](#parts) · [Install](#install) · [Pair](#connect) · [Wire the mic](#wiring) · [Record](#record) · [Troubleshooting](#help)
+[한국어](ESP32.md) · [Home](../README.en.md) · [Use Claude Code or Codex](../README.en.md#agent) · [Parts](#parts) · [Install](#install) · [Pair](#connect) · [Wire the mic](#wiring) · [Record](#record) · [Troubleshooting](#help) · [Compare boards](BOARDS.en.md#cost)
 
 **Start with just the board.** Transfer a built-in test tone to your phone first. That way, if your own recording is silent later, you know the Bluetooth connection worked. Install the program once. It can play the sample and read the microphone.
 
@@ -224,6 +224,8 @@ Press `status` and look for `mode=0`, `controllers=1` and `serving=0`. One phone
 
 If you used the browser above, there is no need to reinstall. A **build** creates the program on your computer. Writing it to the board is a separate step.
 
+[To use Arduino on ESP32](#arduino), set up the environment below. The browser installer is enough for the standard project.
+
 <a id="native"></a>
 ### Build your changes directly on Windows
 
@@ -422,3 +424,35 @@ idf.py --version
 When you see `v5.5.6`, resume at `doctor`. Run `kit.py` with the saved `"$KIT_PYTHON"`. Keep the `python -m` commands for flashing and serial access as written. Stay in `inmp441` mode for this microphone.
 
 [Other modules and buttons](FIELD.en.md) · [Load the rest of a long list](PORTING.en.md#practice) · [Port the kit to another device](PORTING.en.md)
+
+<a id="arduino"></a>
+## Optional · Use Arduino code on the ESP32-S3
+
+If you want Arduino's setup and loop with a direct Bluetooth connection, use the [seven ESP32 parts](#parts) and [thirteen jumpers](#wiring).
+
+Use an **ESP32-S3-DevKitC-1 v1.1 N16R8**. The [starter](../examples/arduino/starter.cpp) builds [Arduino-ESP32 3.3.7](https://github.com/espressif/arduino-esp32/releases/tag/3.3.7) inside ESP-IDF. Keep the Uno sketch and Nano ESP32 separate.
+
+1. Open the ESP-IDF 5.5.6 environment on [Windows](#native) or [Mac or Linux](#unix). Stop before the regular example build, in the folder containing `kit.py`.
+2. Run the first command only if there is no sibling folder named `arduino`. The second must print `c94a9a59dfc294e99a0637cb39a855b8d3e472b5`.
+
+```sh
+git clone --branch 3.3.7 --depth 1 https://github.com/espressif/arduino-esp32.git ../arduino
+git -C ../arduino rev-parse HEAD
+```
+
+**Windows**　The first command compiles. After `Checked inmp441 example`, [find your port](#native). For the next two lines substitute your port for COM7. Use only a spare board you can overwrite. Installation builds again in a new folder.
+
+```powershell
+python kit.py build --arduino ../arduino --mode inmp441 --out ../arduino-check
+python kit.py install --arduino ../arduino --mode inmp441 --out ../arduino-flash --port COM7
+python kit.py monitor --port COM7
+```
+
+**Mac or Linux**　Build below, then [identify the port](#port) and [install](#flash). Use a fresh folder. If you change `../lx-build`, change the path in the install command too.
+
+```sh
+"$KIT_PYTHON" kit.py build --arduino ../arduino --mode inmp441 --out ../lx-build
+```
+
+3. [Pair your phone](#connect) and [wire the board](#wiring). [Check input and record](#record) with `meter`, then `capture`. On this board hold the button until the red light goes out.
+4. Keep USB connected and the console open. Within five minutes choose **Storage → Button test → Import**. Play the clip, then [add the API key in λx and transcribe it](AI.en.md#imported).

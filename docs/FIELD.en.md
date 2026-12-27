@@ -1,6 +1,6 @@
 # Advanced examples and alternative board configurations
 
-**For voice capture**, [choose your board](PORTING.en.md#cost) then [create a key and transcribe your clip](AI.en.md#imported). Use the tone below for diagnostics.
+**For voice capture**, [choose your board](BOARDS.en.md#cost) then [create a key and transcribe your clip](AI.en.md#imported). Use the tone below for diagnostics.
 
 Start with the [ESP32-S3 and INMP441 walkthrough](ESP32.en.md). This chapter covers a board without a microphone, a separate PDM module and desktop receivers. Do not use the PDM wiring with the INMP441.
 
@@ -158,4 +158,4 @@ git -C ../arduino rev-parse HEAD
 python kit.py build --arduino ../arduino --mode inmp441 --out ../out-arduino
 ```
 
-Check for revision `c94a9a59dfc294e99a0637cb39a855b8d3e472b5`. [Record with the button](PORTING.en.md#arduino), import your voice and [transcribe it](AI.en.md#imported). Omitting `--mode inmp441` leaves only a test tone. [Uno R3](PORTING.en.md#uno) uses its own sketch.
+Check for revision `c94a9a59dfc294e99a0637cb39a855b8d3e472b5`. [Record with the button](ESP32.en.md#arduino), import your voice and [transcribe it](AI.en.md#imported). Omitting `--mode inmp441` leaves only a test tone. [Uno R3](ARDUINO.en.md) uses its own sketch.

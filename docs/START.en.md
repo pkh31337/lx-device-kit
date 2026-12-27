@@ -75,7 +75,18 @@ python -m pip install -r reference/python/requirements.txt sounddevice==0.5.6
 python reference/python/bench.py pc --mic
 ```
 
-Get consent, type `RECORD`, allow microphone access and speak for three seconds. Type `SHARE`, [compare both fingerprints and import PC audio](PORTING.en.md#listen). [Create your key and transcribe the clip](AI.en.md#imported). Repeat just the last command for another take. Your default microphone must support mono 16 kHz input.
+Get consent, type `RECORD`, allow microphone access and speak for three seconds. Type `SHARE`, [compare both fingerprints and import PC audio](#listen). [Create your key and transcribe the clip](AI.en.md#imported). Repeat just the last command for another take. Your default microphone must support mono 16 kHz input.
+
+<a id="listen"></a>
+### Listen and transcribe in λx
+
+1. Within 90 seconds open **Devices → Add device** in λx. Look for `LX Kit` or the computer name. On your first connection choose **Confirm on device**.
+2. Compare **BOARD** with the device fingerprint and **PHONE** with the phone fingerprint. Check all 64 characters of each. Only if both match, **approve on the phone first**, then type `YES` in the terminal within 50 seconds. Cancel with Ctrl+C if either differs.
+
+![Compare each fingerprint with its counterpart](art/compare-en.svg)
+
+3. Allow reading. On your active device open the available files and select **PC audio**. Tap **Import** and keep both screens on.
+4. Under **Recordings**, play the new three-second clip. [Set up your API key and transcribe this recording](AI.en.md#imported). Tap **⋯ → Analyze recording → Transcribe → Analyze**, then find your sentence in **Transcript**.
 
 The Mac test tone below creates a separate device registration. Skip it if your voice clip already works.
 

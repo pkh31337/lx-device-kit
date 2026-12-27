@@ -1,6 +1,6 @@
 # ESP32-S3로 만드는 첫 녹음기
 
-[English](ESP32.en.md) · [처음으로](../README.md) · [Claude Code·Codex용 프롬프트](../README.md#agent) · [부품](#parts) · [설치](#install) · [폰 연결](#connect) · [배선](#wiring) · [녹음](#record) · [문제 해결](#help)
+[English](ESP32.en.md) · [처음으로](../README.md) · [Claude Code·Codex용 프롬프트](../README.md#agent) · [부품](#parts) · [설치](#install) · [폰 연결](#connect) · [배선](#wiring) · [녹음](#record) · [문제 해결](#help) · [보드 고르기](BOARDS.md#cost)
 
 **먼저 보드만 연결해 보세요.** 마이크를 달기 전에 폰으로 시험음을 받아 놓으면 나중에 소리가 안 들릴 때 어디부터 확인할지 알 수 있습니다. 프로그램은 처음에 한 번만 설치합니다. 선을 다 연결한 뒤에도 같은 프로그램을 씁니다.
 
@@ -224,6 +224,8 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 
 위에서 브라우저로 설치했다면 여기서 다시 설치할 필요가 없습니다. **빌드**는 프로그램을 컴퓨터에 만드는 작업입니다. USB로 보드에 쓰는 단계는 따로 있습니다.
 
+[ESP32에서 Arduino 코드를 쓰려면](#arduino) 아래 환경을 먼저 준비하세요. 기본 실습은 브라우저 설치만으로 끝납니다.
+
 <a id="native"></a>
 ### 소스를 바꿨다면 · Windows에서 직접 빌드
 
@@ -422,3 +424,35 @@ idf.py --version
 `v5.5.6`이 보이면 위의 `doctor`부터 이어 가세요. `kit.py`는 저장해 둔 `"$KIT_PYTHON"`으로 실행하고, 보드 설치와 통신에 쓰는 `python -m` 명령은 그대로 둡니다. 다른 실습의 `basic` 모드에는 이번 마이크 기능이 없습니다.
 
 [다른 마이크와 버튼](FIELD.md) · [녹음이 많을 때 나머지 목록 불러오기](PORTING.md#practice) · [직접 만든 기기로 확장하기](PORTING.md)
+
+<a id="arduino"></a>
+## 선택 사항 · ESP32-S3에서 Arduino 코드 쓰기
+
+`setup()`과 `loop()`를 직접 수정할 때만 이 방법을 쓰세요. 처음 조립한 분은 여기서 바꿀 것이 없습니다. 필요한 부품은 [ESP32-S3 주문표 7종](#parts), 선은 [같은 13개](#wiring)입니다. 배선을 바꿀 때는 먼저 전원을 뽑으세요.
+
+기준 보드는 **ESP32-S3-DevKitC-1 v1.1 N16R8**입니다. [starter.cpp](../examples/arduino/starter.cpp)는 [Arduino-ESP32 3.3.7](https://github.com/espressif/arduino-esp32/releases/tag/3.3.7)을 ESP-IDF 안에서 빌드합니다. UNO에 넣는 스케치나 Nano ESP32용 파일과 호환되지 않습니다.
+
+1. [Windows](#native) 또는 [Mac·Linux](#unix)에서 ESP-IDF 5.5.6 환경을 열고 `kit.py` 폴더로 이동하세요. 아래에서 옵션을 더해 빌드할 것이므로 기본 예제 빌드 직전까지만 진행합니다.
+2. 옆에 `arduino` 폴더가 아직 없을 때만 첫 명령을 실행합니다. 둘째 줄 결과가 `c94a9a59dfc294e99a0637cb39a855b8d3e472b5`인지 확인합니다.
+
+```sh
+git clone --branch 3.3.7 --depth 1 https://github.com/espressif/arduino-esp32.git ../arduino
+git -C ../arduino rev-parse HEAD
+```
+
+**Windows**　첫 줄은 빌드입니다. `Checked inmp441 example`이 뜨면 [포트를 확인](#native)하세요. 다음 두 줄의 COM7을 실제 포트로 바꾸고 **내용을 덮어써도 되는 보드**에만 설치합니다. 설치는 새 폴더에서 다시 빌드합니다.
+
+```powershell
+python kit.py build --arduino ../arduino --mode inmp441 --out ../arduino-check
+python kit.py install --arduino ../arduino --mode inmp441 --out ../arduino-flash --port COM7
+python kit.py monitor --port COM7
+```
+
+**Mac과 Linux**　아래 명령으로 빌드한 다음 [포트 확인](#port)과 [설치](#flash)를 따르세요. 설치 명령이 같은 폴더를 가리키도록 `../lx-build`를 비워 두세요. 이미 자료가 있으면 새 폴더 이름을 양쪽 명령에 쓰세요.
+
+```sh
+"$KIT_PYTHON" kit.py build --arduino ../arduino --mode inmp441 --out ../lx-build
+```
+
+3. [폰 등록](#connect)과 [배선](#wiring)을 마친 뒤 [입력 확인과 녹음](#record)에서 `meter`, `capture` 순으로 진행하세요. 이 보드는 빨간불이 꺼질 때까지 버튼을 계속 누릅니다.
+4. USB와 터미널을 유지하고 5분 안에 **저장공간 → Button test → 폰으로 가져오기**를 선택하세요. 재생 후 [λx에 API 키를 넣고 그 녹음을 받아 적으세요](AI.md#imported).

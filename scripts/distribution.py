@@ -19,6 +19,12 @@ TONE = 'vectors/ten-seconds.opus'
 VERSION = '0.4.0'
 # Only these reviewed demo captures may enter a release.
 SCREENSHOTS = {
+    'docs/bench/uno-board.jpg': 'd019921e6a537915bcc4efb8b54cca0a72e1836e877b3bbc6ac995662dbae248',
+    'docs/bench/max4466.jpg': '9b52b9f85e72ee209e7b9321239d6879d2c3b23ba8468c6a615343d67d0a0e44',
+    'docs/bench/jumper-mm.jpg': '6cf3924db25d3244283cc664b9e98fc86ccd7b02d97125810ed6de32235e97e5',
+    'docs/bench/pi-board.jpg': 'f53978c9e1b9afb2f91c84d6265d130076bd3f10e73ccb9c936006c90aad377b',
+    'docs/bench/pi-power.jpg': 'b7d4ce5420972cd19eee123a643a48dc715985f09711de39aabbe595ff7afb80',
+    'docs/bench/pi-card.jpg': '4f2554c7b3bd0e394e2bef4b5ac2795093d13dc7c0629a1f87e6d11948cb96fa',
     "docs/bench/pi-assembly.jpg": "4257f41a267c59e43f3f2a82b8a20a7f3c25f253a48dffcc27bbf7da84902ce1",
     "docs/bench/pi-detail.jpg": "26a90d6c8451659d6e899f23228ca68d2ee3993efa4a6606ffe1aa2c6303d98f",
     "docs/bench/pi-top.jpg": "5cc40afbc8ccac3590e48168f330fa256c92c16a78778bf9c9786c1a027097e4",
@@ -74,7 +80,9 @@ SCREENSHOTS = {
     'docs/screens/transcript-en.png': '1f3ff94c06c25cc2e39ae4410676ec19af01b0d90974da145a1fad73a29e8769',
     'docs/screens/transcript-ko.png': '201190a6597288df5d2db4da3b11fcc7b11ce6f65456d6516f113c18117e0930',
 }
-MANDATORY = set(SCREENSHOTS) | {MANIFEST, 'LICENSE', 'README.md', 'kit.py', 'SECURITY.md', 'AGENTS.md', 'CLAUDE.md',
+BOARD_GUIDES = {f'docs/{board}{suffix}.md' for board in ('BOARDS', 'ARDUINO', 'RASPBERRY_PI')
+                for suffix in ('', '.en')}
+MANDATORY = BOARD_GUIDES | set(SCREENSHOTS) | {MANIFEST, 'LICENSE', 'README.md', 'kit.py', 'SECURITY.md', 'AGENTS.md', 'CLAUDE.md',
              'THIRD_PARTY.md', 'protocol/profile.json', 'protocol/lx.cddl', '.gitignore', TONE,
              'scripts/distribution.py', 'scripts/trial.py', 'tests/trial_test.py',
              'dart/pubspec.yaml', 'docs/PORTING.md', 'docs/TESTING.md', 'docs/AI.md', 'docs/AI.en.md'}
@@ -178,12 +186,12 @@ BILLING_SCREENS = (
 )
 
 SHOP_PHOTOS = {
-    "https://ae-pic-a1.aliexpress-media.com/kf/S52d97b1fbda14e939cff9ab8b7fb0cccE.jpg_120x120q75.jpg": "docs/bench/uno-assembly.jpg",
-    "https://ae-pic-a1.aliexpress-media.com/kf/Sfaeeca4e16ad4c6e83191d08c82bb282o.jpg_120x120q75.jpg": "docs/bench/uno-detail.jpg",
-    "https://ae-pic-a1.aliexpress-media.com/kf/Se190f641b76b41f8ab79a7533d68da7cA.jpg_120x120q75.jpg": "docs/bench/uno-top.jpg",
-    "https://ae-pic-a1.aliexpress-media.com/kf/S2128c7fb23904f80be0a8c13de31ec56g.jpg_120x120q75.jpg": "docs/bench/pi-assembly.jpg",
-    "https://ae-pic-a1.aliexpress-media.com/kf/S207ef29ffe7b431bb4974f039d753898j.jpg_120x120q75.jpg": "docs/bench/pi-top.jpg",
-    "https://ae-pic-a1.aliexpress-media.com/kf/S6cb79be046b14fb488b4bdecb4e830172.jpg_120x120q75.jpg": "docs/bench/pi-detail.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/S52d97b1fbda14e939cff9ab8b7fb0cccE.jpg_120x120q75.jpg": "docs/bench/uno-board.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/Sfaeeca4e16ad4c6e83191d08c82bb282o.jpg_120x120q75.jpg": "docs/bench/max4466.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/Se190f641b76b41f8ab79a7533d68da7cA.jpg_120x120q75.jpg": "docs/bench/jumper-mm.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/S2128c7fb23904f80be0a8c13de31ec56g.jpg_120x120q75.jpg": "docs/bench/pi-board.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/S207ef29ffe7b431bb4974f039d753898j.jpg_120x120q75.jpg": "docs/bench/pi-power.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/S6cb79be046b14fb488b4bdecb4e830172.jpg_120x120q75.jpg": "docs/bench/pi-card.jpg",
     "https://ae-pic-a1.aliexpress-media.com/kf/U6d4dac3648e64af89147b9e4d278a20bn.png_120x120q75.jpg": "docs/bench/board.jpg",
     "https://ae-pic-a1.aliexpress-media.com/kf/S4510c78fa4ab46acb6b421dfbf91f1696.jpg_120x120q75.jpg": "docs/bench/mic.jpg",
     "https://ae-pic-a1.aliexpress-media.com/kf/S9835a78ed5cc4b27877f45dad3779c074.jpg_120x120q75.jpg": "docs/bench/press.jpg",
@@ -210,7 +218,10 @@ def check_links(files):
             error = 'Check link in ' + name + ': ' + ref
             if ref.startswith('https://'):
                 if image:
-                    shop = name in ('docs/ESP32.md', 'docs/ESP32.en.md', 'docs/PORTING.md', 'docs/PORTING.en.md') and ref in SHOP_PHOTOS and SHOP_PHOTOS[ref] in files
+                    shop = (name in ('docs/ESP32.md', 'docs/ESP32.en.md', 'docs/ARDUINO.md',
+                                     'docs/ARDUINO.en.md', 'docs/RASPBERRY_PI.md',
+                                     'docs/RASPBERRY_PI.en.md') and ref in SHOP_PHOTOS
+                            and SHOP_PHOTOS[ref] in files)
                     billing = name in ('docs/AI.md', 'docs/AI.en.md') and ref in BILLING_SCREENS
                     require(shop or billing, error)
                 else:
