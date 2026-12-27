@@ -72,7 +72,7 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 이제부터 컴퓨터에 명령을 입력할 필요가 없습니다. **실습용 보드의 기존 프로그램과 데이터가 사라질 수 있습니다.**
 
 1. **ESP32-S3-DevKitC-1 v1.1 N16R8** 실습 보드인지 확인합니다. 기존 프로그램을 덮어쓰므로 기존 제품과 다른 보드는 빼세요. 배선은 나중에 합니다.
-2. 컴퓨터의 Chrome이나 Edge에서 [USB 설치 화면](https://pkh31337.github.io/lx-device-kit/#ko)을 여세요. 인터넷 없이 사용하려면 [USB 설치 파일](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/LX-Device-Kit-USB.html)을 미리 내려받아 같은 브라우저에서 엽니다. 모바일 브라우저에서는 설치할 수 없습니다.
+2. 컴퓨터의 Chrome이나 Edge에서 [USB 설치 화면](https://pkh31337.github.io/lx-device-kit/#ko)을 여세요. 인터넷 없이 사용하려면 [USB 설치 파일](https://github.com/pkh31337/lx-device-kit/releases/download/v0.6.0/LX-Device-Kit-USB.html)을 미리 내려받아 같은 브라우저에서 엽니다. 모바일 브라우저에서는 설치할 수 없습니다.
 
 ![윗부분의 안테나와 아래쪽 UART 단자 위치](art/pins-ko.svg)
 
@@ -243,7 +243,7 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 
 ![Windows에서 확인할 폴더와 빌드 완료 문구, COM 번호](art/native-ko.svg)
 
-**처음 한 번**　[Espressif 공식 설치 안내](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html)에서 Windows 설치 프로그램을 받아 **ESP-IDF 5.5.6**과 **ESP32-S3**를 선택합니다. [소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/lx-device-kit-0.5.0.zip)을 풀고 `C:\lx\kit.py`가 보이게 놓으세요. 빈 폴더를 사용하고 공백이 없는 짧은 경로를 권합니다. WSL 2, Ubuntu와 별도 C 컴파일러는 필요 없습니다.
+**처음 한 번**　[Espressif 공식 설치 안내](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html)에서 Windows 설치 프로그램을 받아 **ESP-IDF 5.5.6**과 **ESP32-S3**를 선택합니다. [소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.6.0/lx-device-kit-0.6.0.zip)을 풀고 `C:\lx\kit.py`가 보이게 놓으세요. 빈 폴더를 사용하고 공백이 없는 짧은 경로를 권합니다. WSL 2, Ubuntu와 별도 C 컴파일러는 필요 없습니다.
 
 **보드 없이 프로그램 만들기**　시작 메뉴의 **ESP-IDF 5.5.6 PowerShell**을 엽니다. 아래 명령을 한 줄씩 실행하세요.
 
@@ -269,7 +269,7 @@ python kit.py monitor --port COM7
 
 **WSL 2를 선택한 경우**　[Ubuntu 준비](START.md#wsl)를 마치고 아래 Ubuntu부터 진행합니다.
 
-GitHub의 **Releases**에서 `lx-device-kit-0.5.0.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
+GitHub의 **Releases**에서 `lx-device-kit-0.6.0.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
 
 터미널은 컴퓨터에 명령을 입력하는 창입니다. 아래 명령은 같은 창에서 위부터 한 줄씩 실행하세요. 오류가 나면 다음 줄로 넘어가기 전에 원인을 확인합니다. 도구가 이미 설치돼 있다면 해당 단계는 건너뛰세요.
 

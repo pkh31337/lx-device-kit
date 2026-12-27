@@ -10,7 +10,7 @@ If you just assembled the recorder, try the three-second wiring check first. The
 
 - Ask everyone present before recording. Explain whether audio will go to an AI provider.
 - [Set up an API key](AI.en.md#billing) on the phone for online transcription and interpretation. Enter it only in λx. Recording and playback work without a key.
-- Extract the [0.5.0 source ZIP](../README.en.md#downloads) into a new folder. Run commands from the folder containing `kit.py`.
+- Extract the [0.6.0 source ZIP](../README.en.md#downloads) into a new folder. Run commands from the folder containing `kit.py`.
 
 <a id="esp"></a>
 ## ESP32-S3
@@ -127,6 +127,47 @@ python reference/python/voice.py pc
 - The `LXVOICE` folder on the ESP32-S3 card holds files and the index together. Renaming or moving individual files can make the list unreadable. Anyone holding the card can read the recordings. Keep it private.
 - With sufficient storage and power, the recorder starts a new file every eight hours. Budget about 11 MB per hour at 24 kbit/s. Your AI provider may impose separate session limits.
 - A phone dropout can leave gaps in live audio and text. Check the stored original after reconnecting. If power fails or the card stops responding, the last file may be missing from the list.
+
+<a id="duplicate"></a>
+## Why are there two files for one recording?
+
+The phone receives small packets for live transcription. Walk out of range and some packets may never reach it. A recorder with local storage keeps recording. After you choose **Get original**, the phone can hold both the live file and the imported original.
+
+![A late connection and a gap in the same recording](recording.en.svg)
+
+**Grouping requires an updated λx app.** Installing this kit alone cannot change the app on your phone. In the updated app, tap the title to listen to the complete original. Use **⋯** to inspect the imported record's text and notes. Keep both files if you are unsure.
+
+| Example | What to look for |
+|---|---|
+| ESP32-S3, live only | Only the phone saves a recording. There is no local original to compare. |
+| ESP32-S3 with microSD | Use the card example. Stop with the button, refresh the list and import the original. |
+| Arduino UNO R3 with a PC | Stop before unplugging USB. The original lives on the PC. |
+| Raspberry Pi or computer | Reopen the same storage folder and import the original. Keep the registration and folder intact. |
+
+### Try it without a board
+
+Run just the first command in the kit folder. You need neither a microphone nor an API key. The next two commands require a C compiler and a fresh project folder. Only run C projects you trust. On Windows use `python` if that is the command for Python 3.11 or later.
+
+```sh
+python3 kit.py check-recording
+python3 kit.py new ../my-recorder --recorder
+python3 kit.py check-recording --project ../my-recorder
+```
+
+The first check changes the container of a ten-second tone and rebuilds the received file byte for byte. **31 clock checks passed** covers timeline calculations for 3 seconds, 1 minute, 1 hour and 8 hours. It does not measure battery life or record for eight hours. The last command also builds and reads the C provider and checks its sample. The last four lines explain possible phone decisions. This command never reads or removes recordings on a phone.
+
+| Result | What the phone does |
+|---|---|
+| automatic | Share storage only after a byte-for-byte reconstruction and a net space saving. |
+| manual | If the complete decoded sound and timing match but exact restoration is impractical, keep both. Only **⋯ → Review duplicate audio** lets you give up verification of the received file. |
+| group-only | Keep both files together when sounds differ or there is no safe saving. |
+| unverified | Show separate records when the origin or timing is uncertain. |
+
+### Building your own recorder
+
+Create a fresh 16-byte `capture` ID when recording starts. Keep it through reconnections. Count 20 ms frames from the beginning. Connect one second late and the first position is 50. Miss positions 100 through 102 and the next one is 103. Publish the final duration and SHA-256 after closing the file. Exclude the encoder's final lookahead packet from the live duration.
+
+In Dart compare `lxRecordingKey(device, medium, capture)` with `LxFile.recordingKey`. Check the final object, revision, size, digest and frame ranges as well. Leave unknown IDs, other tracks, ambiguous parts and overlapping live sessions separate. The [capture example](CAPTURE.md) starts a new capture at each segment boundary. Re-encoded WAV input may have different bytes. On hardware, record a test phrase, briefly disconnect, reconnect and listen through the gap in the imported original.
 
 <a id="help"></a>
 ## Troubleshooting

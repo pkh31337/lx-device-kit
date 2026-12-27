@@ -46,3 +46,9 @@ For Uno R3, Raspberry Pi 4B and Arduino on ESP32-S3, follow the [voice labs](doc
 3. Read the [protocol format](docs/PROTOCOL.en.md) alongside the profile, CDDL and cases. After changing the contract run `python3 -B scripts/generate.py --write` and retest C, Dart and Python. Keep grants and local consent checks on the device.
 4. For Dart run `(cd dart && dart pub get && dart analyze)` and `python3 kit.py check --dart`. For capture, storage or transfer changes run `python3 kit.py check --full --sanitize`. Follow the [test guide](docs/TESTING.en.md) for hardware and independent checks.
 5. Use synthetic material only. Never commit identities, addresses, private keys, field logs or recordings. Review each source path, run `python3 kit.py audit` and test a fresh export. Distinguish host tests, builds and physical observations. Obtain explicit authorization before flashing hardware, changing protections or publishing.
+
+## 녹음 두 파일 확인 / Recording identity
+
+[녹음 확인](docs/LIVE.md#duplicate)을 읽고 `python3 kit.py check-recording`을 실행합니다. 직접 만든 프로젝트라면 검토 후 `python3 kit.py check-recording --project ../my-recorder`도 실행하세요. 같은 시각이나 이름만으로 파일을 지우지 마세요. 합성음으로 확인한 것과 사람이 실물에서 확인할 일을 구분해 알려 주세요.
+
+Read the [recording checks](docs/LIVE.en.md#duplicate), run `python3 kit.py check-recording`, and use `--project ../my-recorder` only for a trusted project. Never remove files based on names or timestamps. Separate synthetic checks from hardware observations.

@@ -54,6 +54,8 @@ def check(args):
     preflight()
     sample()
     run('generate')
+    import recording
+    recording.run()
     run('console')
     with tempfile.TemporaryDirectory() as temp:
         exe = Path(temp) / 'inmp441'
@@ -169,6 +171,8 @@ def main():
     p.add_argument('--sample', type=Path, default=fixture.TONE)
     p.add_argument('--recorder', action='store_true',
                    help='Start the local multi-file exercise with a disposable practice card')
+    p = sub.add_parser('check-recording', help='Compare synthetic capture clocks and reconstruct the test sound')
+    p.add_argument('--project', type=Path, help='Also build and test a trusted generated C project')
     p = sub.add_parser('test-project')
     p.add_argument('path', type=Path)
     p.add_argument('--sanitize', action='store_true')
@@ -211,6 +215,9 @@ def main():
         check(a)
     elif a.action == 'new':
         project.create(a.path, a.name, a.sample, recorder=a.recorder)
+    elif a.action == 'check-recording':
+        import recording
+        recording.run(a.project)
     elif a.action == 'test-project':
         project.test(a.path, a.sanitize)
     elif a.action == 'interop':

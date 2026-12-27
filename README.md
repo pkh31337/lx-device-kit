@@ -6,6 +6,8 @@
 
 **λx 앱 설치**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
 
+**한 번 녹음했는데 파일이 두 개라면** [폰에서 받은 소리와 기기 원본이 어떻게 연결되는지](docs/LIVE.md#duplicate) 살펴보세요. 부품을 사기 전에 10초 시험음으로 확인할 수 있습니다.
+
 <a id="make"></a>
 ## 무엇을 해 보고 싶으세요?
 
@@ -30,9 +32,9 @@ ESP32-S3-DevKitC-1 v1.1 N16R8과 INMP441로 버튼 녹음기를 만들어
 직접 만든 녹음기로 λx에서 실시간 받아쓰기와 통역을 해 보고 싶어. 한국어로 한 단계씩 도와줘.
 보드가 아직 없어도 컴퓨터에서 가능한 단계는 지금 직접 실행해 줘.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.5.0/AGENTS.md
-https://github.com/pkh31337/lx-device-kit/blob/v0.5.0/docs/ESP32.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.5.0
+https://github.com/pkh31337/lx-device-kit/blob/v0.6.0/AGENTS.md
+https://github.com/pkh31337/lx-device-kit/blob/v0.6.0/docs/ESP32.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.6.0
 
 내가 가진 보드를 확인해 줘. ESP32-S3이면 아래 기본 경로를, UNO R3라면 docs/ARDUINO.md를,
 Raspberry Pi 4B라면 docs/RASPBERRY_PI.md를 따라 줘. 한 가지 경로만 안내해 줘.
@@ -52,7 +54,7 @@ python kit.py build --mode inmp441 --out ../lx-build로 만든 뒤 3번으로 �
 Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈춰 줘.
 설치, USB 쓰기, 블루투스 공개, 마이크와 등록 승인은 내가 직접 확인할게.
 
-1. 마지막 링크의 공개 저장소에서 태그 v0.5.0만 새 폴더 lx-kit에 받아 줘.
+1. 마지막 링크의 공개 저장소에서 태그 v0.6.0만 새 폴더 lx-kit에 받아 줘.
    같은 이름이 있으면 다른 작업 폴더를 써 줘. 태그와 커밋을 확인하고
    AGENTS.md와 내 보드의 설명서를 내려받은 폴더에서 먼저 읽어 줘.
 2. 운영체제와 도구를 확인해 줘. 키트용 Python 3.11 이상의 경로를 저장하고
@@ -62,6 +64,7 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
    lx-kit 폴더에서 아래 명령의 python3 자리에 키트용 Python을 써 줘.
    python3 kit.py doctor
    python3 kit.py check
+   python3 kit.py check-recording
    python3 kit.py build --mode inmp441 --out ../lx-build
    오류는 원인을 찾아 고치고 새 출력 폴더에서 재시도해 줘. 기존 파일은 보존해 줘.
 3. Checked inmp441 example 문구와 lx-build 안의 lx_starter.bin,
@@ -82,7 +85,7 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 
 <a id="downloads"></a>
 
-[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/lx-device-kit-0.5.0.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/LX-Device-Kit-Guide.html)
+[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.6.0/lx-device-kit-0.6.0.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.6.0/LX-Device-Kit-Guide.html)
 
 <a id="app"></a>
 ## 1. 내 폰으로 녹음하고 실시간으로 받아써 보세요
@@ -270,4 +273,4 @@ Windows에서는 바로 빌드할 수 있습니다. [WSL 2와 Ubuntu](docs/START
 
 [다른 보드에 이식하기](docs/PORTING.md) · [녹음기 설계](docs/RECORDER.md) · [통신 규격](docs/PROTOCOL.md) · [시험 방법](docs/TESTING.md) · [코딩 도구 안내](AGENTS.md) · [외부 구성요소](THIRD_PARTY.md) · [문제 신고](SECURITY.md)
 
-**LX Device Kit 0.5.0**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.6.0**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)

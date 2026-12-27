@@ -6,6 +6,8 @@
 
 **Get the λx app**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
 
+**Two files after one recording?** [Check how a live recording and the original fit together](docs/LIVE.en.md#duplicate). Try it with a ten-second tone before you buy parts.
+
 <a id="make"></a>
 ## What would you like to do?
 
@@ -30,9 +32,9 @@ Help me build a push-button recorder with an ESP32-S3-DevKitC-1 v1.1 N16R8
 and an INMP441. I want live transcription and interpretation in λx.
 Run the computer steps now, even if I have no board. Guide me one step at a time.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.5.0/AGENTS.md#english
-https://github.com/pkh31337/lx-device-kit/blob/v0.5.0/docs/ESP32.en.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.5.0
+https://github.com/pkh31337/lx-device-kit/blob/v0.6.0/AGENTS.md#english
+https://github.com/pkh31337/lx-device-kit/blob/v0.6.0/docs/ESP32.en.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.6.0
 
 Ask which board I have. Default to the ESP32-S3 path below. Use docs/ARDUINO.en.md for Uno R3,
 or docs/RASPBERRY_PI.en.md for Pi 4B. Follow just one path.
@@ -51,7 +53,7 @@ If I only want to pair a computer, skip building and use docs/START.en.md
 #pc for Windows or #mac for Mac. For a phone alone, show README.en.md#app and stop.
 Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
-1. Clone only tag v0.5.0 from the public repo at the last link into a new
+1. Clone only tag v0.6.0 from the public repo at the last link into a new
    lx-kit folder. Use another fresh workspace if it exists. Verify the tag
    and commit. Read AGENTS.md and the selected board guide locally.
 2. Check my OS and tools. Save the path to Python 3.11+ for the kit before
@@ -61,6 +63,7 @@ Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
    From lx-kit, run these commands with the saved Python in place of python3.
    python3 kit.py doctor
    python3 kit.py check
+   python3 kit.py check-recording
    python3 kit.py build --mode inmp441 --out ../lx-build
    Diagnose and fix errors. Retry in a new output folder. Keep existing files.
 3. Verify the Checked inmp441 example message and the following files in lx-build.
@@ -84,7 +87,7 @@ Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
 <a id="downloads"></a>
 
-[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/lx-device-kit-0.5.0.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.5.0/LX-Device-Kit-Guide.html)
+[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.6.0/lx-device-kit-0.6.0.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.6.0/LX-Device-Kit-Guide.html)
 
 <a id="app"></a>
 ## 1. Record on your phone and follow the live transcript
@@ -272,4 +275,4 @@ These screens use demo conversations. Live interpretation needs the phone microp
 
 [Port to your board](docs/PORTING.en.md) · [Audio capture](docs/CAPTURE.md) · [Protocol](docs/PROTOCOL.en.md) · [Tests](docs/TESTING.en.md) · [Coding assistants](AGENTS.md#english) · [Dependencies](THIRD_PARTY.md) · [Report an issue](SECURITY.md)
 
-**LX Device Kit 0.5.0**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.6.0**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)

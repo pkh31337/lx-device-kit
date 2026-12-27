@@ -16,7 +16,7 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.5.0'
+VERSION = '0.6.0'
 # Only these reviewed demo captures may enter a release.
 SCREENSHOTS = {
     'docs/bench/voice-assembly.jpg': '25e9833e209062dbfb7ca8960145ead1e4b3366958bff6926163c01dd7b9400b',

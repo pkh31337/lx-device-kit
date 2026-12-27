@@ -114,6 +114,18 @@ final class LxHandoff {
   String toString() => 'LxHandoff(redacted)';
 }
 
+/// Opaque local key, identical across reconnects on the same medium.
+String? lxRecordingKey(String device, String medium, Uint8List capture) {
+  if (!RegExp(r'^[a-f0-9]{64}$').hasMatch(device) ||
+      !RegExp(r'^[a-f0-9]{32}$').hasMatch(medium) ||
+      device == '0' * 64 || medium == '0' * 32 ||
+      capture.length != 16 || capture.every((n) => n == 0)) {
+    return null;
+  }
+  return sha256.convert(utf8.encode(jsonEncode(
+      [2, device, medium, base64Encode(capture)]))).toString();
+}
+
 final class LxFile {
   const LxFile._(
       this.device,
@@ -134,6 +146,13 @@ final class LxFile {
   final String device, medium, title, hash;
   final Uint8List id, capture;
   final int index, track, revision, size, format, part, utcMs, frames, flags;
+  /// A local matching hint for the primary live track. Compare this with
+  /// the live key and check the final edition, duration and file hash too.
+  /// A key alone never proves that audio can safely be discarded.
+  String? get recordingKey => track != 0 || part != 0 || flags & 6 != 0 || frames <= 0
+      ? null
+      : lxRecordingKey(device, medium, capture);
+
   String get objectKey => _key([device, medium, _hex(id), track]);
   String get revisionKey => _key([objectKey, revision]);
   String get key =>

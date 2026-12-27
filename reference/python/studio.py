@@ -182,7 +182,7 @@ class Reader:
             self.generation = s.count + 1
             return answer(0, self.name, CAPS, 0, CAPS, LIMITS['read'], *s.view(), 0)
         if op == 20:
-            return answer(0, self.name, s.board, '0.5.0', b'', 1, 1, 0, 0, [])
+            return answer(0, self.name, s.board, '0.6.0', b'', 1, 1, 0, 0, [])
         if op == 21:
             return answer(0, active, s.change, s.capture or bytes(16), s.frame, 0, CAPS, 0)
         if op in (10, 24):

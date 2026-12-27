@@ -180,6 +180,8 @@ docs/icons/board.svg
 docs/icons/computer.svg
 docs/icons/develop.svg
 docs/icons/voice.svg
+docs/recording.en.svg
+docs/recording.svg
 docs/screens/ai-key-en.png
 docs/screens/ai-key-ko.png
 docs/screens/ai-overview-en.png
@@ -357,6 +359,7 @@ scripts/media.py
 scripts/native.py
 scripts/project.py
 scripts/recorder_project.py
+scripts/recording.py
 scripts/release_pack.py
 scripts/session.py
 scripts/trial.py

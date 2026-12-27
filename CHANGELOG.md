@@ -2,6 +2,10 @@
 
 [한국어 첫 화면](README.md) · [English](#english)
 
+## 0.6.0 · 실시간으로 받은 소리와 녹음 원본 대조
+
+[녹음 확인 방법](docs/LIVE.md#duplicate)과 프로젝트 검사 명령을 추가했습니다. Dart에서 같은 녹음의 식별자를 대조할 수 있습니다. 블루투스 명령, 기기 등록과 파일 형식은 그대로입니다. 폰에서 한 장으로 보려면 앱 업데이트가 필요합니다.
+
 ## 0.5.0 · 버튼으로 시작하고 끝내는 녹음
 
 [연속 녹음과 실시간 AI](docs/LIVE.md)를 추가했습니다. ESP32-S3는 단독 전송 또는 카드 저장, UNO는 USB로 연결한 컴퓨터, Pi와 PC는 자체 저장공간을 씁니다. 새 녹음기는 시험음과 따로 등록합니다. 기존 3초 점검은 유지합니다. 실제 조립품과 폰에서의 확인 항목은 설명서에 표시했습니다.
@@ -68,6 +72,10 @@
 C 기기, Dart 앱과 독립 Python 예제에서 파일을 읽습니다. 기기가 지원하고 양쪽에서 승인한 범위 안에서 실시간 음성, 상태, 설정, 편집 결과, 사본, Wi-Fi와 서명 업데이트를 추가할 수 있습니다. 소스와 실습 자료, 합성 시험음만 배포합니다. 기존 제품의 설치 파일이나 등록 정보는 포함하지 않습니다.
 
 <a id="english"></a>
+## 0.6.0 · Match the live file with its original
+
+[Check a recording](docs/LIVE.en.md#duplicate) with a local tone or a generated project. Dart now exposes a capture key. No change to Bluetooth commands, registration or file format. Grouping on the phone requires an app update.
+
 ## 0.5.0 · Press once to start and again to stop
 
 [Continuous capture and live AI](docs/LIVE.en.md) for ESP32-S3 with optional SD, Uno via USB, Pi and computers. Separate pairing protects live audio. The three-second wiring test remains available. See the guide for hardware checks that remain open.

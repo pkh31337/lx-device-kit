@@ -78,7 +78,7 @@ The Pi is the computer. If you have power and Pi OS ready, add an INMP441, a but
 ## Ask Claude Code or Codex
 
 ```text
-https://github.com/pkh31337/lx-device-kit/tree/v0.5.0
+https://github.com/pkh31337/lx-device-kit/tree/v0.6.0
 Read AGENTS.md, then docs/BOARDS.en.md if it exists.
 Use only my board’s instructions in docs/ARDUINO.en.md, docs/RASPBERRY_PI.en.md or docs/ESP32.en.md. Continue through live recording and interpretation in docs/LIVE.en.md.
 Show the parts and pin table. I will wire the board. Ask before installing anything.
