@@ -38,7 +38,7 @@
 
 ### 처음 한 번만 준비할 도구
 
-GitHub의 **Releases**에서 `lx-device-kit-0.2.1.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
+GitHub의 **Releases**에서 `lx-device-kit-0.2.2.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
 
 터미널은 컴퓨터에 명령을 입력하는 창입니다. 아래 명령은 같은 창에서 위부터 한 줄씩 실행하세요. 오류가 나면 다음 줄로 넘어가기 전에 원인을 확인합니다. 도구가 이미 설치돼 있다면 해당 단계는 건너뛰세요.
 
@@ -73,28 +73,30 @@ cd esp-idf-v5.5.6
 
 ### 프로그램 만들기
 
-터미널을 새로 열 때마다 첫 두 줄로 폴더를 옮기고 ESP-IDF를 켭니다. 두 번째 줄 맨 앞의 점과 공백도 입력하세요.
+새 터미널에서 시작하세요. 두 번째 줄은 지금 쓰는 Python의 위치를 기억해 둡니다. ESP-IDF를 켜면 Python이 바뀔 수 있어서입니다. 세 번째 줄 맨 앞의 점과 공백도 입력하세요.
 
 ```sh
 cd "$HOME/lx-kit"
+KIT_PYTHON="$(python3 -c 'import sys; assert sys.version_info >= (3,11); print(sys.executable)')"
 . "$HOME/esp/esp-idf-v5.5.6/export.sh"
 idf.py --version
-python --version
-python kit.py doctor
-python kit.py check
+"$KIT_PYTHON" kit.py doctor
+"$KIT_PYTHON" kit.py check
 ```
 
-`v5.5.6`과 `LX Device Kit checks passed`가 보이나요? 여기까지는 컴퓨터에 든 시험 파일을 검사한 것입니다. 아직 보드는 바뀌지 않았습니다. Python 버전 안내가 뜨면 [Python 경로 지정 방법](FIELD.md)을 확인하세요.
+화면에서 `v5.5.6`과 `LX Device Kit checks passed`를 확인하세요. 여기까지는 컴퓨터에 든 시험 파일을 검사했습니다. `virtual environment ... not found`가 나오면 [설치된 Python 확인](#python)을 먼저 보세요.
 
 ![doctor로 도구를 찾고 check로 시험음 전송을 확인하는 터미널 예시](art/terminal-ko.svg)
 
 이제 마이크에 맞는 프로그램을 만듭니다. 이 과정을 빌드라고 부릅니다.
 
 ```sh
-python kit.py build --mode inmp441 --out ../lx-build
+"$KIT_PYTHON" kit.py build --mode inmp441 --out ../lx-build
 ```
 
 마지막 줄에 `Checked inmp441 example`이 나오면 완료입니다. `lx-build`는 `lx-kit`과 나란히 만들어집니다. 이미 폴더가 있다면 새 이름을 쓰고 아래 설치 명령의 폴더 이름도 함께 바꾸세요.
+
+**설치 파일 확인**　`lx-build`에 녹음 프로그램 `lx_starter.bin`, 보드를 시작하는 `bootloader/bootloader.bin`, 저장공간을 나누는 `partition_table/partition-table.bin`이 있어야 합니다. `flash_args`는 이 세 파일을 어디에 쓸지 알려 줍니다. 파일을 따로 옮기지 마세요. 여기까지는 USB를 꽂을 필요가 없습니다.
 
 ### 컴퓨터가 보드를 찾는지 확인하기
 
@@ -215,5 +217,24 @@ python -m serial.tools.miniterm "$PORT" 115200
 | 빨간불이 안 들어옴 | 녹음을 멈추고 보드 버전과 RGB 핀이 GPIO38인지 확인합니다. |
 | `LX cancelled or no signal` | 끝까지 누르기 전에 손을 뗐는지 확인합니다. 전원을 빼고 10번 줄의 L/R, 14번 SD, 18번 SCK, 22번 WS를 다시 맞춥니다. |
 | 시험음만 보임 | `meter`는 저장하지 않습니다. `capture` 완료 문구와 5분 제한을 확인하고 등록한 보드의 파일 목록을 다시 여세요. |
+
+<a id="python"></a>
+### ESP-IDF를 켤 때 Python 환경을 찾지 못한다면
+
+이미 ESP-IDF가 있는데 `virtual environment ... not found`가 뜨나요? 새 터미널에서 [프로그램 만들기](#install)의 `cd`와 `KIT_PYTHON=...` 두 줄을 실행한 뒤 아래 명령으로 설치된 폴더를 찾으세요.
+
+```sh
+ls -d "$HOME"/.espressif/python_env/idf5.5_*/bin/activate
+```
+
+예를 들어 목록에 `idf5.5_py3.9_env`가 있으면 아래처럼 먼저 켭니다. 실제로 나온 폴더 이름을 쓰세요. 목록이 비어 있으면 [도구 설치](#install)에서 설치한 ESP-IDF 폴더의 `./install.sh esp32s3`부터 확인하세요.
+
+```sh
+. "$HOME/.espressif/python_env/idf5.5_py3.9_env/bin/activate"
+. "$HOME/esp/esp-idf-v5.5.6/export.sh"
+idf.py --version
+```
+
+`v5.5.6`이 보이면 위의 `doctor`부터 이어 가세요. `kit.py`는 저장해 둔 `"$KIT_PYTHON"`으로 실행하고, 보드 설치와 통신에 쓰는 `python -m` 명령은 그대로 둡니다. 다른 실습의 `basic` 모드에는 이번 마이크 기능이 없습니다.
 
 [다른 마이크와 버튼](FIELD.md) · [녹음이 많을 때 나머지 목록 불러오기](PORTING.md#practice) · [직접 만든 기기로 확장하기](PORTING.md)

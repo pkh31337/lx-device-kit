@@ -2,6 +2,10 @@
 
 [한국어 첫 화면](README.md) · [English](#english)
 
+## 0.2.2 · 그림으로 따라 하는 첫 녹음
+
+[첫 화면](README.md#make)에서 지금 가진 부품에 맞춰 시작하세요. 보드의 USB 단자부터 빵판과 녹음 버튼까지 그림으로 짚어 봅니다. [에이전트용 프롬프트](README.md#agent)는 실습용 프로그램을 만든 뒤 설치에 필요한 파일 네 개를 확인합니다. [Python 문제 해결](docs/ESP32.md#python)도 추가했습니다. 0.2.1로 만든 녹음기와 앱은 그대로 쓸 수 있습니다.
+
 ## 0.2.1 · 에이전트와 함께 첫 녹음기 만들기
 
 [AI 설정 안내](docs/AI.md)에 OpenAI에서 키를 만드는 순서와 λx의 설정 화면을 담았습니다. [첫 화면](README.md#agent)에 Claude Code와 Codex에 복사할 프롬프트를 넣었습니다. 컴퓨터에서 실행할 명령과 직접 배선하고 폰에서 확인할 단계를 나눴습니다. 앱 이름은 λx로 통일하고 시연 화면을 같은 너비로 맞췄습니다. 0.2.0을 쓰고 있다면 앱을 다시 설치하거나 보드에 프로그램을 다시 쓸 필요가 없습니다.
@@ -32,6 +36,10 @@
 C 기기, Dart 앱과 독립 Python 예제에서 파일을 읽습니다. 기기가 지원하고 양쪽에서 승인한 범위 안에서 실시간 음성, 상태, 설정, 편집 결과, 사본, Wi-Fi와 서명 업데이트를 추가할 수 있습니다. 소스와 실습 자료, 합성 시험음만 배포합니다. 기존 제품의 설치 파일이나 등록 정보는 포함하지 않습니다.
 
 <a id="english"></a>
+## 0.2.2 · A visual guide to your first recording
+
+[Start with what you have](README.en.md#make). Follow the pictures from the USB socket to the breadboard and record button. The [agent prompt](README.en.md#agent) now checks all four files needed for installation. See [Python troubleshooting](docs/ESP32.en.md#python) if ESP-IDF uses a different interpreter. Keep your existing app and 0.2.1 board installation.
+
 ## 0.2.1 · Build your first recorder with a coding agent
 
 The new [AI guide](docs/AI.en.md) walks you through creating an OpenAI key and setting up λx with screenshots. The [copyable prompt](README.en.md#agent) tells Claude Code or Codex which checks to run and when to pause for wiring and phone approval. The guides use the name λx throughout and display the app screenshots at equal widths. If you use 0.2.0, you can keep your existing app and board installation.

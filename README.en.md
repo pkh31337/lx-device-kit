@@ -1,64 +1,128 @@
 # LX Device Kit
 
-[한국어](README.md)　**English**　·　[Parts](docs/ESP32.en.md#parts)　·　[Wiring](docs/ESP32.en.md#wiring)　·　[Pair a phone](docs/ESP32.en.md#connect)
+[한국어](README.md) · [Parts](docs/ESP32.en.md#parts) · [Build](#make) · [App](#app) · [Help](docs/ESP32.en.md#help)
 
-**λx is an AI voice recorder for iPhone and Android.** It transcribes conversations, interprets between languages and summarizes meetings. Can't remember when you promised to send a quote? Find the date in the AI summary, then tap the line in the transcript to hear the exact words. You can turn the same recording into meeting minutes.
-
-**LX Device Kit** connects a recorder you build to λx. The mobile app is ready to use. While you wait for parts, record with your phone or choose **Try without a device** to explore the AI features.
-
-**Get the λx app**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
-
-**Using OpenAI?** You need to enter your own API key in λx (BYOK). API usage is billed separately from ChatGPT. Recording, playback and supported on-device AI features work without a key. [Create an OpenAI key and set up λx](docs/AI.en.md)
+**Press a button, say “one, two, three” and hear your voice on your phone.** Build a recorder that sends a three-second clip over Bluetooth.
 
 <a id="agent"></a>
 <details>
-<summary><strong>Start with Claude Code or Codex · Copy the prompt</strong></summary>
+<summary><strong>Prompt for Claude Code or Codex</strong></summary>
 
-Copy the entire block into your coding agent. It can check the tools and build the example before your parts arrive. You connect the wires, confirm the phone pairing and press the button.
+Paste the whole block into a new chat. Your agent can build the files before your parts arrive. You plug in the board, connect the wires, confirm pairing and press the button.
 
 ```text
 Help me build a push-button recorder with an ESP32-S3-DevKitC-1 v1.1 N16R8
-and an INMP441. My goal is to hear three seconds of my own voice in the λx app.
-Do the computer work yourself. Guide me through hands-on steps one at a time.
+and an INMP441. I want to hear three seconds of my voice in λx.
+Run the computer steps now, even if I have no board. Guide me one step at a time.
 
-Read the first two links. Get v0.2.1 from the last link in a new folder.
-https://github.com/pkh31337/lx-device-kit/blob/v0.2.1/AGENTS.md#english
-https://github.com/pkh31337/lx-device-kit/blob/v0.2.1/docs/ESP32.en.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.2.1
+https://github.com/pkh31337/lx-device-kit/blob/v0.2.2/AGENTS.md#english
+https://github.com/pkh31337/lx-device-kit/blob/v0.2.2/docs/ESP32.en.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.2.2
 
-1. Check my OS, Python 3.11 or later and ESP-IDF 5.5.6. Set up missing tools.
-   Start with the checks and build even if I have no parts yet.
+1. Clone only tag v0.2.2 from the public repo at the last link into a new
+   lx-kit folder. Use another fresh workspace if it exists. Verify the tag
+   and commit. Read the first two files locally. Use the included INMP441 example.
+2. Check my OS and tools. Save the path to Python 3.11+ for the kit before
+   activating ESP-IDF 5.5.6. For a missing Python environment, see
+   docs/ESP32.en.md#python. Keep the microphone in inmp441 mode.
+   Prepare missing tools. Ask before system changes or using administrator rights.
+   From lx-kit, run these commands with the saved Python in place of python3.
    python3 kit.py doctor
    python3 kit.py check
    python3 kit.py build --mode inmp441 --out ../lx-build
-   Keep existing folders intact. Diagnose failures, fix them and retest.
-2. Compare serial ports before and after I plug in just the board over USB.
-   Tell me the target and what will be overwritten. Flash only after I confirm
-   this is a blank practice board and approve the installation.
-   Check status and help on the board.
-3. Guide me through pairing in λx. I'll compare both fingerprints locally
-   and approve the match myself. Help me play the ten-second Sample 01
-   before connecting the microphone.
-4. Once I unplug USB, show me the wiring diagram and pins. I'll do the wiring.
-   After I confirm it, guide me through meter and then capture. I'll press
-   the button at each red light and use only my own voice. Keep the board
-   powered and the serial session open while I import Button test on the
-   same phone within five minutes and play it back.
-5. Report what I verified on the phone, what passed on the computer and
-   what remains. Keep fingerprints and audio private.
-6. If I want AI transcription, guide me using the included docs/AI.en.md.
-   Never ask for or read a key. I handle sign-in, billing and key entry.
+   Diagnose and fix errors. Retry in a new output folder. Keep existing files.
+3. Verify the Checked inmp441 example message and the following files in lx-build.
+   lx_starter.bin, bootloader/bootloader.bin, partition_table/partition-table.bin
+   and flash_args. Report the directory and sizes, computer checks and hands-on
+   steps still needed.
+4. Pause here and guide me as I connect just the board over USB.
+   Compare serial ports before and after. Identify the target and what will
+   be overwritten. Flash only after I confirm a blank practice board and
+   approve installation. Check status and help on the board.
+5. I'll compare both fingerprints and approve pairing in λx. Help me play
+   Sample 01 for ten seconds. Once I unplug USB, show the wiring and pins.
+   After I confirm the wiring, guide me through meter and then capture.
+   I'll press the button at each red light and use only my voice. Keep the board
+   powered and the terminal open as I import Button test on the same phone within five minutes.
+6. Keep fingerprints and audio private. If I ask for AI, use docs/AI.en.md.
+   Never request or read my API key. I'll handle sign-in, payment and key entry.
 ```
 
 </details>
 
-![Record with an ESP32-S3 and use AI to summarize the recording in λx](docs/art/cover-en.svg)
+![A button and microphone connect to a board that sends recordings to λx](docs/art/cover-en.svg)
 
-[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.1/lx-device-kit-0.2.1.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.1/LX-Device-Kit-Guide.html)
+**λx** is an AI recorder for iPhone and Android. It transcribes speech, summarizes recordings and interprets conversations. **LX Device Kit** includes the program and wiring diagram for a little recorder that works with the app.
 
-## When did we agree to ship the first order?
+**Get the λx app**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
 
-Open the meeting in **Recordings**. Tap a line in **Transcript** to play the words that settled the date. **Summary** lists the decisions. In **Docs** you can turn that same conversation into minutes for your team.
+[AI setup](docs/AI.en.md) · You can record and play back your first clip without a key.
+
+[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.2/lx-device-kit-0.2.2.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.2/LX-Device-Kit-Guide.html)
+
+<a id="make"></a>
+## Where can I start?
+
+| What you have | What you can try |
+| --- | --- |
+| Just a phone | Choose **Try without a device** in λx or [see the app](#app). |
+| A Mac or Linux computer | [Send and receive the test clip](docs/START.en.md) on your computer. |
+| A board and a USB cable | [Start at step 2](docs/ESP32.en.md#install). The mic can wait until step 4. |
+
+### 1. Match your parts to the picture
+
+The **board** is a tiny computer that runs your recorder. When shopping for ① and ②, check the options for **v1.1 N16R8** and **INMP441**. Several versions look alike.
+
+![① Board ② microphone ③ button ④ breadboard ⑤ jumper wires ⑥ resistor ⑦ USB data cable](docs/art/parts-en.svg)
+
+[See quantities and example listings](docs/ESP32.en.md#parts). USB provides power. You can skip the battery and SD card.
+
+### 2. Start with just the board
+
+The program that runs on the board is called **firmware**. A **build** turns the source code into files you can install. [Follow the build instructions](docs/ESP32.en.md#install) or [copy the prompt](#agent).
+
+![The terminal shows tool checks and a successful test transfer](docs/art/terminal-en.svg)
+
+The **terminal** is the window where you type commands. After the checks, run the build and look for `Checked inmp441 example`.
+
+![The UART socket is at the lower left when the antenna points up](docs/art/pins-en.svg)
+
+Use the socket marked **UART** for the USB data cable. [Install the files](docs/ESP32.en.md#install) only on a **blank practice board**. Type `status` and look for a reply.
+
+### 3. Hear the ten-second sample on your phone
+
+![Find the board, compare both fingerprints, confirm and play Sample 01](docs/art/pair-en.svg)
+
+[Pair the phone and board](docs/ESP32.en.md#connect). Compare both pairs of codes, called **fingerprints**, in full. Open **Storage → Sample 01 → Import → Open record**. If the clip plays, Bluetooth is working before you even connect a mic.
+
+### 4. Unplug USB and connect the wires
+
+A **breadboard** connects parts when you push wires into its holes. On the left, a8 and e8 are linked inside. Moving up or down a row or crossing the center gap takes you to a separate connection.
+
+![Which holes share a connection and where each strip ends](docs/art/rows-en.svg)
+
+Keep the [full diagram and wiring steps](docs/ESP32.en.md#wiring) open. Read from the board labels on the left, through the breadboard in the center, to the button and microphone on the right.
+
+![Wires from the board through numbered breadboard rows to the button and microphone](docs/art/map-en.svg)
+
+Power the mic from **3V3**. Leave **5V** empty. Check each row number and pin label before you reconnect USB.
+
+### 5. Play back three seconds of your voice
+
+![Check sound with meter, record with capture and import Button test](docs/art/take-en.svg)
+
+[Follow the recording steps](docs/ESP32.en.md#record). Run `meter` to see the sound level and `capture` to record. Each time, hold the button when the light turns red and release it when the light goes out.
+
+**Keep USB connected and the terminal open.** Import **Button test** on the same phone within five minutes. Restarting the board clears the temporary clip.
+
+[No sound?](docs/ESP32.en.md#help) · [Test coverage](CHANGELOG.md#english)
+
+> We built and tested the example on a computer. The full exercise with these parts and a physical phone still needs verification. Menu names follow λx 1.23.0.
+
+<a id="app"></a>
+## What can I do with recordings in λx?
+
+**“When did we promise to send the quote?”** In this sample meeting, tap a line in the transcript to hear the exact words. Find the terms in the summary and turn the conversation into minutes.
 
 <table>
 <thead><tr>
@@ -73,27 +137,7 @@ Open the meeting in **Recordings**. Tap a line in **Transcript** to play the wor
 </tr></tbody>
 </table>
 
-These app screens use a longer sample meeting. **Your first build records and transfers a three-second clip.** You can play both the test tone and your recording without configuring any AI services.
-
-## Build your first recorder
-
-[**Make an ESP32-S3 recorder**](docs/ESP32.en.md) takes you from a shopping list to playback. USB supplies power and Bluetooth carries audio. You can try the first three steps before your microphone arrives. There is no battery or SD card to buy.
-
-![Board, microphone, switch, breadboard, jumpers, resistor and data cable](docs/art/parts-en.svg)
-
-| Step | What to do | How to tell it worked |
-| --- | --- | --- |
-| 1 | [Choose parts on AliExpress](docs/ESP32.en.md#parts) | Check for N16R8 on the board and INMP441 on the mic module. |
-| 2 | [Install the example on a blank board](docs/ESP32.en.md#install) | The board answers `status` in the terminal. |
-| 3 | [Pair your phone and listen to the test tone](docs/ESP32.en.md#connect) | `Sample 01` plays for ten seconds. |
-| 4 | [Unplug USB and connect the wires](docs/ESP32.en.md#wiring) | The numbered breadboard rows match the mic labels in the drawing. |
-| 5 | [Record your voice](docs/ESP32.en.md#record) | Import `Button test` and play it on the phone. |
-
-**Before you start**　The walkthrough uses macOS or Linux and the λx 1.23.0 interface. We compiled the example and tested the audio conversion on a computer. The complete exercise with the listed parts and physical phones still needs verification. See [test coverage](CHANGELOG.md#english) and [troubleshooting](docs/ESP32.en.md#help).
-
-## Try it during a conversation
-
-Choose **Interpret** with the phone microphone to read both sides of a bilingual conversation. Turn the screen toward the other person to show the translation in large type. When practicing a negotiation, turn on **Tips** for a question you might have missed.
+**Speaking different languages?** Choose **Interpret** with the phone microphone. Show the other person a translation in large type or check **Tips** for a question you might have missed.
 
 <table>
 <thead><tr>
@@ -108,20 +152,18 @@ Choose **Interpret** with the phone microphone to read both sides of a bilingual
 </tr></tbody>
 </table>
 
-The screens show the app in demo mode. Live features require the phone microphone or a device that supports live audio. The INMP441 tutorial transfers a file after you finish recording.
+These screens use demo conversations. Live interpretation needs the phone microphone or a device that streams audio. The recorder you just built sends a file after you finish recording.
 
-**Set up AI**　Open [the illustrated BYOK guide](docs/AI.en.md) to choose on-device processing or enter your own OpenAI API key. If you choose an external provider, it receives the audio or text needed for that task and may charge for use. Get everyone's consent before recording a conversation.
+### Do I need an AI key?
 
-## More ways to learn
+- Recording, playback and supported on-device AI features work without a key.
+- To use **OpenAI**, create your own API key and enter it in λx (BYOK). API usage is billed separately from ChatGPT. [Create a key and test it in the app](docs/AI.en.md).
+- An external service receives the audio or text needed for the task. Get everyone's consent before recording a conversation.
 
-- **Waiting for parts?** [Try a transfer on your computer](docs/START.en.md). The sample runs without a microphone.
-- **A long list of recordings?** [Load the remaining entries](docs/PORTING.en.md#practice) with a temporary collection on your computer.
-- **Different hardware?** [Try the button, PDM microphone or Arduino examples](docs/FIELD.en.md).
+## Building a different device?
 
-## For developers building another product
+[Other buttons and microphones](docs/FIELD.en.md) · [Load more recordings](docs/PORTING.en.md#practice) · Other chips can use the same protocol.
 
 [Port to your board](docs/PORTING.en.md) · [Audio capture](docs/CAPTURE.md) · [Protocol](docs/PROTOCOL.en.md) · [Tests](docs/TESTING.en.md) · [Coding assistants](AGENTS.md#english) · [Dependencies](THIRD_PARTY.md) · [Report an issue](SECURITY.md)
 
-Other chips can implement the same protocol. The installation commands in the tutorial are for a dedicated development board only.
-
-**LX Device Kit 0.2.1**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.2.2**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)

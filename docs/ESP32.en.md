@@ -38,7 +38,7 @@ The links in the first column go to example AliExpress listings. Many sellers of
 
 ### Tools to install once
 
-In **Releases** on GitHub, download `lx-device-kit-0.2.1.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
+In **Releases** on GitHub, download `lx-device-kit-0.2.2.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
 
 Open a terminal, the window for typing commands on your computer. Run the lines in order, in the same window. Stop at any error before continuing. Skip tools you already have.
 
@@ -73,28 +73,30 @@ cd esp-idf-v5.5.6
 
 ### Build the program
 
-Repeat the first two lines whenever you open a new terminal. Include the dot and the space at the start of the second line.
+Start in a fresh terminal. The second line saves the location of your current Python because ESP-IDF can switch to a different one. Include the dot and the space at the start of the third line.
 
 ```sh
 cd "$HOME/lx-kit"
+KIT_PYTHON="$(python3 -c 'import sys; assert sys.version_info >= (3,11); print(sys.executable)')"
 . "$HOME/esp/esp-idf-v5.5.6/export.sh"
 idf.py --version
-python --version
-python kit.py doctor
-python kit.py check
+"$KIT_PYTHON" kit.py doctor
+"$KIT_PYTHON" kit.py check
 ```
 
-Look for `v5.5.6` and `LX Device Kit checks passed`. These commands test the included sample on your computer. The board is still untouched. If ESP-IDF selected an older Python, follow the [Python path instructions](FIELD.en.md).
+Look for `v5.5.6` and `LX Device Kit checks passed`. So far you have tested the sample on your computer. If you see `virtual environment ... not found`, first [check which Python ESP-IDF uses](#python).
 
 ![Doctor locates tools and check verifies the sample transfer](art/terminal-en.svg)
 
 Now build the program for your microphone.
 
 ```sh
-python kit.py build --mode inmp441 --out ../lx-build
+"$KIT_PYTHON" kit.py build --mode inmp441 --out ../lx-build
 ```
 
 Wait for `Checked inmp441 example`. The new `lx-build` folder sits next to `lx-kit`. If the folder already exists, choose a new name here and use the same name when flashing below.
+
+**Check the build folder.** Keep the recorder program `lx_starter.bin`, startup code `bootloader/bootloader.bin` and storage layout `partition_table/partition-table.bin` together in `lx-build`. The file named `flash_args` tells the installer where each one goes. You can get this far with the board unplugged.
 
 ### Find the right USB port
 
@@ -215,5 +217,24 @@ Use your own voice. Explain the exercise to anyone nearby and get consent first.
 | No red RGB indicator | Stop. Check the board revision and confirm the LED uses GPIO38. |
 | `LX cancelled or no signal` | Hold until the light goes out. With USB unplugged, check L/R on row 10, SD on 14, SCK on 18 and WS on 22. |
 | Only the sample appears | `meter` discards the audio. Check for the `capture` success message and five-minute window. Reopen the paired board’s file list. |
+
+<a id="python"></a>
+### ESP-IDF cannot find its Python environment
+
+If you already have ESP-IDF and see `virtual environment ... not found`, open a fresh terminal. Run the `cd` and `KIT_PYTHON=...` lines from [Build the program](#install), then look for an installed environment.
+
+```sh
+ls -d "$HOME"/.espressif/python_env/idf5.5_*/bin/activate
+```
+
+For example, if you see `idf5.5_py3.9_env`, activate it as shown below. Use the actual folder you found. If no path appears, revisit [tool installation](#install) and check the `./install.sh esp32s3` step in your ESP-IDF directory.
+
+```sh
+. "$HOME/.espressif/python_env/idf5.5_py3.9_env/bin/activate"
+. "$HOME/esp/esp-idf-v5.5.6/export.sh"
+idf.py --version
+```
+
+When you see `v5.5.6`, resume at `doctor`. Run `kit.py` with the saved `"$KIT_PYTHON"`. Keep the `python -m` commands for flashing and serial access as written. Stay in `inmp441` mode for this microphone.
 
 [Other modules and buttons](FIELD.en.md) · [Load the rest of a long list](PORTING.en.md#practice) · [Port the kit to another device](PORTING.en.md)

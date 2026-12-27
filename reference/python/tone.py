@@ -74,7 +74,7 @@ class Session:
             if op == 10:
                 return answer(0, 0, 0, len(SAMPLE), 0, 101, 0, self.caps)
             if op == 20:
-                return answer(0, 'LX Sample', 'Python', '0.2.1', b'', 1, 1, 0, 0, [])
+                return answer(0, 'LX Sample', 'Python', '0.2.2', b'', 1, 1, 0, 0, [])
             if op == 21:
                 return answer(0, 0, 1, bytes(16), 0, 0, self.caps, 0)
             if op == 24:
