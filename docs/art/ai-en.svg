@@ -1,22 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img"><title>You can listen without an API key</title>
-<rect x="0" y="0" width="960" height="420" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
-<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">You can listen without an API key</text>
-<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
-<rect x="29" y="97" width="274" height="214" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
-<text x="166" y="157" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#81BCFF">Record and play</text>
-<text x="166" y="203" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#B7BDC9">Import a file</text>
-<rect x="41" y="238" width="250" height="54" rx="15" fill="#0B0B0F" stroke="none" stroke-width="2"/>
-<text x="166.0" y="273" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="650" text-anchor="middle" fill="#F7F7FA">No key</text>
-<rect x="343" y="97" width="274" height="214" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
-<text x="480" y="157" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#B6A1FF">On-device AI</text>
-<text x="480" y="203" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#B7BDC9">Check support</text>
-<rect x="355" y="238" width="250" height="54" rx="15" fill="#0B0B0F" stroke="none" stroke-width="2"/>
-<text x="480.0" y="273" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="650" text-anchor="middle" fill="#F7F7FA">Get model</text>
-<rect x="657" y="97" width="274" height="214" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
-<text x="794" y="157" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#FFCC6F">OpenAI</text>
-<text x="794" y="203" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#B7BDC9">Online service</text>
-<rect x="669" y="238" width="250" height="54" rx="15" fill="#0B0B0F" stroke="none" stroke-width="2"/>
-<text x="794.0" y="273" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="650" text-anchor="middle" fill="#F7F7FA">Check key and cost</text>
-<path d="M34 353 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="480" y="396" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">Treat your key like a password. Enter it yourself in λx.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="328" viewBox="0 0 680 328" role="img">
+  <title>Three buttons on the OpenAI API keys page</title>
+  <desc>Create a key, copy it, then return to λx.</desc>
+  <rect width="680" height="328" rx="24" fill="#0B0B0F"/>
+  <path d="M51 67V261" stroke="#38537C" stroke-width="3"/>
+  <path d="M94 116H646 M94 212H646" stroke="#25272E" stroke-width="2"/>
+  <g font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+    <g transform="translate(0 68)">
+      <circle cx="51" cy="0" r="21" fill="#17335C"/>
+      <text x="51" y="8" fill="#8EC4FF" text-anchor="middle" font-size="23" font-weight="700">1</text>
+      <text x="94" y="9" font-size="26" font-weight="600" fill="#F7F8FA">Start</text>
+      <rect x="278" y="-31" width="366" height="62" rx="14" fill="#F6F7FB"/>
+      <path d="M306 0h18M315 -9v18" stroke="#121319" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="482" y="9" font-size="25" font-weight="600" text-anchor="middle" fill="#101114">Create new secret key</text>
+    </g>
+    <g transform="translate(0 164)">
+      <circle cx="51" cy="0" r="21" fill="#17335C"/>
+      <text x="51" y="8" fill="#8EC4FF" text-anchor="middle" font-size="23" font-weight="700">2</text>
+      <text x="94" y="9" font-size="26" font-weight="600" fill="#F7F8FA">Create</text>
+      <rect x="278" y="-31" width="366" height="62" rx="14" fill="#F6F7FB"/>
+      <text x="461" y="9" font-size="25" font-weight="600" text-anchor="middle" fill="#101114">Create secret key</text>
+    </g>
+    <g transform="translate(0 260)">
+      <circle cx="51" cy="0" r="21" fill="#17335C"/>
+      <text x="51" y="8" fill="#8EC4FF" text-anchor="middle" font-size="23" font-weight="700">3</text>
+      <text x="94" y="9" font-size="26" font-weight="600" fill="#F7F8FA">Copy</text>
+      <rect x="278" y="-31" width="366" height="62" rx="14" fill="#F6F7FB"/>
+      <path d="M422 7h-5a3 3 0 0 1-3-3V-11a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3v4" stroke="#121319" stroke-width="2.5" fill="none"/><rect x="421" y="-7" width="19" height="21" rx="3" stroke="#121319" stroke-width="2.5" fill="none"/>
+      <text x="482" y="9" font-size="25" font-weight="600" text-anchor="middle" fill="#101114">Copy</text>
+    </g>
+  </g>
 </svg>

@@ -16,7 +16,7 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.3.2'
+VERSION = '0.3.3'
 # Only these reviewed demo captures may enter a release.
 SCREENSHOTS = {
     # Phone recording walkthrough and original assembly renderings.

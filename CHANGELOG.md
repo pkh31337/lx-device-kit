@@ -2,6 +2,10 @@
 
 [한국어 첫 화면](README.md) · [English](#english)
 
+## 0.3.3 · 폰에서 OpenAI 키 만들기
+
+[실시간 받아쓰기 안내](docs/AI.md)에서 키를 만들 때 누를 버튼과 λx에 붙여넣는 화면을 순서대로 볼 수 있습니다. 앱과 녹음기를 다시 설치할 필요가 없습니다.
+
 ## 0.3.2 · 폰으로 직접 녹음하고 부품값 확인하기
 
 [폰 마이크로 실시간 받아쓰기](README.md#app)를 먼저 해 보세요. [부품 목록](docs/ESP32.md#parts)에 상품 사진과 묶음 가격, 배송비를 넣고 조립 모습을 세 방향에서 그렸습니다. 설치 파일은 그대로입니다.
@@ -52,6 +56,10 @@
 C 기기, Dart 앱과 독립 Python 예제에서 파일을 읽습니다. 기기가 지원하고 양쪽에서 승인한 범위 안에서 실시간 음성, 상태, 설정, 편집 결과, 사본, Wi-Fi와 서명 업데이트를 추가할 수 있습니다. 소스와 실습 자료, 합성 시험음만 배포합니다. 기존 제품의 설치 파일이나 등록 정보는 포함하지 않습니다.
 
 <a id="english"></a>
+## 0.3.3 · Create an OpenAI key on your phone
+
+The [live transcription guide](docs/AI.en.md) shows which buttons to tap to create a key and where to paste it in λx. No app or firmware update is needed.
+
 ## 0.3.2 · Try live transcription and price the parts
 
 [Start with your phone microphone](README.en.md#app). Check the [photos, pack prices and shipping](docs/ESP32.en.md#parts) and compare three 3D views as you wire the board. The installer is unchanged.
