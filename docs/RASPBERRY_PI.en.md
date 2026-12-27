@@ -18,6 +18,8 @@ The **Raspberry Pi 4 Model B** runs the program in Linux and talks to your phone
 <a id="parts"></a>
 ## 1. Buy only the parts you need
 
+**Use the same INMP441 as the ESP32-S3.** The Pi has no equivalent of the Uno’s analog A0 pin. The INMP441 converts sound to numbers before it reaches the Pi, so you need no extra converter. [Compare microphone prices and wiring](BOARDS.en.md#microphone)
+
 Open a product name to see the listing. Only use the indicated number from each pack. These options had free shipping when checked.
 
 | Part | Option | Price |

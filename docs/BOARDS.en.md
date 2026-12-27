@@ -20,6 +20,25 @@
 
 Say “one, two, three” to check new wiring. For a full conversation, [start and stop at the push of a button](LIVE.en.md). The ESP32-S3 price covers live streaming without a card. [See extra parts for local storage](LIVE.en.md#esp).
 
+<a id="microphone"></a>
+## Can I use the cheaper Uno microphone on every board?
+
+**Buy the MAX4466 microphone module for the Uno R3. Buy the INMP441 for the ESP32-S3 or Raspberry Pi 4B.** Running Arduino code on the ESP32-S3 still calls for the INMP441.
+
+| Uno R3 | ESP32-S3 and Raspberry Pi 4B |
+| --- | --- |
+| ![MAX4466 module with microphone capsule and OUT pin](bench/max4466.jpg) | ![INMP441 board with SD, SCK and WS pins](bench/mic.jpg) |
+| [MAX4466 module ₩2,448](ARDUINO.en.md#parts) | [INMP441 module ₩14,270](ESP32.en.md#parts) |
+| Sound changes the voltage on a single wire called OUT. | The mic sends numbers over SD. SCK and WS tell the board when to read them. |
+
+- **Uno R3** can measure a voltage on A0. A module with a microphone and a MAX4466 amplifier connects directly. The sketch reads 8,000 samples per second and sends them to a computer over USB. A tiny screw on the back lets you adjust the gain.
+- **ESP32-S3 and Pi 4B** both use a digital audio connection called I²S. Both examples read 16,000 samples per second. You can reuse the same INMP441. Turn the power off first and follow the pin list for the [ESP32-S3](ESP32.en.md#wiring) or the [Pi](RASPBERRY_PI.en.md#wiring).
+- **Already own a MAX4466?** The Uno is the easiest route. On the ESP32-S3 you would need to change the input pin and write code to sample a voltage. On the Pi you also need a separate audio input that converts the voltage to numbers. Connecting the INMP441 SD pin to A0 will not work with the Uno sketch either.
+
+The two offers differ by **₩11,822**. The INMP441 option includes soldered pins. You may need to solder the MAX4466 pins yourself. We have yet to compare sound or transcription accuracy under identical conditions. If you want to leave your computer at home, choose the ESP32-S3. The Uno needs a computer throughout the recording.
+
+[Uno R3 inputs](https://docs.arduino.cc/hardware/uno-rev3/) · [How a MAX4466 module works](https://www.adafruit.com/product/1063) · [INMP441 data sheet](https://invensense.tdk.com/wp-content/uploads/2015/02/INMP441.pdf)
+
 ## ESP32-S3
 
 ![ESP32-S3 recorder layout](bench/assembly.jpg)

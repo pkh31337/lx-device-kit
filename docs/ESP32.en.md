@@ -25,6 +25,8 @@ Use a Windows PC, Mac or Linux computer and a Bluetooth phone. Start with the [b
 <a id="parts"></a>
 ## 1. Choose the parts
 
+**Choose an INMP441.** It converts sound to digital samples the ESP32-S3 can read directly. Use the same part for the Arduino build on this board. [Compare microphone prices and wiring](BOARDS.en.md#microphone)
+
 **For the test clip**, get just ① the board and ⑦ the USB data cable. **To record your own voice**, get all seven items.
 
 ![Seven items for the workbench](art/parts-en.svg)

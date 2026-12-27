@@ -18,6 +18,8 @@ The **Uno R3** on the left reads the purple microphone when you press the button
 <a id="parts"></a>
 ## 1. Order five packs
 
+**Choose a MAX4466 module with a mic.** It amplifies the signal so the Uno can read it on A0 and pass samples to the computer over USB. [Compare microphone prices and wiring](BOARDS.en.md#microphone)
+
 Open a product name to see the listing. Only use the indicated number from each pack. These options had free shipping when checked.
 
 | Part | Option | Price |

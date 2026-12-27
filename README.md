@@ -157,7 +157,7 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 | ![Arduino UNO R3](docs/bench/uno-board.jpg)<br>[Arduino UNO R3](docs/ARDUINO.md) | 컴퓨터에 USB로 연결해 써요. | [MAX4466](docs/ARDUINO.md#parts) |
 | ![Raspberry Pi 4B](docs/bench/pi-board.jpg)<br>[Raspberry Pi 4B](docs/RASPBERRY_PI.md) | Pi에 설치하고 폰에 바로 연결해요. | [INMP441](docs/RASPBERRY_PI.md#parts) |
 
-[세 보드의 부품값과 완성 모습 비교](docs/BOARDS.md#cost)
+[세 보드의 부품값과 완성 모습 비교](docs/BOARDS.md#cost) · [UNO용 마이크가 더 싼데, 바꿔 써도 될까요?](docs/BOARDS.md#microphone)
 
 ### ESP32-S3로 시작했다면 시험음 듣기
 

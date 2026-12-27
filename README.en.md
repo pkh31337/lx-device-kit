@@ -159,7 +159,7 @@ Once you hear the tone, record your own voice on [Windows](docs/START.en.md#voic
 | ![Arduino UNO R3](docs/bench/uno-board.jpg)<br>[Arduino UNO R3](docs/ARDUINO.en.md) | You have an Uno and can leave it connected to a computer over USB. | [MAX4466](docs/ARDUINO.en.md#parts) |
 | ![Raspberry Pi 4B](docs/bench/pi-board.jpg)<br>[Raspberry Pi 4B](docs/RASPBERRY_PI.en.md) | You want your Pi to send audio directly to the phone. | [INMP441](docs/RASPBERRY_PI.en.md#parts) |
 
-[Compare costs and finished builds](docs/BOARDS.en.md#cost)
+[Compare costs and finished builds](docs/BOARDS.en.md#cost) · [Why do the microphones differ?](docs/BOARDS.en.md#microphone)
 
 ### Try the test tone on your ESP32-S3
 
