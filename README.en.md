@@ -19,6 +19,8 @@
 
 **Pick just one row.** Start with the first row to try live transcription. Recording and playback need no key. [Listen to the sample first](docs/START.en.md#windows)
 
+**Already have a board?**　[Uno R3 and mic](docs/PORTING.en.md#uno) · [Raspberry Pi 4B](docs/PORTING.en.md#pi) · [Arduino on ESP32-S3](docs/PORTING.en.md#arduino) · [Compare costs](docs/PORTING.en.md#cost)
+
 <a id="agent"></a>
 <details>
 <summary><strong>Prompt for Claude Code or Codex</strong></summary>
@@ -30,9 +32,15 @@ Help me build a push-button recorder with an ESP32-S3-DevKitC-1 v1.1 N16R8
 and an INMP441. I want to hear three seconds of my voice in λx.
 Run the computer steps now, even if I have no board. Guide me one step at a time.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.4/AGENTS.md#english
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.4/docs/ESP32.en.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.3.4
+https://github.com/pkh31337/lx-device-kit/blob/v0.4.0/AGENTS.md#english
+https://github.com/pkh31337/lx-device-kit/blob/v0.4.0/docs/ESP32.en.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.4.0
+
+If I choose Uno R3, Pi 4B or Arduino code, skip the default ESP32 instructions below.
+Read docs/PORTING.en.md from this tag. Show me the cost and pin table for my board.
+Run builds and synthetic tests. Let me wire and approve all hardware operations.
+Help me import my own 3-second recording into λx and follow docs/AI.en.md#imported
+through transcription. I enter the API key on my phone. Never request or store it.
 
 On Windows read docs/ESP32.en.md#native. Skip WSL 2 and Ubuntu.
 After step 1, use ESP-IDF 5.5.6 PowerShell to run python kit.py sample and
@@ -42,7 +50,7 @@ If I only want to pair a computer, skip building and use docs/START.en.md
 #pc for Windows or #mac for Mac. For a phone alone, show README.en.md#app and stop.
 Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
-1. Clone only tag v0.3.4 from the public repo at the last link into a new
+1. Clone only tag v0.4.0 from the public repo at the last link into a new
    lx-kit folder. Use another fresh workspace if it exists. Verify the tag
    and commit. Read the first two files locally. Use the included INMP441 example.
 2. Check my OS and tools. Save the path to Python 3.11+ for the kit before
@@ -75,7 +83,7 @@ Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
 <a id="downloads"></a>
 
-[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/lx-device-kit-0.3.4.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/LX-Device-Kit-Guide.html)
+[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/LX-Device-Kit-Guide.html)
 
 <a id="app"></a>
 ## 1. Record on your phone and follow the live transcript
@@ -135,7 +143,13 @@ Your computer acts as the recorder. Find it in λx and bring a ten-second test c
 - **[Start on Windows](docs/START.en.md#pc)**　Extract the ZIP and open `Start-PC.cmd`. You need Windows 11 and a Bluetooth adapter that lets your phone discover the PC.
 - **[Start on a Mac](docs/START.en.md#mac)**　Copy the commands into Terminal. The guide shows how to connect for the first time and how to come back.
 
-Once the clip plays in **Recordings**, you're done. [Try your own voice on Windows](docs/START.en.md#voice)
+Once you hear the tone, record your own voice on [Windows](docs/START.en.md#voice) or [Mac and Linux](docs/START.en.md#computer-mic). [Create your key and transcribe the imported clip](docs/AI.en.md#imported).
+
+[Build the Uno recorder](docs/PORTING.en.md#uno)　·　[Find the Pi pins](docs/PORTING.en.md#pi)
+
+![Arduino Uno R3 with microphone and button](docs/bench/uno-assembly.jpg)
+
+![Raspberry Pi 4B with microphone and button](docs/bench/pi-assembly.jpg)
 
 <a id="board"></a>
 ## 3. Hear your first sound from the board
@@ -174,6 +188,8 @@ Follow the [three-second voice test](docs/ESP32.en.md#record) to check the level
 ![Check the level, record and import Button test](docs/art/take-en.svg)
 
 **Keep the cable connected and the console open.** Import **Button test** on the same phone within five minutes. A restart clears the recording. [Troubleshooting](docs/ESP32.en.md#help)
+
+[After playback, set up your key and transcribe your clip](docs/AI.en.md#imported).
 
 <a id="develop"></a>
 ## 5. Write your own program
@@ -235,4 +251,4 @@ These screens use demo conversations. Live interpretation needs the phone microp
 
 [Port to your board](docs/PORTING.en.md) · [Audio capture](docs/CAPTURE.md) · [Protocol](docs/PROTOCOL.en.md) · [Tests](docs/TESTING.en.md) · [Coding assistants](AGENTS.md#english) · [Dependencies](THIRD_PARTY.md) · [Report an issue](SECURITY.md)
 
-**LX Device Kit 0.3.4**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.4.0**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)

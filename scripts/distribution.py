@@ -16,9 +16,15 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.3.4'
+VERSION = '0.4.0'
 # Only these reviewed demo captures may enter a release.
 SCREENSHOTS = {
+    "docs/bench/pi-assembly.jpg": "4257f41a267c59e43f3f2a82b8a20a7f3c25f253a48dffcc27bbf7da84902ce1",
+    "docs/bench/pi-detail.jpg": "26a90d6c8451659d6e899f23228ca68d2ee3993efa4a6606ffe1aa2c6303d98f",
+    "docs/bench/pi-top.jpg": "5cc40afbc8ccac3590e48168f330fa256c92c16a78778bf9c9786c1a027097e4",
+    "docs/bench/uno-assembly.jpg": "9c086fecc5edbff4ed4c89b9ba015ea4df59cc31f4e5cf3e84827addb0757a67",
+    "docs/bench/uno-detail.jpg": "d4d9da934acbdf284657e3380cf1f726e56ca775224a68a1ced269ceed2e7c73",
+    "docs/bench/uno-top.jpg": "080cef4572448d9ea24d3355d9de87c8d4858b193d04e4fa7c4f0355400307c9",
     # Phone recording walkthrough and original assembly renderings.
     "docs/bench/assembly.jpg": "f3144a9052e4dcf4924f7c695911e3325ad0a73efbee1d307b66177c0f446051",
     "docs/bench/board.jpg": "dc13fdc4962b40f6da9668a3bd7a44c008a438e26ef7bdba7e61de286ce86e42",
@@ -72,7 +78,7 @@ MANDATORY = set(SCREENSHOTS) | {MANIFEST, 'LICENSE', 'README.md', 'kit.py', 'SEC
              'THIRD_PARTY.md', 'protocol/profile.json', 'protocol/lx.cddl', '.gitignore', TONE,
              'scripts/distribution.py', 'scripts/trial.py', 'tests/trial_test.py',
              'dart/pubspec.yaml', 'docs/PORTING.md', 'docs/TESTING.md', 'docs/AI.md', 'docs/AI.en.md'}
-NAMES = {'.gitignore', 'LICENSE', MANIFEST, 'dart/pubspec.lock', 'dart/pubspec.yaml',
+NAMES = {'examples/UnoMic/UnoMic.ino', '.gitignore', 'LICENSE', MANIFEST, 'dart/pubspec.lock', 'dart/pubspec.yaml',
          'reference/python/requirements.txt', 'reference/python/windows.txt',
          'web/installer.html', 'web/install.js', 'web/package-lock.txt', 'web/bundle.mjs',
          'web/test.mjs', 'Start-PC.cmd', 'examples/esp32s3/main/Kconfig.projbuild'}
@@ -161,7 +167,7 @@ def get_file(root, name):
     return data
 
 
-# The seven external thumbnails belong to the sellers. The offline reader
+# The external thumbnails belong to the sellers. The offline reader
 # uses our own local renderings and never downloads shop content.
 BILLING_SCREENS = (
     "https://phandonggiang.com/bai-viet/api/277651dd9898131a.webp",
@@ -172,6 +178,12 @@ BILLING_SCREENS = (
 )
 
 SHOP_PHOTOS = {
+    "https://ae-pic-a1.aliexpress-media.com/kf/S52d97b1fbda14e939cff9ab8b7fb0cccE.jpg_120x120q75.jpg": "docs/bench/uno-assembly.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/Sfaeeca4e16ad4c6e83191d08c82bb282o.jpg_120x120q75.jpg": "docs/bench/uno-detail.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/Se190f641b76b41f8ab79a7533d68da7cA.jpg_120x120q75.jpg": "docs/bench/uno-top.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/S2128c7fb23904f80be0a8c13de31ec56g.jpg_120x120q75.jpg": "docs/bench/pi-assembly.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/S207ef29ffe7b431bb4974f039d753898j.jpg_120x120q75.jpg": "docs/bench/pi-top.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/S6cb79be046b14fb488b4bdecb4e830172.jpg_120x120q75.jpg": "docs/bench/pi-detail.jpg",
     "https://ae-pic-a1.aliexpress-media.com/kf/U6d4dac3648e64af89147b9e4d278a20bn.png_120x120q75.jpg": "docs/bench/board.jpg",
     "https://ae-pic-a1.aliexpress-media.com/kf/S4510c78fa4ab46acb6b421dfbf91f1696.jpg_120x120q75.jpg": "docs/bench/mic.jpg",
     "https://ae-pic-a1.aliexpress-media.com/kf/S9835a78ed5cc4b27877f45dad3779c074.jpg_120x120q75.jpg": "docs/bench/press.jpg",
@@ -198,7 +210,7 @@ def check_links(files):
             error = 'Check link in ' + name + ': ' + ref
             if ref.startswith('https://'):
                 if image:
-                    shop = name in ('docs/ESP32.md', 'docs/ESP32.en.md') and ref in SHOP_PHOTOS and SHOP_PHOTOS[ref] in files
+                    shop = name in ('docs/ESP32.md', 'docs/ESP32.en.md', 'docs/PORTING.md', 'docs/PORTING.en.md') and ref in SHOP_PHOTOS and SHOP_PHOTOS[ref] in files
                     billing = name in ('docs/AI.md', 'docs/AI.en.md') and ref in BILLING_SCREENS
                     require(shop or billing, error)
                 else:

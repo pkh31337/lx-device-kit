@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 760" width="940" height="760" role="img" aria-label="Pi 4B   /   Thirteen jumpers"><title>Pi 4B   /   Thirteen jumpers</title><g font-family="Pretendard, IBM Plex Sans KR, Arial, sans-serif">
+<rect x="0" y="0" width="940" height="760" rx="30" fill="#101115"/>
+<text x="38" y="57" font-size="36" fill="#f5f6f8" text-anchor="start" font-weight="600">Pi 4B   /   Thirteen jumpers</text>
+<text x="38" y="101" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">Unplug power. Read across each row from a to e.</text>
+<text x="43" y="163" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">Board pin</text>
+<text x="468" y="163" font-size="25" fill="#babfcb" text-anchor="middle" font-weight="600">Breadboard</text>
+<text x="705" y="163" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">Connect to</text>
+<rect x="32" y="185" width="875" height="62" rx="13" fill="#1d2028"/>
+<text x="53" y="226" font-size="27" fill="#be96ff" text-anchor="start" font-weight="600">11 · GPIO17</text>
+<path d="M268 214H335" fill="none" stroke="#be96ff" stroke-width="5" stroke-linecap="round"/>
+<path d="M590 214H668" fill="none" stroke="#be96ff" stroke-width="5" stroke-linecap="round"/>
+<circle cx="268" cy="214" r="7" fill="#be96ff"/>
+<circle cx="668" cy="214" r="7" fill="#be96ff"/>
+<text x="462" y="225" font-size="26" fill="#f5f6f8" text-anchor="middle" font-weight="600">a3   ·   e3</text>
+<text x="697" y="225" font-size="25" fill="#be96ff" text-anchor="start" font-weight="600">Button leg 1</text>
+<rect x="32" y="260" width="875" height="62" rx="13" fill="#1d2028"/>
+<text x="53" y="301" font-size="27" fill="#63a7ff" text-anchor="start" font-weight="600">9 · GND</text>
+<path d="M268 289H335" fill="none" stroke="#63a7ff" stroke-width="5" stroke-linecap="round"/>
+<path d="M590 289H668" fill="none" stroke="#63a7ff" stroke-width="5" stroke-linecap="round"/>
+<circle cx="268" cy="289" r="7" fill="#63a7ff"/>
+<circle cx="668" cy="289" r="7" fill="#63a7ff"/>
+<text x="462" y="300" font-size="26" fill="#f5f6f8" text-anchor="middle" font-weight="600">a5   ·   e5</text>
+<text x="697" y="300" font-size="25" fill="#63a7ff" text-anchor="start" font-weight="600">Button leg 2</text>
+<rect x="32" y="335" width="875" height="62" rx="13" fill="#1d2028"/>
+<text x="53" y="376" font-size="27" fill="#ff7073" text-anchor="start" font-weight="600">1 · 3V3</text>
+<path d="M268 364H335" fill="none" stroke="#ff7073" stroke-width="5" stroke-linecap="round"/>
+<path d="M590 364H668" fill="none" stroke="#ff7073" stroke-width="5" stroke-linecap="round"/>
+<circle cx="268" cy="364" r="7" fill="#ff7073"/>
+<circle cx="668" cy="364" r="7" fill="#ff7073"/>
+<text x="462" y="375" font-size="26" fill="#f5f6f8" text-anchor="middle" font-weight="600">a8   ·   e8</text>
+<text x="697" y="375" font-size="25" fill="#ff7073" text-anchor="start" font-weight="600">VDD</text>
+<rect x="32" y="410" width="875" height="62" rx="13" fill="#1d2028"/>
+<text x="53" y="451" font-size="27" fill="#63a7ff" text-anchor="start" font-weight="600">6 · GND</text>
+<path d="M268 439H335" fill="none" stroke="#63a7ff" stroke-width="5" stroke-linecap="round"/>
+<path d="M590 439H668" fill="none" stroke="#63a7ff" stroke-width="5" stroke-linecap="round"/>
+<circle cx="268" cy="439" r="7" fill="#63a7ff"/>
+<circle cx="668" cy="439" r="7" fill="#63a7ff"/>
+<text x="462" y="450" font-size="26" fill="#f5f6f8" text-anchor="middle" font-weight="600">a10 · d10 · e10</text>
+<text x="697" y="450" font-size="25" fill="#63a7ff" text-anchor="start" font-weight="600">GND + L/R</text>
+<rect x="32" y="485" width="875" height="62" rx="13" fill="#1d2028"/>
+<text x="53" y="526" font-size="27" fill="#4ddbb6" text-anchor="start" font-weight="600">38 · GPIO20</text>
+<path d="M268 514H335" fill="none" stroke="#4ddbb6" stroke-width="5" stroke-linecap="round"/>
+<path d="M590 514H668" fill="none" stroke="#4ddbb6" stroke-width="5" stroke-linecap="round"/>
+<circle cx="268" cy="514" r="7" fill="#4ddbb6"/>
+<circle cx="668" cy="514" r="7" fill="#4ddbb6"/>
+<text x="462" y="525" font-size="26" fill="#f5f6f8" text-anchor="middle" font-weight="600">a14   ·   e14</text>
+<text x="697" y="525" font-size="25" fill="#4ddbb6" text-anchor="start" font-weight="600">SD</text>
+<rect x="32" y="560" width="875" height="62" rx="13" fill="#1d2028"/>
+<text x="53" y="601" font-size="27" fill="#ffc250" text-anchor="start" font-weight="600">12 · GPIO18</text>
+<path d="M268 589H335" fill="none" stroke="#ffc250" stroke-width="5" stroke-linecap="round"/>
+<path d="M590 589H668" fill="none" stroke="#ffc250" stroke-width="5" stroke-linecap="round"/>
+<circle cx="268" cy="589" r="7" fill="#ffc250"/>
+<circle cx="668" cy="589" r="7" fill="#ffc250"/>
+<text x="462" y="600" font-size="26" fill="#f5f6f8" text-anchor="middle" font-weight="600">a18   ·   e18</text>
+<text x="697" y="600" font-size="25" fill="#ffc250" text-anchor="start" font-weight="600">SCK</text>
+<rect x="32" y="635" width="875" height="62" rx="13" fill="#1d2028"/>
+<text x="53" y="676" font-size="27" fill="#ff985e" text-anchor="start" font-weight="600">35 · GPIO19</text>
+<path d="M268 664H335" fill="none" stroke="#ff985e" stroke-width="5" stroke-linecap="round"/>
+<path d="M590 664H668" fill="none" stroke="#ff985e" stroke-width="5" stroke-linecap="round"/>
+<circle cx="268" cy="664" r="7" fill="#ff985e"/>
+<circle cx="668" cy="664" r="7" fill="#ff985e"/>
+<text x="462" y="675" font-size="26" fill="#f5f6f8" text-anchor="middle" font-weight="600">a22   ·   e22</text>
+<text x="697" y="675" font-size="25" fill="#ff985e" text-anchor="start" font-weight="600">WS</text>
+<text x="40" y="736" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">Insert the 100 kΩ resistor between c10 and c14.</text>
+</g></svg>

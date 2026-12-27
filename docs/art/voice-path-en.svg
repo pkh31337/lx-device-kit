@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 454" width="940" height="454" role="img" aria-label="From voice to text"><title>From voice to text</title><g font-family="Pretendard, IBM Plex Sans KR, Arial, sans-serif">
+<rect x="0" y="0" width="940" height="454" rx="30" fill="#101115"/>
+<text x="38" y="57" font-size="36" fill="#f5f6f8" text-anchor="start" font-weight="600">From voice to text</text>
+<text x="38" y="101" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">Mic on the recorder. OpenAI key in the λx app.</text>
+<rect x="33" y="141" width="276" height="241" rx="20" fill="#1d2028"/>
+<text x="53" y="186" font-size="26" fill="#72aeff" text-anchor="start" font-weight="600">01</text>
+<text x="53" y="239" font-size="27" fill="#f5f6f8" text-anchor="start" font-weight="600">Recorder</text>
+<text x="53" y="299" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">Press once</text>
+<text x="53" y="337" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">Speak for 3 s</text>
+<rect x="330" y="141" width="276" height="241" rx="20" fill="#1d2028"/>
+<text x="350" y="186" font-size="26" fill="#72aeff" text-anchor="start" font-weight="600">02</text>
+<text x="350" y="239" font-size="27" fill="#f5f6f8" text-anchor="start" font-weight="600">λx · Recordings</text>
+<text x="350" y="299" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">Import</text>
+<text x="350" y="337" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">Play your clip</text>
+<rect x="627" y="141" width="276" height="241" rx="20" fill="#1d2028"/>
+<text x="647" y="186" font-size="26" fill="#72aeff" text-anchor="start" font-weight="600">03</text>
+<text x="647" y="239" font-size="27" fill="#f5f6f8" text-anchor="start" font-weight="600">λx · Transcript</text>
+<text x="647" y="299" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">Analyze recording</text>
+<text x="647" y="337" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">Transcribe</text>
+<text x="40" y="426" font-size="23" fill="#babfcb" text-anchor="start" font-weight="600">OpenAI transcription sends this clip to OpenAI and uses API credit.</text>
+</g></svg>

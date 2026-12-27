@@ -2,6 +2,8 @@
 
 [한국어](AI.md) · [Home](../README.en.md) · [I have credit](#openai) · [I have a key too](#phone)
 
+[I already imported a recording](#imported)
+
 <a id="billing"></a>
 
 ## First time? Check your OpenAI balance
@@ -108,9 +110,22 @@ The first time you open λx, tap **Record on phone** at the bottom.
 
 ## 3. Say one sentence
 
+If you already have a clip, [transcribe that file](#imported).
+
 Tap **Live → Transcribe → Record on phone**. The first time, tap **Continue** and allow microphone access.
 
 Say “Let's meet Friday at three.” When your words appear, it worked. Tap the red stop button. Open the new item in **Recordings**, select **Transcript**, then tap a sentence to hear it again.
+
+<a id="imported"></a>
+
+## Already imported a recording from your device or computer?
+
+1. **First key?** [Check your balance](#billing), [create your API key](#openai) and [save it in λx](#phone). If it is ready, continue below.
+2. Play the three-second clip in **Recordings**. Listen for your voice in `PC audio` or `Button test`. `Sample 01` is a tone with no speech.
+3. Open **⋯ → Analyze recording** or tap **Analyze** if visible. Choose **Transcribe → Analyze**. Selecting OpenAI sends this clip for processing and uses API credit.
+4. In **Transcript**, tap the sentence to hear your words again. Analyzing an existing transcript again can replace earlier results. Practice with a fresh clip.
+
+![From imported audio to the transcript](art/voice-path-en.svg)
 
 <a id="help"></a>
 

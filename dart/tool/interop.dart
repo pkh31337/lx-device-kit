@@ -192,6 +192,18 @@ Future<void> main(List<String> args) async {
     print(
         'ok  mutual TLS, enrollment, both refusals, mismatches and expiration');
     if (python) {
+      for (final mode in ['uno-wav', 'pi-wav']) {
+        await connect((c) async {
+          final wav = (await c.list()).single;
+          expect(wav.format == 2 && wav.size == 96044, 'bench metadata');
+          final transfer = LxDownload(files, wav);
+          expect(await transfer.receive(c) == 48000, 'bench samples');
+          final data = await transfer.file.readAsBytes();
+          expect(data.length == 96044, 'bench WAV');
+          await transfer.discard();
+        }, mode: mode, fragment: 185);
+        print('ok  $mode, 3 s, 48000 samples');
+      }
       await connect((c) async {
         final state = await c.state();
         final model = await c.describe();

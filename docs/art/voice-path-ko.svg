@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 454" width="940" height="454" role="img" aria-label="목소리가 글로 바뀌는 순서"><title>목소리가 글로 바뀌는 순서</title><g font-family="Pretendard, IBM Plex Sans KR, Arial, sans-serif">
+<rect x="0" y="0" width="940" height="454" rx="30" fill="#101115"/>
+<text x="38" y="57" font-size="36" fill="#f5f6f8" text-anchor="start" font-weight="600">목소리가 글로 바뀌는 순서</text>
+<text x="38" y="101" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">마이크는 보드에, OpenAI 키는 λx에 연결합니다.</text>
+<rect x="33" y="141" width="276" height="241" rx="20" fill="#1d2028"/>
+<text x="53" y="186" font-size="26" fill="#72aeff" text-anchor="start" font-weight="600">01</text>
+<text x="53" y="239" font-size="27" fill="#f5f6f8" text-anchor="start" font-weight="600">녹음기</text>
+<text x="53" y="299" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">버튼을 누르고</text>
+<text x="53" y="337" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">3초간 말하기</text>
+<rect x="330" y="141" width="276" height="241" rx="20" fill="#1d2028"/>
+<text x="350" y="186" font-size="26" fill="#72aeff" text-anchor="start" font-weight="600">02</text>
+<text x="350" y="239" font-size="27" fill="#f5f6f8" text-anchor="start" font-weight="600">λx · 기록</text>
+<text x="350" y="299" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">폰으로 가져오기</text>
+<text x="350" y="337" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">내 목소리 재생</text>
+<rect x="627" y="141" width="276" height="241" rx="20" fill="#1d2028"/>
+<text x="647" y="186" font-size="26" fill="#72aeff" text-anchor="start" font-weight="600">03</text>
+<text x="647" y="239" font-size="27" fill="#f5f6f8" text-anchor="start" font-weight="600">λx · 텍스트</text>
+<text x="647" y="299" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">녹음 분석</text>
+<text x="647" y="337" font-size="25" fill="#babfcb" text-anchor="start" font-weight="600">받아쓰기</text>
+<text x="40" y="426" font-size="23" fill="#babfcb" text-anchor="start" font-weight="600">OpenAI로 받아쓰면 선택한 녹음이 전송되고 API 이용료가 듭니다.</text>
+</g></svg>

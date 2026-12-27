@@ -2,11 +2,11 @@
 
 [Windows로 연결](#pc) · [Mac으로 연결](#mac) · [문제 해결](#help) · [첫 화면](../README.md#make)
 
-**Windows와 Mac 중 내 컴퓨터에 해당하는 부분만 따라 하세요.** 블루투스로 컴퓨터를 폰과 연결해 10초짜리 시험음을 가져옵니다. 마이크와 AI 키는 필요 없습니다.
+**[Windows](#voice) 또는 [Mac·Linux](#computer-mic)에서 내 목소리를 녹음**해 보세요. 10초 시험음은 연결을 먼저 점검할 때만 씁니다. 마지막에는 [키를 만들고 방금 한 말을 글로 확인](AI.md#imported)합니다.
 
 **폰 준비**　λx를 설치하고 블루투스를 켭니다. 상단에 **둘러보기 중**이 보이면 스위치를 끄고 **끝내기**를 누르세요. 컴퓨터는 폰 옆에 두세요.
 
-**컴퓨터 준비**　[소스 ZIP 받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/lx-device-kit-0.3.4.zip)를 누르세요. 필요한 파일이 한 묶음으로 들어 있습니다. 이 파일을 컴퓨터에서 풀어 사용합니다.
+**컴퓨터 준비**　[소스 ZIP 받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip)를 누르세요. 필요한 파일이 한 묶음으로 들어 있습니다. 이 파일을 컴퓨터에서 풀어 사용합니다.
 
 <a id="windows"></a>
 ## 소리만 먼저 들어 볼까요?
@@ -46,7 +46,7 @@
 
 ![가져올 수 있는 파일에서 Sample 01을 가져오고 10초 재생](art/playback-ko.svg)
 
-**시험음이 들리면 성공입니다.** 마이크나 보드는 필요할 때 준비하세요.
+시험음이 들리면 다음 단계에서 내 목소리를 녹음하세요.
 
 <a id="voice"></a>
 ### 3. 내 소리로 바꿔 보기
@@ -61,6 +61,24 @@
 
 [처음으로](../README.md#make) · [실습용 보드 연결하기](ESP32.md#browser)
 
+**PC audio를 폰으로 가져온 뒤** [키를 발급받아 그 녹음을 받아 적으세요](AI.md#imported).
+
+<a id="computer-mic"></a>
+## Mac과 Linux의 마이크로 녹음하려면
+
+압축을 푼 [소스 ZIP](../README.md#downloads)에서 `kit.py`가 보이는 폴더를 열고 Python 3.12로 다음 명령을 실행하세요. Linux에서는 PortAudio와 블루투스 주변 기기 기능을 지원하는 BlueZ가 필요합니다. Mac에서 터미널을 여는 방법은 [아래 1단계](#mac)에 있습니다.
+
+```sh
+python3.12 -m venv ../lx-voice
+. ../lx-voice/bin/activate
+python -m pip install -r reference/python/requirements.txt sounddevice==0.5.6
+python reference/python/bench.py pc --mic
+```
+
+주변의 동의를 받고 `RECORD`를 입력하세요. 마이크 권한을 허용하고 3초 동안 말하세요. `SHARE`로 한 건만 공유하고 [두 지문 확인과 PC audio 가져오기](PORTING.md#listen)를 따라 하세요. [OpenAI 키 발급과 받아쓰기](AI.md#imported) 후 텍스트에서 내 말을 확인합니다. 다시 할 때는 마지막 명령만 실행하세요. 16 kHz 모노 입력을 지원하는 기본 마이크가 필요합니다.
+
+아래의 Mac 시험음 실습은 별도의 기기로 등록됩니다. 내 목소리를 받았다면 건너뛰세요.
+
 <a id="mac"></a>
 ## 보드 없이 폰에서 재생하려면
 
@@ -68,7 +86,7 @@ Mac이 블루투스 녹음기처럼 동작합니다. 읽을 수 있는 파일은
 
 ### 1. 압축을 푼 폴더에서 터미널 열기
 
-1. [소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/lx-device-kit-0.3.4.zip)을 두 번 클릭하고, 폴더를 열어 `kit.py`가 있는지 보세요.
+1. [소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip)을 두 번 클릭하고, 폴더를 열어 `kit.py`가 있는지 보세요.
 2. **Command + 스페이스**를 누르고 **터미널**을 찾아 엽니다. 이 창에 명령을 입력합니다.
 3. `cd`를 입력하고 스페이스를 한 번 누릅니다. Finder에서 `kit.py`가 든 **폴더**를 이 창에 끌어다 놓고 Enter를 누르세요.
 4. `ls kit.py`라고 입력했을 때 `kit.py`가 나오면 준비됐습니다. 아래 명령은 같은 창에 한 줄씩 붙여 넣으세요.

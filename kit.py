@@ -64,7 +64,7 @@ def check(args):
     subprocess.run([sys.executable, '-B', 'tests/project_test.py'], cwd=ROOT, check=True)
     subprocess.run([sys.executable, '-B', 'tests/trial_test.py'], cwd=ROOT, check=True)
     subprocess.run([sys.executable, '-B', '-m', 'unittest', 'test_provider', 'test_first_owner',
-                    'test_handoff', 'test_apple_pipe'], cwd=ROOT / 'reference/python', check=True)
+                    'test_handoff', 'test_apple_pipe', 'test_bench'], cwd=ROOT / 'reference/python', check=True)
     extra = ['--sanitize'] if args.sanitize else []
     run('contract', *extra, *([] if args.dart else ['--no-dart']))
     with tempfile.TemporaryDirectory() as d:
@@ -118,8 +118,8 @@ def arduino_component(path):
 def board(args):
     profiles = [args.mode] if args.mode != 'basic' else []
     if args.arduino:
-        if args.mode != 'basic' or args.project:
-            raise ValueError('The Arduino example uses the included sample and basic mode')
+        if args.mode not in ('basic', 'inmp441') or args.project:
+            raise ValueError('Arduino supports basic or inmp441 on the reference board only')
         args.arduino = arduino_component(args.arduino)
         profiles += ['arduino']
     if args.project and args.mode not in ('basic', 'button'):
@@ -183,7 +183,8 @@ def main():
     p.add_argument('--mode', choices=['basic', 'inmp441'], default='inmp441')
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--port', required=True, type=native.port_name)
-    p.set_defaults(project=None, arduino=None)
+    p.add_argument('--arduino', type=Path)
+    p.set_defaults(project=None)
     sub.add_parser('monitor', help='Windows serial console, no flash').add_argument('--port', required=True)
     sub.add_parser('ports', help='List connected serial ports, no flash')
     p = sub.add_parser('trial', help='Create or check a local field sheet. No device access or upload.')

@@ -1,5 +1,7 @@
 # LX Device Kit을 이용한 작업 순서
 
+UNO R3, Raspberry Pi 4B 또는 Arduino 방식 ESP32-S3는 [목소리 실습](docs/PORTING.md#cost)을 따릅니다. 마지막에 [키 발급과 받아쓰기](docs/AI.md#imported)까지 안내하세요. 키는 사용자가 λx에 직접 입력하며 에이전트가 읽거나 저장하지 않습니다.
+
 첫 보드는 [ESP32-S3와 INMP441 실습](docs/ESP32.md)에서 시작하세요. [ESP32-S3 walkthrough](docs/ESP32.en.md).
 
 이 지침은 이 키트의 소스와 예제에 적용합니다. 첫 목표는 컴퓨터에서 합성음을 온전히 읽는 것입니다. 실제 기기 이름, 인증 정보, 녹음과 식별 가능한 로그는 예제로 쓰지 않습니다.
@@ -30,6 +32,8 @@
 
 <a id="english"></a>
 ## Working with LX Device Kit
+
+For Uno R3, Raspberry Pi 4B and Arduino on ESP32-S3, follow the [voice labs](docs/PORTING.en.md#cost). Finish with [key setup and transcription](docs/AI.en.md#imported). Leave key entry to the phone owner. Never read or store a key.
 
 **Windows:** Use [native build](docs/ESP32.en.md#native), [browser install](docs/ESP32.en.md#browser) or [PC pairing](docs/START.en.md#pc). In ESP-IDF 5.5.6 PowerShell run `python kit.py sample` and skip the Unix-only doctor and check. Leave software installation, port choice, writes, microphone access and approvals to the user.
 

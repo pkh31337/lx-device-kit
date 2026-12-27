@@ -224,11 +224,11 @@ def exports(link):
             SVC+'/char1':Input(link,RX,'write'), SVC+'/char2':Output(link), AD:Advertisement(link)}
 
 
-async def one_session(link, identity, name, deadline, show=pins, approve=prompt_yes, *, recorder=False):
+async def one_session(link, identity, name, deadline, show=pins, approve=prompt_yes, *, recorder=False, clip=None):
     async def work():
         await link.ready.wait()
         if not link.ended.is_set():
-            await serve(identity,link,name,deadline,show,approve,recorder=recorder)
+            await serve(identity,link,name,deadline,show,approve,recorder=recorder,clip=clip)
     job=asyncio.create_task(work())
     closed=asyncio.create_task(link.ended.wait())
     try:
@@ -242,7 +242,12 @@ async def one_session(link, identity, name, deadline, show=pins, approve=prompt_
         await asyncio.gather(job,closed,return_exceptions=True)
 
 
-async def main(args):
+async def main(args, *, clip=None):
+    if clip is not None:
+        from pc_audio import validate
+        validate(clip)
+        if args.recorder or args.forget:
+            raise ValueError("Choose a file-only session")
     if not re.fullmatch(r'hci[0-9]+',args.adapter):
         raise ValueError('specify a dedicated adapter such as hci1')
     identity=Identity(args.home,server=True)
@@ -275,11 +280,13 @@ async def main(args):
         registered=True
         await adv.call_register_advertisement(AD,{})
         advertising=True
-        print('Advertising LX Kit. One synthetic file. Ctrl-C stops the session.',flush=True)
+        print('Advertising LX Kit.', 'One synthetic file.' if clip is None else 'One microphone clip.',
+              'Ctrl-C stops the session.',flush=True)
         deadline=time.monotonic()+90
         if args.pair:
             print('Pairing window open for 90 s.',flush=True)
-        await asyncio.wait_for(one_session(link,identity,name,deadline,recorder=args.recorder), 180)
+        await asyncio.wait_for(one_session(link,identity,name,deadline,recorder=args.recorder,clip=clip),
+                               360 if clip is not None else 180)
     finally:
         link.stop()
         if advertising:

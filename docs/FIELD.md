@@ -1,5 +1,7 @@
 # 고급 실습과 다른 보드 구성
 
+**내 목소리로 시험하려면** [보드 선택](PORTING.md#cost) 후 [키 발급과 녹음 분석](AI.md#imported)을 따라 하세요. 아래 합성음은 통신 점검용입니다.
+
 처음 만드는 분은 [ESP32-S3와 INMP441 실습](ESP32.md)을 따라가세요. 이 장은 마이크가 없는 보드, 별도 PDM 마이크와 컴퓨터 수신기를 위한 보충 설명입니다. 아래 PDM 배선은 INMP441에 사용할 수 없습니다.
 
 
@@ -205,10 +207,10 @@ python reference/python/macos.py --home ../lx-mac-local --recorder
 ```sh
 git clone --branch 3.3.7 --depth 1 https://github.com/espressif/arduino-esp32.git ../arduino
 git -C ../arduino rev-parse HEAD
-python kit.py build --arduino ../arduino --out ../out-arduino
+python kit.py build --arduino ../arduino --mode inmp441 --out ../out-arduino
 ```
 
-대조한 리비전은 `c94a9a59dfc294e99a0637cb39a855b8d3e472b5`입니다. [starter.cpp](../examples/arduino/starter.cpp)의 `setup()`과 `loop()`에서 기본 합성음 예제를 실행합니다. USB 콘솔·버튼·마이크·사용자 프로젝트 옵션을 함께 주면 빌드를 중단합니다. 긴 대기 동작을 `loop()`에 추가하면 등록 확인이 지연될 수 있습니다.
+대조한 리비전은 `c94a9a59dfc294e99a0637cb39a855b8d3e472b5`입니다. [Arduino 실습](PORTING.md#arduino)에 따라 버튼으로 녹음하고 [λx로 가져와 받아쓰기](AI.md#imported)까지 확인하세요. `--mode inmp441`을 생략하면 합성음만 보냅니다. [UNO R3](PORTING.md#uno)는 별도 스케치를 사용합니다.
 
 ## 9. 막히면 한 단계씩 확인하기
 

@@ -151,6 +151,49 @@ class Connections(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(self.phone.pinned())
         self.assertIsNone(self.board.pinned())
 
+    async def test_bench_clip_both_formats_and_reconnect(self):
+        import hashlib
+        from bench import pi_wave, uno_wave
+        from test_bench import pi_frame, uno_frame
+        from session import Reader
+        for first, clip in [(True, uno_wave(uno_frame())), (False, pi_wave(pi_frame()))]:
+            radio = bluez.Link()
+            client = SimulatedGatt(radio)
+            link = reader.Link()
+            await link.attach(client)
+            shown = []
+            async def approve():
+                return first and shown == [(self.board.digest, self.phone.digest)]
+            job = asyncio.create_task(bluez.one_session(
+                radio, self.board, 'LX Pi', time.monotonic()+90,
+                lambda a,b: shown.append((a,b)), approve, clip=clip))
+            job.add_done_callback(lambda _: link.stop())
+            tls = reader.Channel(self.phone, link, enrollment=first, limit=link.fragment)
+            try:
+                await tls.handshake()
+                self.assertEqual(tls.peer, self.board.digest)
+                if first:
+                    self.phone.enroll(tls.peer)
+                api = Reader(tls)
+                await api.open()
+                self.assertEqual((api.grants, bool(shown)), (1, first))
+                page = await api.ask(8, api.generation, 0, 1)
+                item, = await api.ask(1, api.generation, 0)
+                self.assertEqual(page[3], [item])
+                self.assertEqual(item[3:7], [96044, hashlib.sha256(clip).digest(), 'PC audio', 2])
+                out = bytearray()
+                while len(out) < len(clip):
+                    at, chunk = await api.ask(2, *item[:3], len(out), api.limit)
+                    self.assertEqual(at, len(out))
+                    self.assertTrue(chunk)
+                    out.extend(chunk)
+                self.assertEqual(out, clip)
+                await api.ask(3)
+                await tls.close()
+            finally:
+                radio.stop()
+                await asyncio.gather(job, return_exceptions=True)
+
     async def test_one_file_reconnect_revoke(self):
         await self.session(True)
         self.assertEqual(self.phone.pinned(),self.board.digest)

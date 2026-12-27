@@ -19,6 +19,8 @@
 
 **한 가지만 골라 시작하세요.** 실시간 받아쓰기를 해 보려면 첫 줄을 고르세요. 녹음과 재생에는 키가 필요 없습니다. [시험음만 먼저 듣기](docs/START.md#windows)
 
+**Arduino나 Raspberry Pi를 갖고 계세요?**　[UNO R3와 마이크](docs/PORTING.md#uno) · [Raspberry Pi 4B](docs/PORTING.md#pi) · [Arduino 방식의 ESP32-S3](docs/PORTING.md#arduino) · [세 가지 가격 비교](docs/PORTING.md#cost)
+
 <a id="agent"></a>
 <details>
 <summary><strong>Claude Code · Codex 프롬프트 열기</strong></summary>
@@ -30,9 +32,15 @@ ESP32-S3-DevKitC-1 v1.1 N16R8과 INMP441로 버튼 녹음기를 만들어
 내 목소리 3초를 λx에서 듣고 싶어. 한국어로 한 단계씩 도와줘.
 보드가 아직 없어도 컴퓨터에서 가능한 단계는 지금 직접 실행해 줘.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.4/AGENTS.md
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.4/docs/ESP32.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.3.4
+https://github.com/pkh31337/lx-device-kit/blob/v0.4.0/AGENTS.md
+https://github.com/pkh31337/lx-device-kit/blob/v0.4.0/docs/ESP32.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.4.0
+
+내가 UNO R3, Raspberry Pi 4B 또는 Arduino 코드를 선택하면 아래 ESP32 기본 경로를
+건너뛰고 같은 태그의 docs/PORTING.md에서 그 보드의 가격과 핀 표를 먼저 확인해 줘.
+코드와 모의 시험은 네가, 조립과 실행 승인은 내가 할게. 시험음에서 끝내지 말고
+내 목소리 3초를 λx로 가져와 듣고 docs/AI.md#imported에서 받아쓰기까지 안내해 줘.
+API 키는 내가 폰에 입력해. 어디에도 요청하거나 저장하지 마.
 
 Windows에서는 docs/ESP32.md#native를 우선 읽어 줘. WSL 2와 Ubuntu는 설치하지 마.
 1번을 마친 뒤 ESP-IDF 5.5.6 PowerShell에서 python kit.py sample을 실행하고
@@ -42,7 +50,7 @@ python kit.py build --mode inmp441 --out ../lx-build로 만든 뒤 3번으로 �
 Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈춰 줘.
 설치, USB 쓰기, 블루투스 공개, 마이크와 등록 승인은 내가 직접 확인할게.
 
-1. 마지막 링크의 공개 저장소에서 태그 v0.3.4만 새 폴더 lx-kit에 받아 줘.
+1. 마지막 링크의 공개 저장소에서 태그 v0.4.0만 새 폴더 lx-kit에 받아 줘.
    같은 이름이 있으면 다른 작업 폴더를 써 줘. 태그와 커밋을 확인하고
    위 두 문서를 내려받은 폴더에서 먼저 읽어 줘. 기존 INMP441 예제를 써 줘.
 2. 운영체제와 도구를 확인해 줘. 키트용 Python 3.11 이상의 경로를 저장하고
@@ -72,7 +80,7 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 
 <a id="downloads"></a>
 
-[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/lx-device-kit-0.3.4.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/LX-Device-Kit-Guide.html)
+[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/LX-Device-Kit-Guide.html)
 
 <a id="app"></a>
 ## 1. 내 폰으로 녹음하고 실시간으로 받아써 보세요
@@ -132,7 +140,13 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 - **[Windows에서 시작](docs/START.md#pc)**　압축을 풀고 `Start-PC.cmd`를 엽니다. Windows 11과 폰에서 검색할 수 있는 블루투스가 필요합니다.
 - **[Mac에서 시작](docs/START.md#mac)**　터미널에 안내된 명령을 복사하세요. 처음 등록할 때와 다시 연결할 때가 다릅니다.
 
-폰의 **기록**에서 10초가 들리면 성공입니다. 여기서 끝내도 됩니다. [Windows PC로 내 목소리도 보내기](docs/START.md#voice)
+시험음이 들리면 **[Windows에서 내 목소리 녹음](docs/START.md#voice)** 또는 **[Mac과 Linux에서 녹음](docs/START.md#computer-mic)**을 따라 하세요. [OpenAI 키를 발급받고 방금 가져온 녹음 받아쓰기](docs/AI.md#imported)
+
+[UNO 조립 순서](docs/PORTING.md#uno)　·　[Pi 핀 찾기](docs/PORTING.md#pi)
+
+![Arduino UNO R3의 마이크와 버튼 연결](docs/bench/uno-assembly.jpg)
+
+![Raspberry Pi 4B의 마이크와 버튼 연결](docs/bench/pi-assembly.jpg)
 
 <a id="board"></a>
 ## 3. 내 녹음기의 첫 소리를 들어 보세요
@@ -171,6 +185,8 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 ![입력 확인, 녹음, Button test 가져오기](docs/art/take-ko.svg)
 
 **USB를 꽂고 창을 열어 둔 채 5분 안에** 같은 폰에서 **Button test**를 가져오세요. 보드를 다시 켜면 임시 녹음이 사라집니다. [소리가 안 들릴 때](docs/ESP32.md#help)
+
+[내 목소리를 재생한 다음 API 키를 만들고 받아쓰기](docs/AI.md#imported)
 
 <a id="develop"></a>
 ## 5. 나만의 프로그램을 만들고 싶다면
@@ -232,4 +248,4 @@ Windows에서는 바로 빌드할 수 있습니다. [WSL 2와 Ubuntu](docs/START
 
 [다른 보드에 이식하기](docs/PORTING.md) · [녹음기 설계](docs/RECORDER.md) · [통신 규격](docs/PROTOCOL.md) · [시험 방법](docs/TESTING.md) · [코딩 도구 안내](AGENTS.md) · [외부 구성요소](THIRD_PARTY.md) · [문제 신고](SECURITY.md)
 
-**LX Device Kit 0.3.4**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.4.0**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)

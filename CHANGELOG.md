@@ -2,6 +2,10 @@
 
 [한국어 첫 화면](README.md) · [English](#english)
 
+## 0.4.0 · 직접 만든 녹음기로 받아쓰기
+
+[Arduino UNO R3와 Raspberry Pi 4B](docs/PORTING.md#cost), Arduino 기반 ESP32-S3에서 버튼을 눌러 목소리를 녹음합니다. Mac과 Linux의 마이크 예제도 추가했습니다. [키 발급과 받아쓰기](docs/AI.md#imported)까지 안내합니다. 기존 기기의 통신 규격과 등록 절차는 그대로입니다. 새 보드와 실제 폰에서의 확인은 남았습니다.
+
 ## 0.3.4 · 처음 쓰는 분을 위한 OpenAI 결제 안내
 
 [카드 등록과 첫 충전](docs/AI.md#billing)을 실제 화면 다섯 장으로 안내합니다. 잔액이 있으면 바로 키 만들기로 넘어가세요. 앱과 기기는 그대로 쓰세요.
@@ -60,6 +64,10 @@
 C 기기, Dart 앱과 독립 Python 예제에서 파일을 읽습니다. 기기가 지원하고 양쪽에서 승인한 범위 안에서 실시간 음성, 상태, 설정, 편집 결과, 사본, Wi-Fi와 서명 업데이트를 추가할 수 있습니다. 소스와 실습 자료, 합성 시험음만 배포합니다. 기존 제품의 설치 파일이나 등록 정보는 포함하지 않습니다.
 
 <a id="english"></a>
+## 0.4.0 · Transcribe your own recording
+
+[Arduino Uno R3, Raspberry Pi 4B and Arduino on ESP32-S3](docs/PORTING.en.md#cost) now have voice labs. Mac and Linux can use their default microphone too. [Create a key and transcribe the imported clip](docs/AI.en.md#imported). Existing devices use the same protocol and pairing procedure. Physical board and phone checks remain pending.
+
 ## 0.3.4 · Your first OpenAI API credits
 
 Five screenshots show [how to add a card and make a one-time purchase](docs/AI.en.md#billing). If you have credits, skip to creating a key. No app or firmware update is needed.

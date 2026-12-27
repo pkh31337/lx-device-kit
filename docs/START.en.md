@@ -2,11 +2,11 @@
 
 [Use Windows](#pc) · [Use Mac](#mac) · [Troubleshooting](#help) · [Home](../README.en.md#make)
 
-**Choose Windows or Mac below.** Connect over Bluetooth and bring a ten-second test clip into λx. You can leave the microphone off and skip AI setup.
+**Record your own voice on [Windows](#voice) or [Mac and Linux](#computer-mic).** Use the ten-second tone to check the connection first. Finish by [creating a key and transcribing your words](AI.en.md#imported).
 
 **On the phone**　Install λx and turn on Bluetooth. If you see **Demo mode**, turn the virtual switch off and tap **Exit**. Keep the phone near the computer.
 
-**On the computer**　[Download the source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/lx-device-kit-0.3.4.zip) and extract it on your computer. It contains all the kit files.
+**On the computer**　[Download the source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip) and extract it on your computer. It contains all the kit files.
 
 <a id="windows"></a>
 ## Want to hear the sample first?
@@ -61,6 +61,24 @@ You need a Windows 11 x64 PC and a phone running λx. Your Bluetooth adapter nee
 
 [Home](../README.en.md#make) · [Connect a board](ESP32.en.md#browser)
 
+**After importing PC audio**, [create a key and transcribe the clip](AI.en.md#imported).
+
+<a id="computer-mic"></a>
+## Record with the microphone on a Mac or Linux computer
+
+Extract the [source ZIP](../README.en.md#downloads) and open the folder containing `kit.py` in a terminal. See [Mac step 1](#mac) for help. Use Python 3.12. Linux requires PortAudio and a BlueZ adapter with peripheral support.
+
+```sh
+python3.12 -m venv ../lx-voice
+. ../lx-voice/bin/activate
+python -m pip install -r reference/python/requirements.txt sounddevice==0.5.6
+python reference/python/bench.py pc --mic
+```
+
+Get consent, type `RECORD`, allow microphone access and speak for three seconds. Type `SHARE`, [compare both fingerprints and import PC audio](PORTING.en.md#listen). [Create your key and transcribe the clip](AI.en.md#imported). Repeat just the last command for another take. Your default microphone must support mono 16 kHz input.
+
+The Mac test tone below creates a separate device registration. Skip it if your voice clip already works.
+
 <a id="mac"></a>
 ## Play the clip on a phone using a Mac
 
@@ -68,7 +86,7 @@ The Mac advertises a read-only recorder with a single synthetic original. Keep t
 
 ### 1. Open the extracted folder in Terminal
 
-1. Double-click the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/lx-device-kit-0.3.4.zip) and find the folder containing `kit.py`.
+1. Double-click the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.4.0/lx-device-kit-0.4.0.zip) and find the folder containing `kit.py`.
 2. Press **Command + Space**, find **Terminal** and open it. This is where you enter commands.
 3. Type `cd` followed by a space. Drag the **folder** containing `kit.py` from Finder into Terminal. Press Return.
 4. Enter `ls kit.py`. If it prints `kit.py`, you are in the right place. Paste the commands below one line at a time.

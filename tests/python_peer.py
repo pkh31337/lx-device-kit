@@ -32,7 +32,7 @@ class Pipe:
 
 async def test(folder, caps, mode, limit):
     if (not 1 <= limit <= 512 or caps not in (1, 2, 3, 5)
-            or mode not in ('open', 'closed', 'hidden', 'refuse', 'expire', 'deny-live')):
+            or mode not in ('open', 'closed', 'hidden', 'refuse', 'expire', 'deny-live', 'uno-wav', 'pi-wav')):
         raise ValueError('use the local interoperability runner')
     secure(folder, True)
     home = Identity(folder, server=True)
@@ -55,7 +55,12 @@ async def test(folder, caps, mode, limit):
             return
         if first:
             home.enroll(tls.peer)
-        s = Session('My Device', lambda: home.forget(tls.peer), caps=caps,
+        clip = None
+        if mode in ('uno-wav', 'pi-wav'):
+            from bench import uno_wave, pi_wave
+            from test_bench import uno_frame, pi_frame
+            clip = uno_wave(uno_frame()) if mode == 'uno-wav' else pi_wave(pi_frame())
+        s = Session('My Device', lambda: home.forget(tls.peer), caps=caps, clip=clip,
                     approve_live=lambda: mode != 'deny-live')
         while not s.finished:
             body = initial if count == 0 else await tls.receive()

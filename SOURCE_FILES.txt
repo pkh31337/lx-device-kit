@@ -108,6 +108,10 @@ docs/art/parts-en.svg
 docs/art/parts-ko.svg
 docs/art/pcvoice-en.svg
 docs/art/pcvoice-ko.svg
+docs/art/pi-header-en.svg
+docs/art/pi-header-ko.svg
+docs/art/pi-map-en.svg
+docs/art/pi-map-ko.svg
 docs/art/pins-en.svg
 docs/art/pins-ko.svg
 docs/art/playback-en.svg
@@ -128,10 +132,14 @@ docs/art/take-en.svg
 docs/art/take-ko.svg
 docs/art/terminal-en.svg
 docs/art/terminal-ko.svg
+docs/art/uno-map-en.svg
+docs/art/uno-map-ko.svg
 docs/art/unpack-en.svg
 docs/art/unpack-ko.svg
 docs/art/unplug-en.svg
 docs/art/unplug-ko.svg
+docs/art/voice-path-en.svg
+docs/art/voice-path-ko.svg
 docs/art/wiring-en.svg
 docs/bench/assembly.jpg
 docs/bench/board.jpg
@@ -140,8 +148,14 @@ docs/bench/detail.jpg
 docs/bench/jumper.jpg
 docs/bench/mic.jpg
 docs/bench/ohm.jpg
+docs/bench/pi-assembly.jpg
+docs/bench/pi-detail.jpg
+docs/bench/pi-top.jpg
 docs/bench/press.jpg
 docs/bench/top.jpg
+docs/bench/uno-assembly.jpg
+docs/bench/uno-detail.jpg
+docs/bench/uno-top.jpg
 docs/bench/usb.jpg
 docs/board.svg
 docs/icons/app.svg
@@ -201,6 +215,7 @@ esp/lx_radio.c
 esp/lx_radio.h
 esp/lx_unit.c
 esp/lx_unit.h
+examples/UnoMic/UnoMic.ino
 examples/arduino/starter.cpp
 examples/esp32s3/CMakeLists.txt
 examples/esp32s3/main/CMakeLists.txt
@@ -282,6 +297,7 @@ recorder/pcm.h
 recorder/record_names.c
 recorder/record_names.h
 reference/python/apple_pipe.py
+reference/python/bench.py
 reference/python/bluez.py
 reference/python/first_owner.py
 reference/python/handoff.py
@@ -293,6 +309,7 @@ reference/python/reader.py
 reference/python/requirements.txt
 reference/python/session.py
 reference/python/test_apple_pipe.py
+reference/python/test_bench.py
 reference/python/test_desktop.py
 reference/python/test_first_owner.py
 reference/python/test_handoff.py
