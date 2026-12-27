@@ -1,6 +1,6 @@
 name: lx_device
 description: LX device development profile. Ordered BLE transport, TLS and media client.
-version: 0.2.0-dev.3
+version: 0.2.0
 publish_to: none
 environment:
   sdk: '>=3.6.0 <4.0.0'

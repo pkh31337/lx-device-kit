@@ -1,39 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="365" viewBox="0 0 1080 365" role="img" aria-labelledby="title description">
 <title id="title">Loading the entire list</title><desc id="description">Read 12 entries, then the final entry.</desc>
-<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#0D1A30"/><stop offset="1" stop-color="#1B3447"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
+<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#09090B"/><stop offset="1" stop-color="#1C1C20"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
 <rect x="0" y="0" width="1080" height="365" rx="28" fill="url(#night)" stroke="none" stroke-width="1"/>
-<rect x="0" y="0" width="1080" height="365" rx="28" fill="url(#dots)" stroke="none" stroke-width="1"/>
-<text x="44" y="57" font-weight="750" font-size="32" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">Loading the entire list</text>
-<rect x="35" y="105" width="674" height="160" rx="15" fill="#142439" stroke="#435976" stroke-width="1"/>
-<text x="61" y="151" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">First request</text>
-<rect x="62" y="182" width="42" height="46" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="83" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">1</text>
-<rect x="114" y="182" width="42" height="46" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="135" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">2</text>
-<rect x="166" y="182" width="42" height="46" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="187" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">3</text>
-<rect x="218" y="182" width="42" height="46" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="239" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">4</text>
-<rect x="270" y="182" width="42" height="46" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="291" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">5</text>
-<rect x="322" y="182" width="42" height="46" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="343" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">6</text>
-<rect x="374" y="182" width="42" height="46" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="395" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">7</text>
-<rect x="426" y="182" width="42" height="46" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="447" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">8</text>
-<rect x="478" y="182" width="42" height="46" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="499" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">9</text>
-<rect x="530" y="182" width="42" height="46" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="551" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">10</text>
-<rect x="582" y="182" width="42" height="46" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="603" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">11</text>
-<rect x="634" y="182" width="42" height="46" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="655" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">12</text>
-<rect x="745" y="105" width="287" height="160" rx="15" fill="#142439" stroke="#435976" stroke-width="1"/>
-<text x="771" y="151" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">Next request</text>
-<rect x="772" y="182" width="42" height="46" rx="7" fill="#FFCB87" stroke="none" stroke-width="1"/>
-<text x="793" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">13</text>
-<text x="839" y="214" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFCB87" text-anchor="start">Last entry</text>
-<text x="540" y="320" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="middle">The first request stops at 12. All 13 recordings are available.</text>
+<text x="44" y="57" font-weight="750" font-size="32" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F4F4F6" text-anchor="start">Loading the entire list</text>
+<rect x="35" y="105" width="674" height="160" rx="15" fill="#101012" stroke="#56565b" stroke-width="1"/>
+<text x="61" y="151" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">First request</text>
+<rect x="62" y="182" width="42" height="46" rx="7" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="83" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">1</text>
+<rect x="114" y="182" width="42" height="46" rx="7" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="135" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">2</text>
+<rect x="166" y="182" width="42" height="46" rx="7" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="187" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">3</text>
+<rect x="218" y="182" width="42" height="46" rx="7" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="239" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">4</text>
+<rect x="270" y="182" width="42" height="46" rx="7" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="291" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">5</text>
+<rect x="322" y="182" width="42" height="46" rx="7" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="343" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">6</text>
+<rect x="374" y="182" width="42" height="46" rx="7" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="395" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">7</text>
+<rect x="426" y="182" width="42" height="46" rx="7" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="447" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">8</text>
+<rect x="478" y="182" width="42" height="46" rx="7" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="499" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">9</text>
+<rect x="530" y="182" width="42" height="46" rx="7" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="551" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">10</text>
+<rect x="582" y="182" width="42" height="46" rx="7" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="603" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">11</text>
+<rect x="634" y="182" width="42" height="46" rx="7" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="655" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">12</text>
+<rect x="745" y="105" width="287" height="160" rx="15" fill="#101012" stroke="#56565b" stroke-width="1"/>
+<text x="771" y="151" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">Next request</text>
+<rect x="772" y="182" width="42" height="46" rx="7" fill="#FFC24B" stroke="none" stroke-width="1"/>
+<text x="793" y="213" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">13</text>
+<text x="839" y="214" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFC24B" text-anchor="start">Last entry</text>
+<text x="540" y="320" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#D4B46C" text-anchor="middle">The first request stops at 12. All 13 recordings are available.</text>
 </svg>

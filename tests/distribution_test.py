@@ -84,6 +84,16 @@ class ExportTest(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 links(text)
 
+    def test_only_reviewed_app_images(self):
+        with self.assertRaises(ValueError):
+            package.check_name("docs/screens/user.png")
+        name = "docs/screens/summary-ko.png"
+        raw = package.get_file(package.ROOT, name)
+        (self.root / name).parent.mkdir(parents=True)
+        (self.root / name).write_bytes(raw + b'extra')
+        with self.assertRaises(ValueError):
+            package.get_file(self.root, name)
+
     def test_manifest_ambiguity(self):
         content = (package.ROOT / package.MANIFEST).read_text()
         for bad in (content + 'kit.py\n', 'A.c\na.c\n' + content,

@@ -2,6 +2,10 @@
 
 이 키트의 직접 작성한 소스와 문서, 도해 및 10초 합성 시험음은 [Apache-2.0](LICENSE)으로 제공합니다. [원문](https://www.apache.org/licenses/LICENSE-2.0)과 함께 확인하세요. 키트는 외부 런타임, 플랫폼 도구, 설치 파일, 폰트나 제조사 바이너리를 포함하지 않습니다.
 
+`docs/screens/`의 이미지는 람다엑스 앱에서 예시 대화로 만든 화면입니다. 사용자 녹음이나 실제 상담 내용은 들어 있지 않습니다.
+
+The screenshots in `docs/screens/` show the LambdaX app with scripted conversations and sample data.
+
 아래 항목은 개발 환경에서 별도로 설치합니다. 제품에 넣을 때는 실제로 선택한 버전의 라이선스, 파일별 표시와 배포 조건을 확인하세요.
 
 | 범위 | 용도 | 원본과 조건 |

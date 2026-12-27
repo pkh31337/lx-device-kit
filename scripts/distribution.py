@@ -16,8 +16,23 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.2.0-dev.3'
-MANDATORY = {MANIFEST, 'LICENSE', 'README.md', 'kit.py', 'SECURITY.md', 'AGENTS.md', 'CLAUDE.md',
+VERSION = '0.2.0'
+# Only these reviewed demo captures may enter a release.
+SCREENSHOTS = {
+    'docs/screens/coach-en.png': 'e74ba4545e01ceecded6384a9f5cf0d40b5640b5c719e741ee2e9db38e567737',
+    'docs/screens/coach-ko.png': '02ea1810ce0d4334e035c5bef96345db6940660ba4e2196573a1874ea130f19c',
+    'docs/screens/interpret-en.png': '6f208d2c5e4d22c8f3b1a9295d1076e676b38e0be333e497fdd2221a189216c5',
+    'docs/screens/interpret-ko.png': '5bf3519fa67183bb6c0e0063bca8a2f20122795f61c6bddca8af0481689a2e0a',
+    'docs/screens/minutes-en.png': '59f48e8cc99e8104678d63b7812ddf6f51491d94107759df414a3e2f4d052ab4',
+    'docs/screens/minutes-ko.png': 'b8bb47c6ed9024855ed5be74731a6540c5e75d1fbff160ecb6eb9f82eab04ceb',
+    'docs/screens/partner-en.png': 'e51692959832a493ee3924092117e2d36a5366792bc3c580c7cd7ebab8d0e8d6',
+    'docs/screens/partner-ko.png': '55a6e63549b7e20292fd94004e247f5a92dbb826b2c83260085ca4fff629ea96',
+    'docs/screens/summary-en.png': '25479a3dbbc6853caa65f7ee71ca85c649e0d2a3055db1abe7496d61047e4110',
+    'docs/screens/summary-ko.png': 'bacfbf7a1db07c96e4357b71cbd8b450847f401c2501baef76ce4a13548b8664',
+    'docs/screens/transcript-en.png': '1f3ff94c06c25cc2e39ae4410676ec19af01b0d90974da145a1fad73a29e8769',
+    'docs/screens/transcript-ko.png': '201190a6597288df5d2db4da3b11fcc7b11ce6f65456d6516f113c18117e0930',
+}
+MANDATORY = set(SCREENSHOTS) | {MANIFEST, 'LICENSE', 'README.md', 'kit.py', 'SECURITY.md', 'AGENTS.md', 'CLAUDE.md',
              'THIRD_PARTY.md', 'protocol/profile.json', 'protocol/lx.cddl', '.gitignore', TONE,
              'scripts/distribution.py', 'scripts/trial.py', 'tests/trial_test.py',
              'dart/pubspec.yaml', 'docs/PORTING.md', 'docs/TESTING.md'}
@@ -39,7 +54,7 @@ def digest(data):
 
 
 def check_name(name):
-    if name in NAMES or name == TONE:
+    if name in NAMES or name == TONE or name in SCREENSHOTS:
         return
     path = PurePosixPath(name)
     require(not name.lower().startswith('out/') and
@@ -88,6 +103,9 @@ def get_file(root, name):
         require(os.path.samestat(info, actual), 'File changed during inspection')
         data = f.read(LIMIT + 1)
         require(len(data) == info.st_size, 'Source size changed during inspection')
+    if name in SCREENSHOTS:
+        require(digest(data) == SCREENSHOTS[name], 'Unexpected app capture')
+        return data
     if name == TONE:
         require(digest(data) == fixture.SHA, 'Unexpected audio')
         require(fixture.inspect(data)['valid_samples'] == 160000, 'Example duration changed')
@@ -121,7 +139,7 @@ def check_links(files):
             if path.endswith('/'):
                 require(not image and not fragment and any(n.startswith(dest + '/') for n in files), error)
             else:
-                require(dest in files and (not image or dest.endswith('.svg')), error)
+                require(dest in files and (not image or dest.endswith('.svg') or dest in SCREENSHOTS), error)
             if fragment:
                 require(dest.endswith('.md') and f'id="{fragment}"' in files[dest].decode(), error)
 
@@ -136,7 +154,7 @@ def collect(root):
     files = {name: raw if name == MANIFEST else get_file(root, name) for name in names}
     require(sum(map(len, files.values())) <= 8 * LIMIT, 'Source bundle too large')
     profile = json.loads(files['protocol/profile.json'])
-    require(profile['wire'] == 2 and profile['version'] == VERSION and
+    require(profile['wire'] == 2 and profile['stage'] == 'release' and profile['version'] == VERSION and
             profile['sample'] == dict(file=TONE, bytes=len(files[TONE]), sha256=digest(files[TONE]),
                                       samples16k=160000, duration_ms=10000), 'Unexpected release profile')
     require(('version: ' + VERSION) in files['dart/pubspec.yaml'].decode().splitlines(), 'SDK version mismatch')

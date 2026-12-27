@@ -22,7 +22,7 @@ python3 kit.py new ../my-recorder --name "첫 녹음기"
 python3 kit.py test-project ../my-recorder --sanitize
 ```
 
-- `device.json`에는 `{"name": "첫 녹음기"}`가 들어갑니다. 이름은 빈칸뿐인 값이나 제어 문자를 제외한 UTF-8 1~64바이트입니다. 이름을 바꿔 시험을 반복해 보세요.
+- `device.json`에는 `{"name": "첫 녹음기"}`가 들어갑니다. 이름은 빈칸뿐인 값이나 제어 문자를 제외한 UTF-8 1 – 64바이트입니다. 이름을 바꿔 시험을 반복해 보세요.
 - `sample.opus`가 기기에 내장될 모노 Ogg Opus입니다. `new`의 `--sample`로 직접 만든 짧은 합성음을 지정할 수 있습니다. 이 예제에는 256 KiB 한도가 있습니다.
 - `source.c`는 빌드 과정에서 생성되는 `sample.inc`를 사용합니다. [lx_source](../include/lx_device.h)의 읽기 콜백 네 개와 이름을 돌려줍니다. 사용자 코드를 컴파일하고 실행하므로 신뢰하는 폴더에서만 시험하세요.
 - `test-project`가 확인하는 대상은 읽기 전용 파일 **한 건**입니다. 여러 파일의 구현은 [목록과 중단 시험](../scripts/session.py)을 사용하세요. 시험용 고정 승인은 로컬 파이프에만 있으며 실제 보드에서는 [링크 코드](../esp/lx_pair.c)가 인증을 맡습니다.

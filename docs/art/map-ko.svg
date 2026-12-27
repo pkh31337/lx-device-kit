@@ -1,405 +1,405 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-labelledby="title description">
 <title id="title">버튼과 마이크를 한 줄씩 연결하기</title><desc id="description">버튼은 e3과 e5, 마이크는 8, 10, 14, 18, 22번 줄을 사용합니다.</desc>
-<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#0D1A30"/><stop offset="1" stop-color="#1B3447"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
+<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#09090B"/><stop offset="1" stop-color="#1C1C20"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
 <rect x="0" y="0" width="1080" height="1080" rx="28" fill="url(#night)" stroke="none" stroke-width="1"/>
 <rect x="0" y="0" width="1080" height="1080" rx="28" fill="url(#dots)" stroke="none" stroke-width="1"/>
-<text x="44" y="57" font-weight="750" font-size="32" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">버튼과 마이크를 한 줄씩 연결하기</text>
-<text x="45" y="101" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">보드에서 출발</text>
-<text x="525" y="101" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="middle">빵판 왼쪽</text>
-<text x="790" y="101" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">부품의 단자 이름</text>
-<rect x="343" y="120" width="350" height="891" rx="18" fill="#E2EDF8" stroke="none" stroke-width="1"/>
-<rect x="674" y="120" width="19" height="891" rx="5" fill="#B4C5D4" stroke="none" stroke-width="1"/>
-<text x="423" y="154" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#142439" text-anchor="middle">a</text>
-<text x="477" y="154" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#142439" text-anchor="middle">b</text>
-<text x="531" y="154" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#142439" text-anchor="middle">c</text>
-<text x="585" y="154" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#142439" text-anchor="middle">d</text>
-<text x="639" y="154" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#142439" text-anchor="middle">e</text>
-<text x="372" y="193" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">1</text>
-<rect x="414" y="178" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="187" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="178" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="187" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="178" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="187" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="178" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="187" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="178" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="187" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="229" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">2</text>
-<rect x="414" y="214" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="223" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="214" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="223" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="214" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="223" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="214" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="223" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="214" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="223" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
+<text x="44" y="57" font-weight="750" font-size="32" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F4F4F6" text-anchor="start">버튼과 마이크를 한 줄씩 연결하기</text>
+<text x="45" y="101" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">보드에서 출발</text>
+<text x="525" y="101" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="middle">빵판 왼쪽</text>
+<text x="790" y="101" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">부품의 단자 이름</text>
+<rect x="343" y="120" width="350" height="891" rx="18" fill="#ebebf0" stroke="none" stroke-width="1"/>
+<rect x="674" y="120" width="19" height="891" rx="5" fill="#c2c2c7" stroke="none" stroke-width="1"/>
+<text x="423" y="154" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101012" text-anchor="middle">a</text>
+<text x="477" y="154" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101012" text-anchor="middle">b</text>
+<text x="531" y="154" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101012" text-anchor="middle">c</text>
+<text x="585" y="154" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101012" text-anchor="middle">d</text>
+<text x="639" y="154" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101012" text-anchor="middle">e</text>
+<text x="372" y="193" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">1</text>
+<rect x="414" y="178" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="187" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="178" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="187" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="178" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="187" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="178" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="187" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="178" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="187" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="229" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">2</text>
+<rect x="414" y="214" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="223" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="214" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="223" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="214" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="223" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="214" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="223" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="214" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="223" r="6" fill="#141416" stroke="none" stroke-width="1"/>
 <rect x="401" y="244" width="260" height="30" rx="7" fill="#C5B3FF" stroke="none" stroke-width="1"/>
-<text x="372" y="265" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">3</text>
-<rect x="414" y="250" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="259" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="250" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="259" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="250" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="259" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="250" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="259" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="250" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="259" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="301" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">4</text>
-<rect x="414" y="286" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="295" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="286" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="295" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="286" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="295" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="286" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="295" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="286" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="295" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="401" y="316" width="260" height="30" rx="7" fill="#86B3FF" stroke="none" stroke-width="1"/>
-<text x="372" y="337" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">5</text>
-<rect x="414" y="322" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="331" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="322" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="331" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="322" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="331" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="322" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="331" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="322" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="331" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="373" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">6</text>
-<rect x="414" y="358" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="367" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="358" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="367" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="358" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="367" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="358" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="367" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="358" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="367" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="409" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">7</text>
-<rect x="414" y="394" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="403" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="394" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="403" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="394" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="403" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="394" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="403" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="394" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="403" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="401" y="424" width="260" height="30" rx="7" fill="#FF858D" stroke="none" stroke-width="1"/>
-<text x="372" y="445" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">8</text>
-<rect x="414" y="430" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="439" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="430" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="439" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="430" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="439" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="430" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="439" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="430" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="439" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="481" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">9</text>
-<rect x="414" y="466" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="475" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="466" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="475" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="466" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="475" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="466" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="475" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="466" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="475" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="401" y="496" width="260" height="30" rx="7" fill="#86B3FF" stroke="none" stroke-width="1"/>
-<text x="372" y="517" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">10</text>
-<rect x="414" y="502" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="511" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="502" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="511" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="502" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="511" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="502" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="511" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="502" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="511" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="553" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">11</text>
-<rect x="414" y="538" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="547" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="538" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="547" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="538" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="547" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="538" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="547" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="538" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="547" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="589" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">12</text>
-<rect x="414" y="574" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="583" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="574" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="583" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="574" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="583" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="574" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="583" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="574" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="583" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="625" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">13</text>
-<rect x="414" y="610" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="619" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="610" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="619" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="610" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="619" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="610" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="619" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="610" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="619" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="401" y="640" width="260" height="30" rx="7" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="372" y="661" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">14</text>
-<rect x="414" y="646" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="655" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="646" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="655" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="646" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="655" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="646" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="655" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="646" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="655" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="697" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">15</text>
-<rect x="414" y="682" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="691" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="682" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="691" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="682" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="691" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="682" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="691" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="682" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="691" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="733" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">16</text>
-<rect x="414" y="718" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="727" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="718" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="727" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="718" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="727" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="718" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="727" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="718" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="727" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="769" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">17</text>
-<rect x="414" y="754" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="763" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="754" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="763" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="754" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="763" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="754" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="763" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="754" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="763" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="401" y="784" width="260" height="30" rx="7" fill="#F7C97D" stroke="none" stroke-width="1"/>
-<text x="372" y="805" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">18</text>
-<rect x="414" y="790" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="799" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="790" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="799" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="790" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="799" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="790" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="799" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="790" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="799" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="841" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">19</text>
-<rect x="414" y="826" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="835" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="826" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="835" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="826" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="835" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="826" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="835" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="826" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="835" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="877" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">20</text>
-<rect x="414" y="862" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="871" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="862" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="871" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="862" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="871" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="862" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="871" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="862" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="871" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="913" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">21</text>
-<rect x="414" y="898" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="907" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="898" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="907" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="898" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="907" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="898" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="907" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="898" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="907" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
+<text x="372" y="265" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">3</text>
+<rect x="414" y="250" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="259" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="250" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="259" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="250" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="259" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="250" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="259" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="250" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="259" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="301" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">4</text>
+<rect x="414" y="286" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="295" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="286" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="295" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="286" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="295" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="286" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="295" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="286" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="295" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="401" y="316" width="260" height="30" rx="7" fill="#70B5FF" stroke="none" stroke-width="1"/>
+<text x="372" y="337" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">5</text>
+<rect x="414" y="322" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="331" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="322" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="331" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="322" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="331" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="322" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="331" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="322" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="331" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="373" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">6</text>
+<rect x="414" y="358" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="367" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="358" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="367" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="358" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="367" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="358" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="367" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="358" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="367" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="409" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">7</text>
+<rect x="414" y="394" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="403" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="394" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="403" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="394" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="403" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="394" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="403" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="394" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="403" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="401" y="424" width="260" height="30" rx="7" fill="#FF6158" stroke="none" stroke-width="1"/>
+<text x="372" y="445" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">8</text>
+<rect x="414" y="430" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="439" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="430" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="439" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="430" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="439" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="430" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="439" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="430" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="439" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="481" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">9</text>
+<rect x="414" y="466" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="475" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="466" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="475" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="466" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="475" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="466" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="475" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="466" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="475" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="401" y="496" width="260" height="30" rx="7" fill="#70B5FF" stroke="none" stroke-width="1"/>
+<text x="372" y="517" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">10</text>
+<rect x="414" y="502" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="511" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="502" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="511" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="502" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="511" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="502" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="511" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="502" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="511" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="553" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">11</text>
+<rect x="414" y="538" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="547" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="538" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="547" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="538" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="547" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="538" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="547" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="538" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="547" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="589" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">12</text>
+<rect x="414" y="574" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="583" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="574" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="583" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="574" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="583" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="574" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="583" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="574" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="583" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="625" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">13</text>
+<rect x="414" y="610" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="619" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="610" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="619" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="610" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="619" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="610" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="619" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="610" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="619" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="401" y="640" width="260" height="30" rx="7" fill="#61D5C3" stroke="none" stroke-width="1"/>
+<text x="372" y="661" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">14</text>
+<rect x="414" y="646" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="655" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="646" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="655" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="646" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="655" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="646" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="655" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="646" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="655" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="697" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">15</text>
+<rect x="414" y="682" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="691" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="682" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="691" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="682" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="691" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="682" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="691" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="682" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="691" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="733" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">16</text>
+<rect x="414" y="718" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="727" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="718" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="727" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="718" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="727" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="718" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="727" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="718" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="727" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="769" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">17</text>
+<rect x="414" y="754" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="763" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="754" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="763" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="754" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="763" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="754" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="763" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="754" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="763" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="401" y="784" width="260" height="30" rx="7" fill="#FFD081" stroke="none" stroke-width="1"/>
+<text x="372" y="805" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">18</text>
+<rect x="414" y="790" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="799" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="790" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="799" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="790" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="799" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="790" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="799" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="790" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="799" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="841" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">19</text>
+<rect x="414" y="826" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="835" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="826" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="835" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="826" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="835" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="826" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="835" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="826" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="835" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="877" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">20</text>
+<rect x="414" y="862" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="871" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="862" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="871" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="862" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="871" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="862" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="871" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="862" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="871" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="913" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">21</text>
+<rect x="414" y="898" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="907" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="898" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="907" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="898" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="907" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="898" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="907" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="898" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="907" r="6" fill="#141416" stroke="none" stroke-width="1"/>
 <rect x="401" y="928" width="260" height="30" rx="7" fill="#FFAC72" stroke="none" stroke-width="1"/>
-<text x="372" y="949" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">22</text>
-<rect x="414" y="934" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="943" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="934" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="943" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="934" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="943" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="934" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="943" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="934" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="943" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<text x="372" y="985" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#69819B" text-anchor="middle">23</text>
-<rect x="414" y="970" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="979" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="468" y="970" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="477" cy="979" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="522" y="970" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="979" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="576" y="970" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="979" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="630" y="970" width="18" height="18" rx="4" fill="#69819B" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="979" r="6" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="30" y="230" width="250" height="58" rx="11" fill="#142439" stroke="#C5B3FF" stroke-width="2"/>
-<text x="50" y="267" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">J1-6</text>
+<text x="372" y="949" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">22</text>
+<rect x="414" y="934" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="943" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="934" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="943" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="934" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="943" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="934" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="943" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="934" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="943" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<text x="372" y="985" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76767E" text-anchor="middle">23</text>
+<rect x="414" y="970" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="979" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="468" y="970" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="477" cy="979" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="522" y="970" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="979" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="576" y="970" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="979" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="630" y="970" width="18" height="18" rx="4" fill="#76767E" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="979" r="6" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="30" y="230" width="250" height="58" rx="11" fill="#101012" stroke="#C5B3FF" stroke-width="2"/>
+<text x="50" y="267" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">J1-6</text>
 <text x="208" y="268" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C5B3FF" text-anchor="middle">6</text>
-<path d="M283 259H423" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283 259H423" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M283 259H423" stroke="#C5B3FF" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="423" cy="259" r="14" fill="#101D31" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="259" r="14" fill="#141416" stroke="none" stroke-width="1"/>
 <circle cx="423" cy="259" r="8" fill="#C5B3FF" stroke="none" stroke-width="1"/>
-<rect x="30" y="302" width="250" height="58" rx="11" fill="#142439" stroke="#86B3FF" stroke-width="2"/>
-<text x="50" y="339" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">J1-22</text>
-<text x="208" y="340" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#86B3FF" text-anchor="middle">G</text>
-<path d="M283 331H423" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M283 331H423" stroke="#86B3FF" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="423" cy="331" r="14" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="331" r="8" fill="#86B3FF" stroke="none" stroke-width="1"/>
-<rect x="30" y="410" width="250" height="58" rx="11" fill="#142439" stroke="#FF858D" stroke-width="2"/>
-<text x="50" y="447" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">J1-1</text>
-<text x="208" y="448" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FF858D" text-anchor="middle">3V3</text>
-<path d="M283 439H423" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M283 439H423" stroke="#FF858D" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="423" cy="439" r="14" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="439" r="8" fill="#FF858D" stroke="none" stroke-width="1"/>
-<path d="M639 439H800" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M639 439H800" stroke="#FF858D" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="639" cy="439" r="14" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="439" r="8" fill="#FF858D" stroke="none" stroke-width="1"/>
-<rect x="794" y="409" width="251" height="60" rx="11" fill="#142439" stroke="#FF858D" stroke-width="2"/>
-<text x="812" y="447" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">e8</text>
-<text x="954" y="447" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FF858D" text-anchor="middle">VDD</text>
-<rect x="30" y="482" width="250" height="58" rx="11" fill="#142439" stroke="#86B3FF" stroke-width="2"/>
-<text x="50" y="519" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">J3-1</text>
-<text x="208" y="520" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#86B3FF" text-anchor="middle">G</text>
-<path d="M283 511H423" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M283 511H423" stroke="#86B3FF" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="423" cy="511" r="14" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="511" r="8" fill="#86B3FF" stroke="none" stroke-width="1"/>
-<path d="M639 511H800" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M639 511H800" stroke="#86B3FF" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="639" cy="511" r="14" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="511" r="8" fill="#86B3FF" stroke="none" stroke-width="1"/>
-<rect x="794" y="481" width="251" height="60" rx="11" fill="#142439" stroke="#86B3FF" stroke-width="2"/>
-<text x="812" y="519" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">e10</text>
-<text x="954" y="519" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#86B3FF" text-anchor="middle">GND</text>
-<rect x="30" y="626" width="250" height="58" rx="11" fill="#142439" stroke="#62E4BE" stroke-width="2"/>
-<text x="50" y="663" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">J1-5</text>
-<text x="208" y="664" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="middle">5</text>
-<path d="M283 655H423" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M283 655H423" stroke="#62E4BE" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="423" cy="655" r="14" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="655" r="8" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<path d="M639 655H800" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M639 655H800" stroke="#62E4BE" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="639" cy="655" r="14" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="655" r="8" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<rect x="794" y="625" width="251" height="60" rx="11" fill="#142439" stroke="#62E4BE" stroke-width="2"/>
-<text x="812" y="663" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">e14</text>
-<text x="954" y="663" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="middle">SD</text>
-<rect x="30" y="770" width="250" height="58" rx="11" fill="#142439" stroke="#F7C97D" stroke-width="2"/>
-<text x="50" y="807" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">J1-4</text>
-<text x="208" y="808" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F7C97D" text-anchor="middle">4</text>
-<path d="M283 799H423" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M283 799H423" stroke="#F7C97D" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="423" cy="799" r="14" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="423" cy="799" r="8" fill="#F7C97D" stroke="none" stroke-width="1"/>
-<path d="M639 799H800" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M639 799H800" stroke="#F7C97D" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="639" cy="799" r="14" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="799" r="8" fill="#F7C97D" stroke="none" stroke-width="1"/>
-<rect x="794" y="769" width="251" height="60" rx="11" fill="#142439" stroke="#F7C97D" stroke-width="2"/>
-<text x="812" y="807" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">e18</text>
-<text x="954" y="807" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F7C97D" text-anchor="middle">SCK</text>
-<rect x="30" y="914" width="250" height="58" rx="11" fill="#142439" stroke="#FFAC72" stroke-width="2"/>
-<text x="50" y="951" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">J1-7</text>
+<rect x="30" y="302" width="250" height="58" rx="11" fill="#101012" stroke="#70B5FF" stroke-width="2"/>
+<text x="50" y="339" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">J1-22</text>
+<text x="208" y="340" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#70B5FF" text-anchor="middle">G</text>
+<path d="M283 331H423" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283 331H423" stroke="#70B5FF" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="423" cy="331" r="14" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="331" r="8" fill="#70B5FF" stroke="none" stroke-width="1"/>
+<rect x="30" y="410" width="250" height="58" rx="11" fill="#101012" stroke="#FF6158" stroke-width="2"/>
+<text x="50" y="447" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">J1-1</text>
+<text x="208" y="448" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FF6158" text-anchor="middle">3V3</text>
+<path d="M283 439H423" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283 439H423" stroke="#FF6158" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="423" cy="439" r="14" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="439" r="8" fill="#FF6158" stroke="none" stroke-width="1"/>
+<path d="M639 439H800" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639 439H800" stroke="#FF6158" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="639" cy="439" r="14" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="439" r="8" fill="#FF6158" stroke="none" stroke-width="1"/>
+<rect x="794" y="409" width="251" height="60" rx="11" fill="#101012" stroke="#FF6158" stroke-width="2"/>
+<text x="812" y="447" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">e8</text>
+<text x="954" y="447" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FF6158" text-anchor="middle">VDD</text>
+<rect x="30" y="482" width="250" height="58" rx="11" fill="#101012" stroke="#70B5FF" stroke-width="2"/>
+<text x="50" y="519" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">J3-1</text>
+<text x="208" y="520" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#70B5FF" text-anchor="middle">G</text>
+<path d="M283 511H423" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283 511H423" stroke="#70B5FF" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="423" cy="511" r="14" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="511" r="8" fill="#70B5FF" stroke="none" stroke-width="1"/>
+<path d="M639 511H800" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639 511H800" stroke="#70B5FF" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="639" cy="511" r="14" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="511" r="8" fill="#70B5FF" stroke="none" stroke-width="1"/>
+<rect x="794" y="481" width="251" height="60" rx="11" fill="#101012" stroke="#70B5FF" stroke-width="2"/>
+<text x="812" y="519" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">e10</text>
+<text x="954" y="519" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#70B5FF" text-anchor="middle">GND</text>
+<rect x="30" y="626" width="250" height="58" rx="11" fill="#101012" stroke="#61D5C3" stroke-width="2"/>
+<text x="50" y="663" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">J1-5</text>
+<text x="208" y="664" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#61D5C3" text-anchor="middle">5</text>
+<path d="M283 655H423" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283 655H423" stroke="#61D5C3" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="423" cy="655" r="14" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="655" r="8" fill="#61D5C3" stroke="none" stroke-width="1"/>
+<path d="M639 655H800" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639 655H800" stroke="#61D5C3" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="639" cy="655" r="14" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="655" r="8" fill="#61D5C3" stroke="none" stroke-width="1"/>
+<rect x="794" y="625" width="251" height="60" rx="11" fill="#101012" stroke="#61D5C3" stroke-width="2"/>
+<text x="812" y="663" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">e14</text>
+<text x="954" y="663" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#61D5C3" text-anchor="middle">SD</text>
+<rect x="30" y="770" width="250" height="58" rx="11" fill="#101012" stroke="#FFD081" stroke-width="2"/>
+<text x="50" y="807" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">J1-4</text>
+<text x="208" y="808" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFD081" text-anchor="middle">4</text>
+<path d="M283 799H423" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283 799H423" stroke="#FFD081" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="423" cy="799" r="14" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="799" r="8" fill="#FFD081" stroke="none" stroke-width="1"/>
+<path d="M639 799H800" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639 799H800" stroke="#FFD081" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="639" cy="799" r="14" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="799" r="8" fill="#FFD081" stroke="none" stroke-width="1"/>
+<rect x="794" y="769" width="251" height="60" rx="11" fill="#101012" stroke="#FFD081" stroke-width="2"/>
+<text x="812" y="807" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">e18</text>
+<text x="954" y="807" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFD081" text-anchor="middle">SCK</text>
+<rect x="30" y="914" width="250" height="58" rx="11" fill="#101012" stroke="#FFAC72" stroke-width="2"/>
+<text x="50" y="951" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">J1-7</text>
 <text x="208" y="952" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFAC72" text-anchor="middle">7</text>
-<path d="M283 943H423" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283 943H423" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M283 943H423" stroke="#FFAC72" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="423" cy="943" r="14" fill="#101D31" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="943" r="14" fill="#141416" stroke="none" stroke-width="1"/>
 <circle cx="423" cy="943" r="8" fill="#FFAC72" stroke="none" stroke-width="1"/>
-<path d="M639 943H800" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639 943H800" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M639 943H800" stroke="#FFAC72" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="639" cy="943" r="14" fill="#101D31" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="943" r="14" fill="#141416" stroke="none" stroke-width="1"/>
 <circle cx="639" cy="943" r="8" fill="#FFAC72" stroke="none" stroke-width="1"/>
-<rect x="794" y="913" width="251" height="60" rx="11" fill="#142439" stroke="#FFAC72" stroke-width="2"/>
-<text x="812" y="951" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">e22</text>
+<rect x="794" y="913" width="251" height="60" rx="11" fill="#101012" stroke="#FFAC72" stroke-width="2"/>
+<text x="812" y="951" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">e22</text>
 <text x="954" y="951" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFAC72" text-anchor="middle">WS</text>
-<rect x="794" y="222" width="251" height="146" rx="11" fill="#142439" stroke="#C5B3FF" stroke-width="2"/>
+<rect x="794" y="222" width="251" height="146" rx="11" fill="#101012" stroke="#C5B3FF" stroke-width="2"/>
 <g transform="translate(878 294) scale(0.97)">
-<rect x="-40" y="-40" width="80" height="80" rx="9" fill="#93A5B8" stroke="#D8E8F8" stroke-width="3"/>
-<circle cx="-30" cy="-30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
-<circle cx="-30" cy="30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
-<circle cx="30" cy="-30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
-<circle cx="30" cy="30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
-<circle cx="0" cy="0" r="26" fill="#142439" stroke="none" stroke-width="1"/>
-<circle cx="0" cy="-3" r="21" fill="#364E63" stroke="#576E8A" stroke-width="2"/>
+<rect x="-40" y="-40" width="80" height="80" rx="9" fill="#a2a2a7" stroke="#F4F4F6" stroke-width="3"/>
+<circle cx="-30" cy="-30" r="4" fill="#222227" stroke="none" stroke-width="1"/>
+<circle cx="-30" cy="30" r="4" fill="#222227" stroke="none" stroke-width="1"/>
+<circle cx="30" cy="-30" r="4" fill="#222227" stroke="none" stroke-width="1"/>
+<circle cx="30" cy="30" r="4" fill="#222227" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="0" r="26" fill="#101012" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="-3" r="21" fill="#38383E" stroke="#6b6b70" stroke-width="2"/>
 </g>
 <text x="944" y="267" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C5B3FF" text-anchor="start">e3</text>
-<text x="944" y="340" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#91BBFF" text-anchor="start">e5</text>
-<path d="M639 259H847" stroke="#142439" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="944" y="340" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76B7FF" text-anchor="start">e5</text>
+<path d="M639 259H847" stroke="#101012" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M639 259H847" stroke="#C5B3FF" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="639" cy="259" r="13" fill="#101D31" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="259" r="13" fill="#141416" stroke="none" stroke-width="1"/>
 <circle cx="639" cy="259" r="7" fill="#C5B3FF" stroke="none" stroke-width="1"/>
-<path d="M639 331H847" stroke="#142439" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M639 331H847" stroke="#91BBFF" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="639" cy="331" r="13" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="639" cy="331" r="7" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<path d="M639 331H847" stroke="#101012" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639 331H847" stroke="#76B7FF" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="639" cy="331" r="13" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="639" cy="331" r="7" fill="#76B7FF" stroke="none" stroke-width="1"/>
 <text x="872" y="209" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C5B3FF" text-anchor="middle">버튼</text>
-<path d="M585 511v61H794" stroke="#142439" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M585 511v61H794" stroke="#86B3FF" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="585" cy="511" r="13" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="585" cy="511" r="7" fill="#86B3FF" stroke="none" stroke-width="1"/>
-<rect x="794" y="550" width="251" height="53" rx="11" fill="#142439" stroke="#86B3FF" stroke-width="2"/>
-<text x="812" y="584" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">d10</text>
-<text x="954" y="584" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#86B3FF" text-anchor="middle">L/R</text>
+<path d="M585 511v61H794" stroke="#101012" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M585 511v61H794" stroke="#70B5FF" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="585" cy="511" r="13" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="585" cy="511" r="7" fill="#70B5FF" stroke="none" stroke-width="1"/>
+<rect x="794" y="550" width="251" height="53" rx="11" fill="#101012" stroke="#70B5FF" stroke-width="2"/>
+<text x="812" y="584" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">d10</text>
+<text x="954" y="584" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#70B5FF" text-anchor="middle">L/R</text>
 <g transform="translate(531 583) scale(1.06)">
-<path d="M0 -67V67" stroke="#ACBDD3" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -67V67" stroke="#bbbbc0" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="-13" y="-43" width="26" height="86" rx="9" fill="#82C9EF" stroke="none" stroke-width="1"/>
 <rect x="-13" y="-32" width="26" height="6" rx="1" fill="#8C3D20" stroke="none" stroke-width="1"/>
-<rect x="-13" y="-20" width="26" height="6" rx="1" fill="#101D31" stroke="none" stroke-width="1"/>
-<rect x="-13" y="-8" width="26" height="6" rx="1" fill="#101D31" stroke="none" stroke-width="1"/>
+<rect x="-13" y="-20" width="26" height="6" rx="1" fill="#141416" stroke="none" stroke-width="1"/>
+<rect x="-13" y="-8" width="26" height="6" rx="1" fill="#141416" stroke="none" stroke-width="1"/>
 <rect x="-13" y="4" width="26" height="6" rx="1" fill="#F29337" stroke="none" stroke-width="1"/>
 <rect x="-13" y="26" width="26" height="6" rx="1" fill="#843518" stroke="none" stroke-width="1"/>
 </g>
-<circle cx="531" cy="511" r="10" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="511" r="6" fill="#F7C97D" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="655" r="10" fill="#101D31" stroke="none" stroke-width="1"/>
-<circle cx="531" cy="655" r="6" fill="#F7C97D" stroke="none" stroke-width="1"/>
-<path d="M338 583H501" stroke="#FFCB87" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="43" y="591" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFCB87" text-anchor="start">100 kΩ    c10 ↕ c14</text>
-<text x="535" y="1049" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFCB87" text-anchor="middle">3V3만 연결  ·  전원 줄과 오른쪽 절반은 사용하지 않습니다</text>
+<circle cx="531" cy="511" r="10" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="511" r="6" fill="#FFD081" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="655" r="10" fill="#141416" stroke="none" stroke-width="1"/>
+<circle cx="531" cy="655" r="6" fill="#FFD081" stroke="none" stroke-width="1"/>
+<path d="M338 583H501" stroke="#FFC24B" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="43" y="591" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFC24B" text-anchor="start">100 kΩ    c10 ↕ c14</text>
+<text x="535" y="1049" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFC24B" text-anchor="middle">3V3만 연결  ·  전원 줄과 오른쪽 절반은 사용하지 않습니다</text>
 </svg>

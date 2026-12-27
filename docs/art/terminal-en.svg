@@ -1,27 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="329" viewBox="0 0 1080 329" role="img" aria-labelledby="title description">
 <title id="title">First run</title><desc id="description">Run the commands at left and check the output at right.</desc>
-<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#0D1A30"/><stop offset="1" stop-color="#1B3447"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
+<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#09090B"/><stop offset="1" stop-color="#1C1C20"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
 <rect x="0" y="0" width="1080" height="329" rx="28" fill="url(#night)" stroke="none" stroke-width="1"/>
-<rect x="0" y="0" width="1080" height="329" rx="28" fill="url(#dots)" stroke="none" stroke-width="1"/>
-<rect x="32" y="29" width="1016" height="271" rx="19" fill="#091423" stroke="#38536C" stroke-width="2"/>
-<circle cx="63" cy="58" r="6" fill="#FFCB87" stroke="none" stroke-width="1"/>
-<circle cx="85" cy="58" r="6" fill="#91BBFF" stroke="none" stroke-width="1"/>
-<circle cx="107" cy="58" r="6" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="150" y="65" font-weight="500" font-size="18" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">LX  /  local test</text>
-<path d="M33 83H1047M510 85V298" stroke="#2C4055" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="62" y="138" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="start">$</text>
-<text x="98" y="138" font-weight="500" font-size="23" font-family="IBM Plex Mono,Menlo,monospace" fill="#F6F9FE" text-anchor="start">python3 kit.py doctor</text>
-<circle cx="560" cy="131" r="16" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<path d="M553 131l5 5 10 -11" stroke="#101D31" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="592" y="138" font-weight="600" font-size="24" font-family="IBM Plex Mono,Menlo,monospace" fill="#C6D6E8" text-anchor="start">Python 3.11+   ·   cc</text>
-<text x="62" y="199" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="start">$</text>
-<text x="98" y="199" font-weight="500" font-size="23" font-family="IBM Plex Mono,Menlo,monospace" fill="#F6F9FE" text-anchor="start">python3 kit.py sample</text>
-<circle cx="560" cy="192" r="16" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<path d="M553 192l5 5 10 -11" stroke="#101D31" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="592" y="199" font-weight="600" font-size="24" font-family="IBM Plex Mono,Menlo,monospace" fill="#C6D6E8" text-anchor="start">20,935 B   /   160,000</text>
-<text x="62" y="260" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="start">$</text>
-<text x="98" y="260" font-weight="500" font-size="23" font-family="IBM Plex Mono,Menlo,monospace" fill="#F6F9FE" text-anchor="start">python3 kit.py check</text>
-<circle cx="560" cy="253" r="16" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<path d="M553 253l5 5 10 -11" stroke="#101D31" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="592" y="260" font-weight="600" font-size="24" font-family="IBM Plex Mono,Menlo,monospace" fill="#62E4BE" text-anchor="start">LX Device Kit checks passed</text>
+<rect x="32" y="29" width="1016" height="271" rx="19" fill="#131318" stroke="#4f4f54" stroke-width="2"/>
+<circle cx="63" cy="58" r="6" fill="#FFC24B" stroke="none" stroke-width="1"/>
+<circle cx="85" cy="58" r="6" fill="#76B7FF" stroke="none" stroke-width="1"/>
+<circle cx="107" cy="58" r="6" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<text x="150" y="65" font-weight="500" font-size="18" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">LX  /  local test</text>
+<path d="M33 83H1047M510 85V298" stroke="#3d3d42" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="138" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#D4B46C" text-anchor="start">$</text>
+<text x="98" y="138" font-weight="500" font-size="23" font-family="IBM Plex Mono,Menlo,monospace" fill="#F4F4F6" text-anchor="start">python3 kit.py doctor</text>
+<circle cx="560" cy="131" r="16" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<path d="M553 131l5 5 10 -11" stroke="#141416" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="592" y="138" font-weight="600" font-size="24" font-family="IBM Plex Mono,Menlo,monospace" fill="#C6C6CD" text-anchor="start">Python 3.11+   ·   cc</text>
+<text x="62" y="199" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#D4B46C" text-anchor="start">$</text>
+<text x="98" y="199" font-weight="500" font-size="23" font-family="IBM Plex Mono,Menlo,monospace" fill="#F4F4F6" text-anchor="start">python3 kit.py sample</text>
+<circle cx="560" cy="192" r="16" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<path d="M553 192l5 5 10 -11" stroke="#141416" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="592" y="199" font-weight="600" font-size="24" font-family="IBM Plex Mono,Menlo,monospace" fill="#C6C6CD" text-anchor="start">20,935 B   /   160,000</text>
+<text x="62" y="260" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#D4B46C" text-anchor="start">$</text>
+<text x="98" y="260" font-weight="500" font-size="23" font-family="IBM Plex Mono,Menlo,monospace" fill="#F4F4F6" text-anchor="start">python3 kit.py check</text>
+<circle cx="560" cy="253" r="16" fill="#D4B46C" stroke="none" stroke-width="1"/>
+<path d="M553 253l5 5 10 -11" stroke="#141416" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="592" y="260" font-weight="600" font-size="24" font-family="IBM Plex Mono,Menlo,monospace" fill="#D4B46C" text-anchor="start">LX Device Kit checks passed</text>
 </svg>

@@ -1,37 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="504" viewBox="0 0 1080 504" role="img" aria-labelledby="title description">
 <title id="title">Pair and play</title><desc id="description">Illustrated steps for discovery, verification, access and playback.</desc>
-<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#0D1A30"/><stop offset="1" stop-color="#1B3447"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
+<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#09090B"/><stop offset="1" stop-color="#1C1C20"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
 <rect x="0" y="0" width="1080" height="504" rx="28" fill="url(#night)" stroke="none" stroke-width="1"/>
-<rect x="0" y="0" width="1080" height="504" rx="28" fill="url(#dots)" stroke="none" stroke-width="1"/>
-<text x="145" y="54" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="middle">01   Discover</text>
-<rect x="34" y="85" width="223" height="363" rx="32" fill="#070E1C" stroke="#718EAB" stroke-width="3"/>
-<rect x="114" y="100" width="62" height="7" rx="4" fill="#364A64" stroke="none" stroke-width="1"/>
-<rect x="108" y="428" width="76" height="5" rx="2" fill="#8797AF" stroke="none" stroke-width="1"/>
-<text x="54" y="157" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">Add device</text>
-<rect x="52" y="182" width="187" height="70" rx="12" fill="#1A2E47" stroke="none" stroke-width="1"/>
-<circle cx="77" cy="217" r="9" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="97" y="225" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">LX · …</text>
-<text x="215" y="226" font-weight="600" font-size="28" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#91BBFF" text-anchor="start">›</text>
-<rect x="54" y="350" width="183" height="45" rx="22" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<text x="145" y="380" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">Confirm on device</text>
-<text x="409" y="54" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#91BBFF" text-anchor="middle">02   Compare</text>
-<rect x="298" y="85" width="223" height="363" rx="32" fill="#070E1C" stroke="#718EAB" stroke-width="3"/>
-<rect x="378" y="100" width="62" height="7" rx="4" fill="#364A64" stroke="none" stroke-width="1"/>
-<rect x="372" y="428" width="76" height="5" rx="2" fill="#8797AF" stroke="none" stroke-width="1"/>
-<text x="318" y="157" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">Check IDs</text>
-<text x="318" y="203" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">Device ID</text>
-<rect x="319" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
-<rect x="335" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
-<rect x="351" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
-<rect x="367" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
-<rect x="383" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
-<rect x="399" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
-<rect x="415" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
-<rect x="431" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
-<rect x="447" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
-<circle cx="488" cy="220" r="16" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<path d="M481 220l5 5 10 -11" stroke="#101D31" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="318" y="267" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">Phone ID</text>
+<text x="145" y="54" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#D4B46C" text-anchor="middle">01   Discover</text>
+<rect x="34" y="85" width="223" height="363" rx="32" fill="#000000" stroke="#8a8a8f" stroke-width="3"/>
+<rect x="114" y="100" width="62" height="7" rx="4" fill="#3A3A40" stroke="none" stroke-width="1"/>
+<rect x="108" y="428" width="76" height="5" rx="2" fill="#95959a" stroke="none" stroke-width="1"/>
+<text x="54" y="157" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F4F4F6" text-anchor="start">Add device</text>
+<rect x="52" y="182" width="187" height="70" rx="12" fill="#222227" stroke="none" stroke-width="1"/>
+<circle cx="77" cy="217" r="9" fill="#F4F4F6" stroke="none" stroke-width="1"/>
+<text x="97" y="225" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F4F4F6" text-anchor="start">LX · …</text>
+<text x="215" y="226" font-weight="600" font-size="28" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76B7FF" text-anchor="start">›</text>
+<rect x="54" y="350" width="183" height="45" rx="22" fill="#F4F4F6" stroke="none" stroke-width="1"/>
+<text x="145" y="380" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">Confirm on device</text>
+<text x="409" y="54" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76B7FF" text-anchor="middle">02   Compare</text>
+<rect x="298" y="85" width="223" height="363" rx="32" fill="#000000" stroke="#8a8a8f" stroke-width="3"/>
+<rect x="378" y="100" width="62" height="7" rx="4" fill="#3A3A40" stroke="none" stroke-width="1"/>
+<rect x="372" y="428" width="76" height="5" rx="2" fill="#95959a" stroke="none" stroke-width="1"/>
+<text x="318" y="157" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F4F4F6" text-anchor="start">Check IDs</text>
+<text x="318" y="203" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">Device ID</text>
+<rect x="319" y="218" width="10" height="8" rx="4" fill="#76B7FF" stroke="none" stroke-width="1"/>
+<rect x="335" y="218" width="10" height="8" rx="4" fill="#76B7FF" stroke="none" stroke-width="1"/>
+<rect x="351" y="218" width="10" height="8" rx="4" fill="#76B7FF" stroke="none" stroke-width="1"/>
+<rect x="367" y="218" width="10" height="8" rx="4" fill="#76B7FF" stroke="none" stroke-width="1"/>
+<rect x="383" y="218" width="10" height="8" rx="4" fill="#76B7FF" stroke="none" stroke-width="1"/>
+<rect x="399" y="218" width="10" height="8" rx="4" fill="#76B7FF" stroke="none" stroke-width="1"/>
+<rect x="415" y="218" width="10" height="8" rx="4" fill="#76B7FF" stroke="none" stroke-width="1"/>
+<rect x="431" y="218" width="10" height="8" rx="4" fill="#76B7FF" stroke="none" stroke-width="1"/>
+<rect x="447" y="218" width="10" height="8" rx="4" fill="#76B7FF" stroke="none" stroke-width="1"/>
+<circle cx="488" cy="220" r="16" fill="#F4F4F6" stroke="none" stroke-width="1"/>
+<path d="M481 220l5 5 10 -11" stroke="#141416" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="318" y="267" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">Phone ID</text>
 <rect x="319" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
 <rect x="335" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
 <rect x="351" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
@@ -41,28 +40,28 @@
 <rect x="415" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
 <rect x="431" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
 <rect x="447" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
-<circle cx="488" cy="284" r="16" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<path d="M481 284l5 5 10 -11" stroke="#101D31" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="318" y="350" width="183" height="45" rx="22" fill="#91BBFF" stroke="none" stroke-width="1"/>
-<text x="409" y="380" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">Both match</text>
-<text x="673" y="54" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFCB87" text-anchor="middle">03   Review</text>
-<rect x="562" y="85" width="223" height="363" rx="32" fill="#070E1C" stroke="#718EAB" stroke-width="3"/>
-<rect x="642" y="100" width="62" height="7" rx="4" fill="#364A64" stroke="none" stroke-width="1"/>
-<rect x="636" y="428" width="76" height="5" rx="2" fill="#8797AF" stroke="none" stroke-width="1"/>
-<text x="582" y="157" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">Connect</text>
-<circle cx="601" cy="219" r="16" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<path d="M594 219l5 5 10 -11" stroke="#101D31" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="628" y="226" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">Read files</text>
-<path d="M582 259h182" stroke="#304761" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="582" y="301" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">Details</text>
-<text x="743" y="302" font-weight="600" font-size="28" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">›</text>
-<rect x="582" y="350" width="183" height="45" rx="22" fill="#FFCB87" stroke="none" stroke-width="1"/>
-<text x="673" y="380" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">Confirm</text>
+<circle cx="488" cy="284" r="16" fill="#F4F4F6" stroke="none" stroke-width="1"/>
+<path d="M481 284l5 5 10 -11" stroke="#141416" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="318" y="350" width="183" height="45" rx="22" fill="#76B7FF" stroke="none" stroke-width="1"/>
+<text x="409" y="380" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">Both match</text>
+<text x="673" y="54" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFC24B" text-anchor="middle">03   Review</text>
+<rect x="562" y="85" width="223" height="363" rx="32" fill="#000000" stroke="#8a8a8f" stroke-width="3"/>
+<rect x="642" y="100" width="62" height="7" rx="4" fill="#3A3A40" stroke="none" stroke-width="1"/>
+<rect x="636" y="428" width="76" height="5" rx="2" fill="#95959a" stroke="none" stroke-width="1"/>
+<text x="582" y="157" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F4F4F6" text-anchor="start">Connect</text>
+<circle cx="601" cy="219" r="16" fill="#F4F4F6" stroke="none" stroke-width="1"/>
+<path d="M594 219l5 5 10 -11" stroke="#141416" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="628" y="226" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F4F4F6" text-anchor="start">Read files</text>
+<path d="M582 259h182" stroke="#444449" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="582" y="301" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">Details</text>
+<text x="743" y="302" font-weight="600" font-size="28" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">›</text>
+<rect x="582" y="350" width="183" height="45" rx="22" fill="#FFC24B" stroke="none" stroke-width="1"/>
+<text x="673" y="380" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">Confirm</text>
 <text x="937" y="54" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C5B3FF" text-anchor="middle">04   Play</text>
-<rect x="826" y="85" width="223" height="363" rx="32" fill="#070E1C" stroke="#718EAB" stroke-width="3"/>
-<rect x="906" y="100" width="62" height="7" rx="4" fill="#364A64" stroke="none" stroke-width="1"/>
-<rect x="900" y="428" width="76" height="5" rx="2" fill="#8797AF" stroke="none" stroke-width="1"/>
-<text x="846" y="157" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">Storage</text>
+<rect x="826" y="85" width="223" height="363" rx="32" fill="#000000" stroke="#8a8a8f" stroke-width="3"/>
+<rect x="906" y="100" width="62" height="7" rx="4" fill="#3A3A40" stroke="none" stroke-width="1"/>
+<rect x="900" y="428" width="76" height="5" rx="2" fill="#95959a" stroke="none" stroke-width="1"/>
+<text x="846" y="157" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F4F4F6" text-anchor="start">Storage</text>
 <text x="845" y="207" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C5B3FF" text-anchor="start">Sample 01</text>
 <path d="M851 261v12" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M858 247v40" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
@@ -89,8 +88,8 @@
 <path d="M1005 248v38" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M1012 260v14" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M1019 247v40" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="845" y="335" font-weight="600" font-size="18" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">00:10</text>
+<text x="845" y="335" font-weight="600" font-size="18" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="start">00:10</text>
 <rect x="846" y="350" width="183" height="45" rx="22" fill="#C5B3FF" stroke="none" stroke-width="1"/>
-<text x="937" y="380" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">Import</text>
-<text x="540" y="483" font-weight="500" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="middle">Illustration only. Check both fingerprints in full on your devices.</text>
+<text x="937" y="380" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#141416" text-anchor="middle">Import</text>
+<text x="540" y="483" font-weight="500" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6C6CD" text-anchor="middle">Illustration only. Check both fingerprints in full on your devices.</text>
 </svg>

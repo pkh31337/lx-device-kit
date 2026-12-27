@@ -1,22 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="317" viewBox="0 0 1080 317" role="img" aria-labelledby="title description">
 <title id="title">시험 설치와 복귀</title><desc id="description">새 이미지가 확인된 뒤에만 확정합니다.</desc>
-<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#0D1A30"/><stop offset="1" stop-color="#1B3447"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
+<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#09090B"/><stop offset="1" stop-color="#1C1C20"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
 <rect x="0" y="0" width="1080" height="317" rx="28" fill="url(#night)" stroke="none" stroke-width="1"/>
-<rect x="0" y="0" width="1080" height="317" rx="28" fill="url(#dots)" stroke="none" stroke-width="1"/>
-<rect x="30" y="29" width="311" height="148" rx="19" fill="#14263D" stroke="#425C75" stroke-width="1"/>
-<text x="52" y="72" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#91BBFF" text-anchor="start">01</text>
-<text x="52" y="114" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">기존 버전 유지</text>
-<text x="52" y="151" font-weight="500" font-size="16" font-family="IBM Plex Mono,Menlo,monospace" fill="#91BBFF" text-anchor="start">A   /   ACTIVE</text>
-<path d="M346 99h31m-10 -9l10 9 -10 9" stroke="#62E4BE" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="383" y="29" width="311" height="148" rx="19" fill="#14263D" stroke="#425C75" stroke-width="1"/>
-<text x="405" y="72" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFCB87" text-anchor="start">02</text>
-<text x="405" y="114" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">새 버전 시험</text>
-<text x="405" y="151" font-weight="500" font-size="16" font-family="IBM Plex Mono,Menlo,monospace" fill="#FFCB87" text-anchor="start">B   /   TRIAL</text>
-<path d="M699 99h31m-10 -9l10 9 -10 9" stroke="#62E4BE" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="736" y="29" width="311" height="148" rx="19" fill="#14263D" stroke="#425C75" stroke-width="1"/>
-<text x="758" y="72" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="start">03</text>
-<text x="758" y="114" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">확인 후 확정</text>
-<text x="758" y="151" font-weight="500" font-size="16" font-family="IBM Plex Mono,Menlo,monospace" fill="#62E4BE" text-anchor="start">B   /   ACTIVE</text>
-<path d="M536 178V231H184V185m-9 11 9 -11 9 11" stroke="#FFCB87" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="537" y="278" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFCB87" text-anchor="middle">확인 실패 또는 시간 초과 시 이전 버전으로 복귀</text>
+<rect x="30" y="29" width="311" height="148" rx="19" fill="#242429" stroke="#58585d" stroke-width="1"/>
+<text x="52" y="72" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#76B7FF" text-anchor="start">01</text>
+<text x="52" y="114" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F4F4F6" text-anchor="start">기존 버전 유지</text>
+<text x="52" y="151" font-weight="500" font-size="16" font-family="IBM Plex Mono,Menlo,monospace" fill="#76B7FF" text-anchor="start">A   /   ACTIVE</text>
+<path d="M346 99h31m-10 -9l10 9 -10 9" stroke="#D4B46C" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="383" y="29" width="311" height="148" rx="19" fill="#242429" stroke="#58585d" stroke-width="1"/>
+<text x="405" y="72" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFC24B" text-anchor="start">02</text>
+<text x="405" y="114" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F4F4F6" text-anchor="start">새 버전 시험</text>
+<text x="405" y="151" font-weight="500" font-size="16" font-family="IBM Plex Mono,Menlo,monospace" fill="#FFC24B" text-anchor="start">B   /   TRIAL</text>
+<path d="M699 99h31m-10 -9l10 9 -10 9" stroke="#D4B46C" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="736" y="29" width="311" height="148" rx="19" fill="#242429" stroke="#58585d" stroke-width="1"/>
+<text x="758" y="72" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#D4B46C" text-anchor="start">03</text>
+<text x="758" y="114" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F4F4F6" text-anchor="start">확인 후 확정</text>
+<text x="758" y="151" font-weight="500" font-size="16" font-family="IBM Plex Mono,Menlo,monospace" fill="#D4B46C" text-anchor="start">B   /   ACTIVE</text>
+<path d="M536 178V231H184V185m-9 11 9 -11 9 11" stroke="#FFC24B" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="537" y="278" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFC24B" text-anchor="middle">확인 실패 또는 시간 초과 시 이전 버전으로 복귀</text>
 </svg>

@@ -4,6 +4,8 @@
 
 **먼저 보드만 연결해 보세요.** 마이크를 달기 전에 폰으로 시험음을 받아 놓으면 나중에 소리가 안 들릴 때 어디부터 확인할지 알 수 있습니다. 프로그램은 처음에 한 번만 설치합니다. 선을 다 연결한 뒤에도 같은 프로그램을 씁니다.
 
+**람다엑스(λx) 앱 설치**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
+
 책상 위에 Mac이나 Linux 컴퓨터와 블루투스가 되는 휴대폰을 준비하세요. 메뉴 이름은 λx 앱 1.23.0 기준입니다. 앱을 아직 받을 수 없다면 [컴퓨터로 시험음 주고받기](START.md)까지 먼저 해 볼 수 있습니다. 폰에 등록하고 실제 소리를 받아 보는 단계에는 호환 앱이 필요합니다.
 
 <a id="parts"></a>
@@ -18,8 +20,8 @@
 | [보드 1장](https://www.aliexpress.com/item/1005003979778978.html) | ESP32-S3-DevKitC-1 **v1.1 N16R8**. 양쪽에 핀이 22개씩 있고 RGB 표시등이 GPIO38에 연결된 것 | [다른 상품](https://www.aliexpress.com/w/wholesale-ESP32-S3-DevKitC-1-N16R8.html) |
 | [마이크 1개](https://www.aliexpress.com/item/1005007889064664.html) | **INMP441 I²S** 모듈. VDD, GND, L/R, SD, SCK, WS 여섯 단자와 납땜된 핀 확인 | [다른 상품](https://www.aliexpress.com/w/wholesale-INMP441-I2S-module.html) |
 | [버튼 1개](https://www.aliexpress.com/item/1005009294660310.html) | 누를 때만 연결되는 2핀 택트 스위치. 다리 간격 약 5 mm, 빵판용 직선형 | [다른 상품](https://www.aliexpress.com/w/wholesale-6x6-2pin-tact-switch.html) |
-| [빵판 1개](https://www.aliexpress.com/item/1005012767719623.html) | 납땜 없이 선을 꽂는 400홀 브레드보드. a~j 열과 1~30행이 적힌 것 | [다른 상품](https://www.aliexpress.com/w/wholesale-400-point-breadboard.html) |
-| [점퍼선 13개](https://www.aliexpress.com/item/1005006205169394.html) | 한쪽은 구멍, 다른 쪽은 핀인 **암수형 M-F**. 2.54 mm, 길이 10~20 cm. 수량은 한 묶음이면 충분 | [다른 상품](https://www.aliexpress.com/w/wholesale-dupont-male-female-20cm.html) |
+| [빵판 1개](https://www.aliexpress.com/item/1005012767719623.html) | 납땜 없이 선을 꽂는 400홀 브레드보드. 열에는 a부터 j까지, 행에는 1부터 30까지 표시된 것 | [다른 상품](https://www.aliexpress.com/w/wholesale-400-point-breadboard.html) |
+| [점퍼선 13개](https://www.aliexpress.com/item/1005006205169394.html) | 한쪽은 구멍, 다른 쪽은 핀인 **암수형 M-F**. 2.54 mm, 길이 10 cm에서 20 cm 사이. 수량은 한 묶음이면 충분 | [다른 상품](https://www.aliexpress.com/w/wholesale-dupont-male-female-20cm.html) |
 | [저항 1개](https://www.aliexpress.com/item/1005005305821597.html) | 다리가 양쪽에 달린 100 kΩ, ¼ W 금속 피막 저항. 선택 항목에서 **100K** 확인 | [다른 상품](https://www.aliexpress.com/w/wholesale-100k-ohm-axial-resistor.html) |
 | [USB 선 1개](https://www.aliexpress.com/item/4000074326222.html) | 기준 보드는 Micro-B. 컴퓨터 쪽 단자도 확인하고 데이터 전송이 되는 선 선택 | [다른 상품](https://www.aliexpress.com/w/wholesale-micro-usb-data-cable.html) |
 
@@ -34,7 +36,7 @@
 
 ### 처음 한 번만 준비할 도구
 
-GitHub의 **Releases**에서 `lx-device-kit-0.2.0-dev.3.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
+GitHub의 **Releases**에서 `lx-device-kit-0.2.0.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
 
 터미널은 컴퓨터에 명령을 입력하는 창입니다. 아래 명령은 같은 창에서 위부터 한 줄씩 실행하세요. 오류가 나면 다음 줄로 넘어가기 전에 원인을 확인합니다. 도구가 이미 설치돼 있다면 해당 단계는 건너뛰세요.
 
@@ -150,7 +152,7 @@ python -m serial.tools.miniterm "$PORT" 115200
 
 ![같은 번호의 a부터 e까지가 한 줄입니다. 가운데 홈 맞은편과 위아래 줄은 따로 떨어져 있습니다.](art/rows-ko.svg)
 
-빵판을 세로로 놓고 숫자 1을 위로 두세요. 왼쪽 다섯 구멍 a~e는 **같은 숫자끼리** 안에서 이어져 있습니다. 예를 들어 a8과 e8에 선을 꽂으면 두 선이 연결됩니다. a8과 a9는 연결되지 않습니다. 가운데 홈을 건너면 같은 숫자라도 별개입니다. 이번에는 왼쪽 a~e만 씁니다. 양옆의 긴 빨강·파랑 전원 줄은 비워 두세요.
+빵판을 세로로 놓고 숫자 1을 위로 두세요. 왼쪽 a부터 e까지의 다섯 구멍은 **같은 숫자끼리** 안에서 이어져 있습니다. 예를 들어 a8과 e8에 선을 꽂으면 두 선이 연결됩니다. a8과 a9는 연결되지 않습니다. 가운데 홈을 건너면 같은 숫자라도 별개입니다. 이번에는 왼쪽 다섯 열만 씁니다. 양옆의 긴 빨강·파랑 전원 줄은 비워 두세요.
 
 ### 버튼부터 연결하기
 
@@ -160,7 +162,7 @@ python -m serial.tools.miniterm "$PORT" 115200
 
 ### 보드에서 빵판으로, 빵판에서 마이크로
 
-![왼쪽에 보드 핀, 가운데에 a~e 구멍과 저항, 오른쪽에 INMP441의 각 단자를 표시한 배선도](art/map-ko.svg)
+![왼쪽에 보드 핀, 가운데에 빵판의 왼쪽 다섯 열과 저항, 오른쪽에 INMP441의 각 단자를 표시한 배선도](art/map-ko.svg)
 
 왼쪽 J1, 오른쪽 J3는 보드 양쪽의 핀 묶음입니다. 예를 들어 J1-4는 왼쪽 위에서 네 번째 핀입니다. 마이크 단자 배열은 판매처마다 다르므로 **그림의 순서보다 실제 기판에 인쇄된 이름**을 따르세요. 한 줄씩 끝까지 연결합니다.
 
@@ -190,7 +192,7 @@ python -m serial.tools.miniterm "$PORT" 115200
 
 1. **폰과의 연결만 잠시 끊습니다.** 다른 블루투스 장치에 영향이 없다면 폰 설정에서 블루투스를 잠시 꺼 두는 방법이 간단합니다. 페어링 해제나 기기 삭제는 누르지 마세요.
 2. **보드를 다시 켭니다.** UART에 USB를 꽂고 위에서 사용한 `python -m serial.tools.miniterm "$PORT" 115200`을 다시 실행합니다. 포트가 바뀌었다면 [설치 단계](#install)에서처럼 다시 찾으세요. `status`에서 `mode=0`, `controllers=1`, `serving=0`을 확인합니다. 등록된 폰은 한 대여야 합니다.
-3. **입력을 확인합니다.** `meter`를 보내고 RGB 등이 빨갛게 바뀌면 15초 안에 버튼을 누르세요. “하나, 둘, 셋”이라고 말하면서 불이 꺼질 때까지 약 3~4초간 누릅니다. `LX level` 뒤 숫자가 목소리에 따라 달라지고 `LX meter done, nothing saved`가 나오면 성공입니다. 이때는 아무 소리도 저장되지 않습니다.
+3. **입력을 확인합니다.** `meter`를 보내고 RGB 등이 빨갛게 바뀌면 15초 안에 버튼을 누르세요. “하나, 둘, 셋”이라고 말하면서 불이 꺼질 때까지 3초에서 4초 정도 누릅니다. `LX level` 뒤 숫자가 목소리에 따라 달라지고 `LX meter done, nothing saved`가 나오면 성공입니다. 이때는 아무 소리도 저장되지 않습니다.
 4. **녹음합니다.** 버튼을 떼고 `capture`를 보냅니다. 빨간불을 확인한 뒤 다시 누르고 짧게 말합니다. 처음 약 0.3초는 마이크가 준비되기를 기다립니다. 불이 꺼진 뒤 놓으세요. 중간에 손을 떼면 취소됩니다. 빨간불이 들어오지 않으면 버튼을 누르지 말고 전원을 분리하세요.
 5. **보드 전원을 유지합니다.** `LX RAM WAV 3 s.`가 보이면 성공입니다. 마이크가 받은 소리 3초가 보드의 임시 메모리에 남습니다. USB를 빼거나 터미널을 다시 열어 보드를 재시작하면 사라집니다.
 6. **5분 안에 같은 폰으로 받습니다.** 꺼 둔 블루투스를 켜고 λx의 **기기** 탭에서 등록한 보드를 엽니다. 처음처럼 저장공간에서 이번에는 `Button test`를 고릅니다. **폰으로 가져오기**를 누르고 끝날 때까지 연결을 유지하세요. **기록 열기** 또는 **기록** 탭에서 목소리가 들리는지 확인합니다.

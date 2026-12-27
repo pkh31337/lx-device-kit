@@ -1,7 +1,7 @@
 {
-  "version": "0.2.0-dev.3",
+  "version": "0.2.0",
   "wire": 2,
-  "stage": "developer-preview",
+  "stage": "release",
   "service": "5f2cd356-611a-4e3b-b66c-d78a88c2b09d",
   "characteristics": [
     {

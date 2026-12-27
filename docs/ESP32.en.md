@@ -4,6 +4,8 @@
 
 **Start with just the board.** Transfer a built-in test tone to your phone first. That way, if your own recording is silent later, you know the Bluetooth connection worked. Install the program once. It can play the sample and read the microphone.
 
+**Get the LambdaX (λx) app**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
+
 Use a Mac or Linux computer and a Bluetooth phone. Menu names match the λx 1.23.0 app. If the app is unavailable, you can [try a transfer on your computer](START.en.md) while you wait. Pairing and importing your voice require a compatible app.
 
 <a id="parts"></a>
@@ -34,7 +36,7 @@ The links in the first column go to example AliExpress listings. Many sellers of
 
 ### Tools to install once
 
-In **Releases** on GitHub, download `lx-device-kit-0.2.0-dev.3.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
+In **Releases** on GitHub, download `lx-device-kit-0.2.0.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
 
 Open a terminal, the window for typing commands on your computer. Run the lines in order, in the same window. Stop at any error before continuing. Skip tools you already have.
 
