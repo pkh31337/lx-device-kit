@@ -2,6 +2,10 @@
 
 [한국어 첫 화면](README.md) · [English](#english)
 
+## 0.3.4 · 처음 쓰는 분을 위한 OpenAI 결제 안내
+
+[카드 등록과 첫 충전](docs/AI.md#billing)을 실제 화면 다섯 장으로 안내합니다. 잔액이 있으면 바로 키 만들기로 넘어가세요. 앱과 기기는 그대로 쓰세요.
+
 ## 0.3.3 · 폰에서 OpenAI 키 만들기
 
 [실시간 받아쓰기 안내](docs/AI.md)에서 키를 만들 때 누를 버튼과 λx에 붙여넣는 화면을 순서대로 볼 수 있습니다. 앱과 녹음기를 다시 설치할 필요가 없습니다.
@@ -56,6 +60,10 @@
 C 기기, Dart 앱과 독립 Python 예제에서 파일을 읽습니다. 기기가 지원하고 양쪽에서 승인한 범위 안에서 실시간 음성, 상태, 설정, 편집 결과, 사본, Wi-Fi와 서명 업데이트를 추가할 수 있습니다. 소스와 실습 자료, 합성 시험음만 배포합니다. 기존 제품의 설치 파일이나 등록 정보는 포함하지 않습니다.
 
 <a id="english"></a>
+## 0.3.4 · Your first OpenAI API credits
+
+Five screenshots show [how to add a card and make a one-time purchase](docs/AI.en.md#billing). If you have credits, skip to creating a key. No app or firmware update is needed.
+
 ## 0.3.3 · Create an OpenAI key on your phone
 
 The [live transcription guide](docs/AI.en.md) shows which buttons to tap to create a key and where to paste it in λx. No app or firmware update is needed.

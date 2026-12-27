@@ -30,9 +30,9 @@ ESP32-S3-DevKitC-1 v1.1 N16R8과 INMP441로 버튼 녹음기를 만들어
 내 목소리 3초를 λx에서 듣고 싶어. 한국어로 한 단계씩 도와줘.
 보드가 아직 없어도 컴퓨터에서 가능한 단계는 지금 직접 실행해 줘.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.3/AGENTS.md
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.3/docs/ESP32.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.3.3
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.4/AGENTS.md
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.4/docs/ESP32.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.3.4
 
 Windows에서는 docs/ESP32.md#native를 우선 읽어 줘. WSL 2와 Ubuntu는 설치하지 마.
 1번을 마친 뒤 ESP-IDF 5.5.6 PowerShell에서 python kit.py sample을 실행하고
@@ -42,7 +42,7 @@ python kit.py build --mode inmp441 --out ../lx-build로 만든 뒤 3번으로 �
 Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈춰 줘.
 설치, USB 쓰기, 블루투스 공개, 마이크와 등록 승인은 내가 직접 확인할게.
 
-1. 마지막 링크의 공개 저장소에서 태그 v0.3.3만 새 폴더 lx-kit에 받아 줘.
+1. 마지막 링크의 공개 저장소에서 태그 v0.3.4만 새 폴더 lx-kit에 받아 줘.
    같은 이름이 있으면 다른 작업 폴더를 써 줘. 태그와 커밋을 확인하고
    위 두 문서를 내려받은 폴더에서 먼저 읽어 줘. 기존 INMP441 예제를 써 줘.
 2. 운영체제와 도구를 확인해 줘. 키트용 Python 3.11 이상의 경로를 저장하고
@@ -72,7 +72,7 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 
 <a id="downloads"></a>
 
-[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.3/lx-device-kit-0.3.3.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.3/LX-Device-Kit-Guide.html)
+[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/lx-device-kit-0.3.4.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/LX-Device-Kit-Guide.html)
 
 <a id="app"></a>
 ## 1. 내 폰으로 녹음하고 실시간으로 받아써 보세요
@@ -80,7 +80,7 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 **폰과 λx만 있으면 됩니다.** 별도 녹음기나 기기 등록은 필요 없습니다. 녹음하기 전에 함께 있는 사람에게 알리고 동의를 받으세요.
 
 1. 시작 화면 맨 아래 **폰으로 녹음하기**를 누르세요. 이미 앱을 쓰고 있다면 **실시간** 탭을 여세요.
-2. **AI 준비 → OpenAI 키 넣기**에서 [내 API 키를 만들고 저장하세요](docs/AI.md#openai). **설정 → AI 서비스**에서도 할 수 있습니다. OpenAI를 선택하면 처리할 음성이나 글을 전송하며, API 사용료는 ChatGPT 구독과 별도입니다. 지원되는 폰은 [폰 안에서 처리](docs/AI.md#local)도 가능합니다.
+2. 처음이라면 [결제 수단 등록과 첫 충전](docs/AI.md#billing)을 확인하세요. 잔액이 있으면 [API 키를 만들고](docs/AI.md#openai) **AI 준비 → OpenAI 키 넣기**에서 저장하세요. OpenAI를 선택하면 처리할 음성이나 글을 전송하며, API 사용료는 ChatGPT 구독과 별도입니다. 지원되는 폰은 [폰 안에서 처리](docs/AI.md#local)도 가능합니다.
 3. **실시간 → 받아쓰기 → 폰으로 녹음**을 누르세요. **계속**을 누르고 마이크 사용을 허용하세요. “금요일 세 시에 만나요”라고 말하면 화면에 글이 나타납니다.
 4. 빨간 정지 버튼을 누르고 **기록**에서 방금 녹음을 여세요. **텍스트**에서 문장을 누르면 그 부분이 재생됩니다. **요약**도 확인해 보세요. 통역을 해 보려면 다음 녹음 전에 **대화 통역**을 고르세요.
 
@@ -223,7 +223,7 @@ Windows에서는 바로 빌드할 수 있습니다. [WSL 2와 Ubuntu](docs/START
 ### AI를 쓰려면 키가 필요한가요?
 
 - **녹음·재생과 폰 안에서 지원하는 AI 기능**은 키 없이 쓸 수 있습니다.
-- **OpenAI를 선택하면** 본인이 발급한 API 키를 λx에 직접 입력합니다(BYOK). ChatGPT 구독과 API 요금은 별도입니다. [키 만들기부터 앱에서 시험하기까지](docs/AI.md)
+- **OpenAI를 선택하면** 본인이 발급한 API 키를 λx에 직접 입력합니다(BYOK). ChatGPT 구독과 API 요금은 별도입니다. [첫 충전부터 실시간 받아쓰기까지](docs/AI.md)
 - 외부 서비스를 쓰면 필요한 소리나 글이 해당 서비스로 전송됩니다. 실제 대화는 참여자의 동의를 받고 녹음하세요.
 
 ## 다른 기기를 만드는 분께
@@ -232,4 +232,4 @@ Windows에서는 바로 빌드할 수 있습니다. [WSL 2와 Ubuntu](docs/START
 
 [다른 보드에 이식하기](docs/PORTING.md) · [녹음기 설계](docs/RECORDER.md) · [통신 규격](docs/PROTOCOL.md) · [시험 방법](docs/TESTING.md) · [코딩 도구 안내](AGENTS.md) · [외부 구성요소](THIRD_PARTY.md) · [문제 신고](SECURITY.md)
 
-**LX Device Kit 0.3.3**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.3.4**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)

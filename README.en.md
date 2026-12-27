@@ -30,9 +30,9 @@ Help me build a push-button recorder with an ESP32-S3-DevKitC-1 v1.1 N16R8
 and an INMP441. I want to hear three seconds of my voice in λx.
 Run the computer steps now, even if I have no board. Guide me one step at a time.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.3/AGENTS.md#english
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.3/docs/ESP32.en.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.3.3
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.4/AGENTS.md#english
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.4/docs/ESP32.en.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.3.4
 
 On Windows read docs/ESP32.en.md#native. Skip WSL 2 and Ubuntu.
 After step 1, use ESP-IDF 5.5.6 PowerShell to run python kit.py sample and
@@ -42,7 +42,7 @@ If I only want to pair a computer, skip building and use docs/START.en.md
 #pc for Windows or #mac for Mac. For a phone alone, show README.en.md#app and stop.
 Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
-1. Clone only tag v0.3.3 from the public repo at the last link into a new
+1. Clone only tag v0.3.4 from the public repo at the last link into a new
    lx-kit folder. Use another fresh workspace if it exists. Verify the tag
    and commit. Read the first two files locally. Use the included INMP441 example.
 2. Check my OS and tools. Save the path to Python 3.11+ for the kit before
@@ -75,7 +75,7 @@ Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
 <a id="downloads"></a>
 
-[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.3/lx-device-kit-0.3.3.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.3/LX-Device-Kit-Guide.html)
+[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/lx-device-kit-0.3.4.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/LX-Device-Kit-Guide.html)
 
 <a id="app"></a>
 ## 1. Record on your phone and follow the live transcript
@@ -83,7 +83,7 @@ Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 **All you need is a phone and λx.** You can skip device registration. Get everyone's consent before recording.
 
 1. Tap **Record on phone** at the bottom of the welcome screen. Already using λx? Open **Live**.
-2. Tap **Set up AI → Enter OpenAI key** and [create and save your own API key](docs/AI.en.md#openai). You can also start in **Settings → AI services**. OpenAI processes the audio or text you send. API usage is billed separately from ChatGPT. Supported phones can [run models locally](docs/AI.en.md#local).
+2. New to the API? [Check your balance and add credit if needed](docs/AI.en.md#billing). With credit available, [create your API key](docs/AI.en.md#openai) and save it under **Set up AI → Enter OpenAI key**. OpenAI processes the audio or text you send. API usage is billed separately from ChatGPT. Supported phones can [run models locally](docs/AI.en.md#local).
 3. In **Live**, select **Transcribe**, then **Record on phone**. Tap **Continue** and allow microphone access. Say “Let's meet Friday at three” and watch the words appear.
 4. Tap the red stop button. Open the new item in **Recordings** and tap a sentence in **Transcript** to hear it again. Check **Summary** too. To try live interpretation, choose **Interpret** before your next recording.
 
@@ -226,7 +226,7 @@ These screens use demo conversations. Live interpretation needs the phone microp
 ### Do I need an AI key?
 
 - Recording, playback and supported on-device AI features work without a key.
-- To use **OpenAI**, create your own API key and enter it in λx (BYOK). API usage is billed separately from ChatGPT. [Create a key and test it in the app](docs/AI.en.md).
+- To use **OpenAI**, create your own API key and enter it in λx (BYOK). API usage is billed separately from ChatGPT. [From your first credits to live transcription](docs/AI.en.md).
 - An external service receives the audio or text needed for the task. Get everyone's consent before recording a conversation.
 
 ## Building a different device?
@@ -235,4 +235,4 @@ These screens use demo conversations. Live interpretation needs the phone microp
 
 [Port to your board](docs/PORTING.en.md) · [Audio capture](docs/CAPTURE.md) · [Protocol](docs/PROTOCOL.en.md) · [Tests](docs/TESTING.en.md) · [Coding assistants](AGENTS.md#english) · [Dependencies](THIRD_PARTY.md) · [Report an issue](SECURITY.md)
 
-**LX Device Kit 0.3.3**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.3.4**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)

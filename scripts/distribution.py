@@ -16,7 +16,7 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.3.3'
+VERSION = '0.3.4'
 # Only these reviewed demo captures may enter a release.
 SCREENSHOTS = {
     # Phone recording walkthrough and original assembly renderings.
@@ -163,6 +163,14 @@ def get_file(root, name):
 
 # The seven external thumbnails belong to the sellers. The offline reader
 # uses our own local renderings and never downloads shop content.
+BILLING_SCREENS = (
+    "https://phandonggiang.com/bai-viet/api/277651dd9898131a.webp",
+    "https://phandonggiang.com/bai-viet/api/6ae2ee008a43756d.webp",
+    "https://ke1gtech.com/wp-content/uploads/2025/08/P20.webp",
+    "https://ke1gtech.com/wp-content/uploads/2025/08/P21.webp",
+    "https://cdn.analyticsvidhya.com/wp-content/uploads/2024/10/Credit-Balance.webp",
+)
+
 SHOP_PHOTOS = {
     "https://ae-pic-a1.aliexpress-media.com/kf/U6d4dac3648e64af89147b9e4d278a20bn.png_120x120q75.jpg": "docs/bench/board.jpg",
     "https://ae-pic-a1.aliexpress-media.com/kf/S4510c78fa4ab46acb6b421dfbf91f1696.jpg_120x120q75.jpg": "docs/bench/mic.jpg",
@@ -190,8 +198,9 @@ def check_links(files):
             error = 'Check link in ' + name + ': ' + ref
             if ref.startswith('https://'):
                 if image:
-                    require(name in ('docs/ESP32.md', 'docs/ESP32.en.md') and
-                            ref in SHOP_PHOTOS and SHOP_PHOTOS[ref] in files, error)
+                    shop = name in ('docs/ESP32.md', 'docs/ESP32.en.md') and ref in SHOP_PHOTOS and SHOP_PHOTOS[ref] in files
+                    billing = name in ('docs/AI.md', 'docs/AI.en.md') and ref in BILLING_SCREENS
+                    require(shop or billing, error)
                 else:
                     require('@' not in ref.split('/')[2], error)
                 continue

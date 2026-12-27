@@ -6,7 +6,7 @@
 
 **On the phone**　Install λx and turn on Bluetooth. If you see **Demo mode**, turn the virtual switch off and tap **Exit**. Keep the phone near the computer.
 
-**On the computer**　[Download the source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.3/lx-device-kit-0.3.3.zip) and extract it on your computer. It contains all the kit files.
+**On the computer**　[Download the source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/lx-device-kit-0.3.4.zip) and extract it on your computer. It contains all the kit files.
 
 <a id="windows"></a>
 ## Want to hear the sample first?
@@ -68,7 +68,7 @@ The Mac advertises a read-only recorder with a single synthetic original. Keep t
 
 ### 1. Open the extracted folder in Terminal
 
-1. Double-click the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.3/lx-device-kit-0.3.3.zip) and find the folder containing `kit.py`.
+1. Double-click the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.4/lx-device-kit-0.3.4.zip) and find the folder containing `kit.py`.
 2. Press **Command + Space**, find **Terminal** and open it. This is where you enter commands.
 3. Type `cd` followed by a space. Drag the **folder** containing `kit.py` from Finder into Terminal. Press Return.
 4. Enter `ls kit.py`. If it prints `kit.py`, you are in the right place. Paste the commands below one line at a time.

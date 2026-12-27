@@ -6,6 +6,10 @@
 
 The screenshots in `docs/screens/` show the λx app with scripted conversations and sample data.
 
+[결제 안내](docs/AI.md#billing)의 OpenAI 화면은 출처를 표시한 외부 이미지입니다. 각 이미지의 권리는 원 소유자에게 있으며 소스 ZIP에는 링크만 들어 있습니다.
+
+The [OpenAI billing walkthrough](docs/AI.en.md#billing) links to credited third-party screenshots. Their owners retain the rights. The ZIP includes links only.
+
 아래 항목은 개발 환경에서 별도로 설치합니다. 제품에 넣을 때는 실제로 선택한 버전의 라이선스, 파일별 표시와 배포 조건을 확인하세요.
 
 | 범위 | 용도 | 원본과 조건 |
