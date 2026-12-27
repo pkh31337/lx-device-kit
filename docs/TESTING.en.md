@@ -4,6 +4,8 @@
 
 Run from the SDK root with normal Python assertions enabled. Avoid `-O` and `PYTHONOPTIMIZE`. Use synthetic audio and disposable test identities. Keep all keys, device identifiers and field observations outside source control.
 
+On Windows, [prepare Ubuntu in WSL 2](START.en.md#windows) and run the commands in Ubuntu.
+
 ## 1. First pass without hardware
 
 ```sh

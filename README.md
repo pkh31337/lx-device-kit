@@ -15,11 +15,15 @@ ESP32-S3-DevKitC-1 v1.1 N16R8과 INMP441로 버튼 녹음기를 만들어
 내 목소리 3초를 λx에서 듣고 싶어. 한국어로 한 단계씩 도와줘.
 보드가 아직 없어도 컴퓨터에서 가능한 단계는 지금 직접 실행해 줘.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.2.2/AGENTS.md
-https://github.com/pkh31337/lx-device-kit/blob/v0.2.2/docs/ESP32.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.2.2
+https://github.com/pkh31337/lx-device-kit/blob/v0.2.3/AGENTS.md
+https://github.com/pkh31337/lx-device-kit/blob/v0.2.3/docs/ESP32.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.2.3
 
-1. 마지막 링크의 공개 저장소에서 태그 v0.2.2만 새 폴더 lx-kit에 받아 줘.
+Windows라면 먼저 docs/START.md의 Windows 안내를 참고해 줘.
+WSL 2의 Ubuntu 홈 폴더에서 소스를 받고 검사와 빌드를 실행해 줘.
+도구 설치, 재시작, USB 공유는 먼저 물어보고 보드가 없으면 USB 단계는 건너뛰어 줘.
+
+1. 마지막 링크의 공개 저장소에서 태그 v0.2.3만 새 폴더 lx-kit에 받아 줘.
    같은 이름이 있으면 다른 작업 폴더를 써 줘. 태그와 커밋을 확인하고
    위 두 문서를 내려받은 폴더에서 먼저 읽어 줘. 기존 INMP441 예제를 써 줘.
 2. 운영체제와 도구를 확인해 줘. 키트용 Python 3.11 이상의 경로를 저장하고
@@ -55,7 +59,7 @@ https://github.com/pkh31337/lx-device-kit/tree/v0.2.2
 
 [AI 설정 안내](docs/AI.md) · 첫 녹음과 재생은 키 없이 가능합니다.
 
-[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.2/lx-device-kit-0.2.2.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.2/LX-Device-Kit-Guide.html)
+[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.3/lx-device-kit-0.2.3.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.3/LX-Device-Kit-Guide.html)
 
 <a id="make"></a>
 ## 어디서 시작할까요?
@@ -63,6 +67,7 @@ https://github.com/pkh31337/lx-device-kit/tree/v0.2.2
 | 지금 가진 것 | 먼저 해 볼 일 |
 | --- | --- |
 | 폰만 있어요 | λx에서 **기기 없이 둘러보기**를 열거나 [앱 화면](#app)을 보세요. |
+| Windows 컴퓨터가 있어요 | [설치 없이 시험음 듣기](docs/START.md#windows) 또는 [Ubuntu에서 파일 전송 시험하기](docs/START.md#wsl) |
 | Mac이나 Linux 컴퓨터가 있어요 | [시험음 주고받기](docs/START.md)로 소리가 잘 전달되는지 확인하세요. |
 | 보드와 USB 선이 있어요 | [2단계](docs/ESP32.md#install)부터 시작하세요. 마이크는 4단계에서 연결합니다. |
 
@@ -163,4 +168,4 @@ https://github.com/pkh31337/lx-device-kit/tree/v0.2.2
 
 [다른 보드에 이식하기](docs/PORTING.md) · [녹음기 설계](docs/RECORDER.md) · [통신 규격](docs/PROTOCOL.md) · [시험 방법](docs/TESTING.md) · [코딩 도구 안내](AGENTS.md) · [외부 구성요소](THIRD_PARTY.md) · [문제 신고](SECURITY.md)
 
-**LX Device Kit 0.2.2**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.2.3**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)

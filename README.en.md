@@ -15,11 +15,15 @@ Help me build a push-button recorder with an ESP32-S3-DevKitC-1 v1.1 N16R8
 and an INMP441. I want to hear three seconds of my voice in λx.
 Run the computer steps now, even if I have no board. Guide me one step at a time.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.2.2/AGENTS.md#english
-https://github.com/pkh31337/lx-device-kit/blob/v0.2.2/docs/ESP32.en.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.2.2
+https://github.com/pkh31337/lx-device-kit/blob/v0.2.3/AGENTS.md#english
+https://github.com/pkh31337/lx-device-kit/blob/v0.2.3/docs/ESP32.en.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.2.3
 
-1. Clone only tag v0.2.2 from the public repo at the last link into a new
+On Windows, start with the Windows section of docs/START.en.md.
+Use the Ubuntu home folder in WSL 2 for the checkout, checks and build.
+Ask before installation, restart or USB sharing. Skip USB setup until I have a board.
+
+1. Clone only tag v0.2.3 from the public repo at the last link into a new
    lx-kit folder. Use another fresh workspace if it exists. Verify the tag
    and commit. Read the first two files locally. Use the included INMP441 example.
 2. Check my OS and tools. Save the path to Python 3.11+ for the kit before
@@ -58,7 +62,7 @@ https://github.com/pkh31337/lx-device-kit/tree/v0.2.2
 
 [AI setup](docs/AI.en.md) · You can record and play back your first clip without a key.
 
-[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.2/lx-device-kit-0.2.2.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.2/LX-Device-Kit-Guide.html)
+[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.3/lx-device-kit-0.2.3.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.2.3/LX-Device-Kit-Guide.html)
 
 <a id="make"></a>
 ## Where can I start?
@@ -66,6 +70,7 @@ https://github.com/pkh31337/lx-device-kit/tree/v0.2.2
 | What you have | What you can try |
 | --- | --- |
 | Just a phone | Choose **Try without a device** in λx or [see the app](#app). |
+| A Windows PC | [Listen in your browser](docs/START.en.md#windows) or [try a transfer in Ubuntu](docs/START.en.md#wsl). |
 | A Mac or Linux computer | [Send and receive the test clip](docs/START.en.md) on your computer. |
 | A board and a USB cable | [Start at step 2](docs/ESP32.en.md#install). The mic can wait until step 4. |
 
@@ -166,4 +171,4 @@ These screens use demo conversations. Live interpretation needs the phone microp
 
 [Port to your board](docs/PORTING.en.md) · [Audio capture](docs/CAPTURE.md) · [Protocol](docs/PROTOCOL.en.md) · [Tests](docs/TESTING.en.md) · [Coding assistants](AGENTS.md#english) · [Dependencies](THIRD_PARTY.md) · [Report an issue](SECURITY.md)
 
-**LX Device Kit 0.2.2**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.2.3**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)

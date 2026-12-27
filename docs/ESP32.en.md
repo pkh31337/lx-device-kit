@@ -8,7 +8,7 @@
 
 **Get the λx app**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
 
-Use a Mac or Linux computer and a Bluetooth phone. Menu names match the λx 1.23.0 app. If the app is unavailable, you can [try a transfer on your computer](START.en.md) while you wait. Pairing and importing your voice require a compatible app.
+Use a Windows PC, Mac or Linux computer and a Bluetooth phone. On Windows, [open Ubuntu first](START.en.md#windows). Menu names match the λx 1.23.0 app. If the app is unavailable, you can [try a transfer on your computer](START.en.md) while you wait. Pairing and importing your voice require a compatible app.
 
 <a id="parts"></a>
 ## 1. Choose the parts
@@ -38,7 +38,9 @@ The links in the first column go to example AliExpress listings. Many sellers of
 
 ### Tools to install once
 
-In **Releases** on GitHub, download `lx-device-kit-0.2.2.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
+**Windows.** Once you have [WSL 2 and the project folder](START.en.md#windows), skip extraction and the Mac block. Start at **Ubuntu** below. Stay in Ubuntu unless a step names PowerShell.
+
+In **Releases** on GitHub, download `lx-device-kit-0.2.3.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
 
 Open a terminal, the window for typing commands on your computer. Run the lines in order, in the same window. Stop at any error before continuing. Skip tools you already have.
 
@@ -61,7 +63,7 @@ sudo apt-get update
 sudo apt-get install build-essential git wget flex bison gperf python3 python3-pip python3-venv cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0
 ```
 
-**Both systems.** ESP-IDF turns the source code into a program the ESP32-S3 can run. Install [ESP-IDF 5.5.6](https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32s3/get-started/linux-macos-setup.html) with the commands below. This requires internet access. If you already have this version, use your installation path in the next step.
+**Mac and Ubuntu.** ESP-IDF turns the source code into a program the ESP32-S3 can run. Install [ESP-IDF 5.5.6](https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32s3/get-started/linux-macos-setup.html) with the commands below. This requires internet access. If you already have this version, use your installation path in the next step.
 
 ```sh
 mkdir -p "$HOME/esp"
@@ -98,6 +100,46 @@ Wait for `Checked inmp441 example`. The new `lx-build` folder sits next to `lx-k
 
 **Check the build folder.** Keep the recorder program `lx_starter.bin`, startup code `bootloader/bootloader.bin` and storage layout `partition_table/partition-table.bin` together in `lx-build`. The file named `flash_args` tells the installer where each one goes. You can get this far with the board unplugged.
 
+<a id="windows-usb"></a>
+### Connect the board to Ubuntu on Windows
+
+**On a Mac or native Linux, [find the port](#port).** If you have no board yet, you can stop here.
+
+**Once per PC.** The `usbipd-win` tool connects a Windows USB device to Ubuntu. Check [Microsoft’s USB guide](https://learn.microsoft.com/en-us/windows/wsl/connect-usb) for prerequisites. Save your work, then run this in **administrator PowerShell** to install the tool. After a restart, repeat the `cd`, Python path and `export.sh` lines in [Build the program](#install) in Ubuntu. Keep the files you already built.
+
+```powershell
+winget install --interactive --exact dorssel.usbipd-win
+```
+
+**Which USB device is the board?** Keep Ubuntu open and disconnect other boards. With the board unplugged and no jumpers attached, run `python -m serial.tools.list_ports -v` in Ubuntu. Then run this in **administrator PowerShell**.
+
+```powershell
+usbipd list
+```
+
+Connect a USB data cable to **UART** on the board. Run `usbipd list` again. Read the **BUSID** on the one new line. Stop if you cannot identify it.
+
+**Administrator PowerShell.** For `Not shared`, enter the lines one at a time. Type the BUSID when prompted. Skip this step if it says `Shared`. Sharing persists after unplugging.
+
+```powershell
+$board = Read-Host "Board BUSID"
+usbipd bind --busid $board
+```
+
+**Regular PowerShell.** Attach only the board. Windows programs cannot use the port while it is attached to WSL.
+
+```powershell
+$board = Read-Host "Board BUSID"
+usbipd attach --wsl --busid $board
+usbipd list
+```
+
+Once it says `Attached`, run `python -m serial.tools.list_ports -v` again in **Ubuntu**. Use the new Linux path, such as `/dev/ttyUSB0`, for [installation](#flash). The BUSID and Windows COM number are separate identifiers. [Troubleshoot USB](#usb-help) if the port is missing.
+
+**Each time you reconnect the cable**, check the current BUSID with `usbipd list`. If it says `Shared`, repeat only the **regular PowerShell** step above. Check the port path again in Ubuntu.
+
+<a id="port"></a>
+
 ### Find the right USB port
 
 ![With the antenna at the top, locate the UART connector on the left, the header pins and the RGB indicator](art/pins-en.svg)
@@ -112,6 +154,8 @@ python -m serial.tools.list_ports -v
 ```
 
 On macOS it may look like `/dev/cu.usbserial-…`. On Linux it may be `/dev/ttyUSB0`. If you cannot identify the new port, check the cable and UART socket before proceeding.
+
+<a id="flash"></a>
 
 ### Flash the board and talk to it
 
@@ -195,7 +239,7 @@ Use your own voice. Explain the exercise to anyone nearby and get consent first.
 ![Check the level, capture a short clip, then import it within five minutes](art/take-en.svg)
 
 1. **Disconnect temporarily.** If you can do so without interrupting other devices, turn Bluetooth off in the phone’s Settings. Keep the pairing. Leave the device in the app.
-2. **Restore power.** Plug USB back into UART and run `python -m serial.tools.miniterm "$PORT" 115200` again. If the port changed, [find it again](#install). Send `status`. Check for `mode=0`, `controllers=1` and `serving=0`. Exactly one phone must be enrolled.
+2. **Restore power.** Plug USB back into UART. On Windows, [reattach USB](#windows-usb) and check the current port. Run `python -m serial.tools.miniterm "$PORT" 115200` again. If the port changed, [find it again](#install). Send `status`. Check for `mode=0`, `controllers=1` and `serving=0`. Exactly one phone must be enrolled.
 3. **Check the level.** Enter `meter`. When the RGB LED turns red, press the button within 15 seconds. Count to three while holding it until the light goes out, about 3 to 4 seconds. Look for changing `LX level` numbers followed by `LX meter done, nothing saved`. The meter discards the samples.
 4. **Record.** Release the button and enter `capture`. Check for red again, then press and hold. Allow about 0.3 seconds for the mic to settle before speaking. Release after the light goes out. Releasing early cancels the take. If the light never turns red, leave the button alone and unplug the board.
 5. **Keep USB connected.** `LX RAM WAV 3 s.` means the board has a three-second clip in temporary memory. Unplugging it or reopening a serial port that resets the board loses the clip.
@@ -217,6 +261,13 @@ Use your own voice. Explain the exercise to anyone nearby and get consent first.
 | No red RGB indicator | Stop. Check the board revision and confirm the LED uses GPIO38. |
 | `LX cancelled or no signal` | Hold until the light goes out. With USB unplugged, check L/R on row 10, SD on 14, SCK on 18 and WS on 22. |
 | Only the sample appears | `meter` discards the audio. Check for the `capture` success message and five-minute window. Reopen the paired board’s file list. |
+
+<a id="usb-help"></a>
+### If the board is missing on Windows
+
+- **Windows.** Look for version 2 in `wsl -l -v` and `Attached` in `usbipd list`. Close any Windows programs using the port.
+- **Ubuntu.** If the port appears but reports `Permission denied`, use `ls -l /dev/ttyUSB0` with the actual path. Only if the device belongs to `dialout` and `id -nG` does not include that group, run `sudo usermod -aG dialout "$USER"`. Save your work, log out of Ubuntu, reopen it and [check USB again](#windows-usb). [Espressif serial guide](https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32s3/get-started/establish-serial-connection.html)
+- **When finished**, complete the phone transfer and close the console with `Ctrl+]`. Check the current BUSID with `usbipd list` in PowerShell. Use `usbipd detach --busid $board` to disconnect it. To remove sharing you enabled, run `usbipd unbind --busid $board` in administrator PowerShell. In a new window, set `$board = Read-Host "Board BUSID"` first. [USB connection and disconnection](https://github.com/dorssel/usbipd-win/wiki/WSL-support)
 
 <a id="python"></a>
 ### ESP-IDF cannot find its Python environment

@@ -2,7 +2,12 @@
 
 The kit runs two programs. One sends a test clip as if it were a recorder. The other receives it as a phone would. No microphone or board is needed.
 
-On macOS or Linux, install Python 3.11+ and a C11 compiler. Open a terminal in the folder containing `kit.py` and run each line separately. The last two commands build and test your own project. If the folder already exists, choose a fresh path in both commands.
+**On Windows?** [Set up Ubuntu first](#windows), then come back here.
+
+<a id="check"></a>
+## Send and receive the test clip
+
+Use Python 3.11+ and a C11 compiler on macOS or Linux. On Windows, enter the commands below in Ubuntu. Open a terminal in the folder containing `kit.py` and run each line separately. The last two commands build and test your own project. If the folder already exists, choose a fresh path in both commands.
 
 ```sh
 python3 kit.py doctor
@@ -19,11 +24,63 @@ Look for `LX Device Kit checks passed`, followed by the name you chose. The chec
 
 [Start](../README.en.md) · [한국어](START.md) · [Use a board](ESP32.en.md) · [Troubleshooting](#help)
 
-You have three ways to start. Stay on one computer to see what a file provider does. Use a Mac and a phone to hear the clip in the app. Move to the [board guide](ESP32.en.md) when you want to connect a button or microphone.
+You have three ways to start. Stay on one computer to see what a file provider does. Use a Mac and a phone to hear the clip in the app. Move to the [board guide](ESP32.en.md) when you want to connect a button or microphone. On Windows, skip the Mac Bluetooth exercise below.
+
+<a id="windows"></a>
+## Start on Windows
+
+**Hear the clip now.** Download the **Offline handbook** from the [GitHub home page](../README.en.md) and open the HTML file in your browser. Press ▶ below the “Where can I start?” table on the first page. The ten-second clip needs no board or development tools.
+
+<a id="wsl"></a>
+**Build it yourself.** Windows can run Linux through **WSL 2**. We use Ubuntu inside WSL 2. These steps target Windows 11. Testing on a physical Windows PC with a board is still pending.
+
+| Window | Use it for |
+| --- | --- |
+| **PowerShell** in Windows | Install Ubuntu and later connect the board over USB |
+| **Ubuntu** in the Start menu | Test files, build the program and talk to the board |
+
+### 1. Prepare Ubuntu in PowerShell
+
+Already have Ubuntu? Run `wsl -l -v` and look for **2** under **VERSION**. If `python3 --version` in Ubuntu shows 3.11 or later, go to step 2. For a new installation, save your work and open PowerShell with **Run as administrator**.
+
+```powershell
+wsl --list --online
+```
+
+If `Ubuntu-24.04` is listed, run the next command. For different names or version 1, see [Microsoft’s installation guide](https://learn.microsoft.com/en-us/windows/wsl/install).
+
+```powershell
+wsl --install -d Ubuntu-24.04
+```
+
+Restart if prompted. Open **Ubuntu 24.04** from Start and choose a username and password. The password stays invisible while you type. Check for **2** with `wsl -l -v` in PowerShell.
+
+### 2. Prepare tools and a folder in Ubuntu
+
+```sh
+sudo apt-get update
+sudo apt-get install build-essential python3 git
+python3 --version
+cd ~
+explorer.exe .
+```
+
+File Explorer opens your Ubuntu home folder. Extract the **Source ZIP** from the [home page](../README.en.md) in Windows. Copy the folder containing `kit.py` into this window and name it `lx-kit`. Reuse an existing copy of the same release. Keep other work intact. Skip copying if your coding agent will fetch the files.
+
+### 3. Check the folder in Ubuntu
+
+```sh
+cd "$HOME/lx-kit"
+ls kit.py
+```
+
+If you see `kit.py`, go back to [Send and receive the test clip](#check). If the file is missing, look for an extra folder inside `lx-kit`. The test is silent. Look for `LX Device Kit checks passed`.
+
+Once you have a board, continue in the same Ubuntu window with [Build the ESP32-S3 program](ESP32.en.md#install). The [USB tools](ESP32.en.md#windows-usb) can wait until you are ready to install it on the board.
 
 ## What's in my project?
 
-Open the `my-recorder` folder created in the [first exercise](../README.en.md). It sits next to the SDK. Keep the included clip for now so you can compare results without recording anyone.
+Open the `my-recorder` folder created in the [first exercise](#check). It sits next to the SDK. Keep the included clip for now so you can compare results without recording anyone.
 
 | File | Try this | What to look for |
 | --- | --- | --- |

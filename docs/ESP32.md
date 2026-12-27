@@ -8,7 +8,7 @@
 
 **λx 앱 설치**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
 
-책상 위에 Mac이나 Linux 컴퓨터와 블루투스가 되는 휴대폰을 준비하세요. 메뉴 이름은 λx 앱 1.23.0 기준입니다. 앱을 아직 받을 수 없다면 [컴퓨터로 시험음 주고받기](START.md)까지 먼저 해 볼 수 있습니다. 폰에 등록하고 실제 소리를 받아 보는 단계에는 호환 앱이 필요합니다.
+Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하세요. Windows에서는 [Ubuntu 창 열기](START.md#windows)부터 시작합니다. 메뉴 이름은 λx 앱 1.23.0 기준입니다. 앱을 아직 받을 수 없다면 [컴퓨터로 시험음 주고받기](START.md)까지 먼저 해 볼 수 있습니다. 폰에 등록하고 실제 소리를 받아 보는 단계에는 호환 앱이 필요합니다.
 
 <a id="parts"></a>
 ## 1. 부품 고르기
@@ -38,7 +38,9 @@
 
 ### 처음 한 번만 준비할 도구
 
-GitHub의 **Releases**에서 `lx-device-kit-0.2.2.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
+**Windows**　[WSL 2와 실습 폴더](START.md#windows)를 준비했다면 압축 풀기와 Mac 설치는 건너뛰고 아래 **Ubuntu**부터 진행하세요. PowerShell이라고 적힌 부분만 Windows에서 실행하고 나머지는 Ubuntu에서 실행합니다.
+
+GitHub의 **Releases**에서 `lx-device-kit-0.2.3.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
 
 터미널은 컴퓨터에 명령을 입력하는 창입니다. 아래 명령은 같은 창에서 위부터 한 줄씩 실행하세요. 오류가 나면 다음 줄로 넘어가기 전에 원인을 확인합니다. 도구가 이미 설치돼 있다면 해당 단계는 건너뛰세요.
 
@@ -61,7 +63,7 @@ sudo apt-get update
 sudo apt-get install build-essential git wget flex bison gperf python3 python3-pip python3-venv cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0
 ```
 
-**두 환경 공통**　ESP-IDF는 컴퓨터에서 작성한 프로그램을 ESP32-S3가 실행할 수 있게 바꾸는 도구입니다. 아래 명령으로 [ESP-IDF 5.5.6](https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32s3/get-started/linux-macos-setup.html)을 설치합니다. 인터넷 연결이 필요합니다. 이미 이 버전이 있다면 다음 단계에서 설치 경로만 맞추세요.
+**Mac과 Ubuntu 공통**　ESP-IDF는 컴퓨터에서 작성한 프로그램을 ESP32-S3가 실행할 수 있게 바꾸는 도구입니다. 아래 명령으로 [ESP-IDF 5.5.6](https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32s3/get-started/linux-macos-setup.html)을 설치합니다. 인터넷 연결이 필요합니다. 이미 이 버전이 있다면 다음 단계에서 설치 경로만 맞추세요.
 
 ```sh
 mkdir -p "$HOME/esp"
@@ -98,6 +100,46 @@ idf.py --version
 
 **설치 파일 확인**　`lx-build`에 녹음 프로그램 `lx_starter.bin`, 보드를 시작하는 `bootloader/bootloader.bin`, 저장공간을 나누는 `partition_table/partition-table.bin`이 있어야 합니다. `flash_args`는 이 세 파일을 어디에 쓸지 알려 줍니다. 파일을 따로 옮기지 마세요. 여기까지는 USB를 꽂을 필요가 없습니다.
 
+<a id="windows-usb"></a>
+### Windows에서 USB를 Ubuntu에 연결하기
+
+**Mac과 일반 Linux는 [포트 확인](#port)으로 넘어가세요.** 보드 없이 프로그램만 만들었다면 여기서 멈춰도 됩니다.
+
+**처음 한 번**　Windows와 Ubuntu 사이에서 USB를 연결하는 도구가 `usbipd-win`입니다. [Microsoft의 USB 연결 안내](https://learn.microsoft.com/ko-kr/windows/wsl/connect-usb)에서 요구 사항을 먼저 확인하세요. 설치하려면 작업을 저장하고 **관리자 PowerShell**에서 다음 명령을 실행하세요. 재시작했다면 Ubuntu에서 [빌드 준비](#install)의 `cd`와 Python 경로 설정, `export.sh`를 다시 실행하세요. 빌드는 다시 할 필요가 없습니다.
+
+```powershell
+winget install --interactive --exact dorssel.usbipd-win
+```
+
+**어떤 USB가 보드인가요?**　Ubuntu 창을 열어 두고 다른 개발 보드는 빼세요. 보드에 선을 꽂지 않은 상태로 Ubuntu에서 `python -m serial.tools.list_ports -v`를 실행하고, **관리자 PowerShell**에서 다음 명령을 실행하세요.
+
+```powershell
+usbipd list
+```
+
+보드의 **UART**에 USB 데이터 케이블을 꽂은 뒤 같은 `usbipd list`를 다시 실행하세요. 새로 생긴 한 줄의 **BUSID**가 보드 번호입니다. 어느 줄인지 확실하지 않으면 멈추세요.
+
+**관리자 PowerShell**　`Not shared`라면 아래 명령을 한 줄씩 입력하세요. 질문이 나오면 방금 확인한 번호를 입력합니다. `Shared`면 이 단계는 건너뜁니다. 공유 설정은 케이블을 빼도 남습니다.
+
+```powershell
+$board = Read-Host "Board BUSID"
+usbipd bind --busid $board
+```
+
+**일반 PowerShell**　보드만 Ubuntu에 연결합니다. 연결 중에는 Windows 프로그램에서 이 포트를 쓸 수 없습니다.
+
+```powershell
+$board = Read-Host "Board BUSID"
+usbipd attach --wsl --busid $board
+usbipd list
+```
+
+`Attached`가 보이면 **Ubuntu**에서 `python -m serial.tools.list_ports -v`를 다시 실행하세요. 새로 생긴 `/dev/ttyUSB0` 같은 경로를 [설치 단계](#flash)에 씁니다. BUSID와 Windows의 COM 번호는 이 경로와 다릅니다. 포트가 보이지 않으면 [USB 문제 해결](#usb-help)을 확인하세요.
+
+**케이블을 다시 꽂을 때마다**　`usbipd list`로 현재 번호를 확인하고 `Shared`이면 위의 **일반 PowerShell** 단계만 반복하세요. Ubuntu에서 포트 경로도 다시 확인하세요.
+
+<a id="port"></a>
+
 ### 컴퓨터가 보드를 찾는지 확인하기
 
 ![안테나를 위로 두고 왼쪽 UART 단자를 찾습니다. 핀 번호와 빨간 표시등의 위치도 함께 확인합니다.](art/pins-ko.svg)
@@ -112,6 +154,8 @@ python -m serial.tools.list_ports -v
 ```
 
 Mac에서는 `/dev/cu.usbserial-…`, Linux에서는 `/dev/ttyUSB0`처럼 보입니다. 새로 생긴 포트가 분명하지 않다면 설치를 멈추고 케이블과 UART 단자를 확인하세요.
+
+<a id="flash"></a>
 
 ### 설치하고 보드에 말 걸기
 
@@ -195,7 +239,7 @@ python -m serial.tools.miniterm "$PORT" 115200
 ![meter로 입력 크기 확인, capture로 녹음, 5분 안에 가져오기](art/take-ko.svg)
 
 1. **폰과의 연결만 잠시 끊습니다.** 다른 블루투스 장치에 영향이 없다면 폰 설정에서 블루투스를 잠시 꺼 두는 방법이 간단합니다. 페어링 해제나 기기 삭제는 누르지 마세요.
-2. **보드를 다시 켭니다.** UART에 USB를 꽂고 위에서 사용한 `python -m serial.tools.miniterm "$PORT" 115200`을 다시 실행합니다. 포트가 바뀌었다면 [설치 단계](#install)에서처럼 다시 찾으세요. `status`에서 `mode=0`, `controllers=1`, `serving=0`을 확인합니다. 등록된 폰은 한 대여야 합니다.
+2. **보드를 다시 켭니다.** UART에 USB를 꽂습니다. Windows에서는 [USB를 Ubuntu에 다시 연결](#windows-usb)하고 현재 포트를 확인하세요. 위에서 사용한 `python -m serial.tools.miniterm "$PORT" 115200`을 다시 실행합니다. 포트가 바뀌었다면 [설치 단계](#install)에서처럼 다시 찾으세요. `status`에서 `mode=0`, `controllers=1`, `serving=0`을 확인합니다. 등록된 폰은 한 대여야 합니다.
 3. **입력을 확인합니다.** `meter`를 보내고 RGB 등이 빨갛게 바뀌면 15초 안에 버튼을 누르세요. “하나, 둘, 셋”이라고 말하면서 불이 꺼질 때까지 3초에서 4초 정도 누릅니다. `LX level` 뒤 숫자가 목소리에 따라 달라지고 `LX meter done, nothing saved`가 나오면 성공입니다. 이때는 아무 소리도 저장되지 않습니다.
 4. **녹음합니다.** 버튼을 떼고 `capture`를 보냅니다. 빨간불을 확인한 뒤 다시 누르고 짧게 말합니다. 처음 약 0.3초는 마이크가 준비되기를 기다립니다. 불이 꺼진 뒤 놓으세요. 중간에 손을 떼면 취소됩니다. 빨간불이 들어오지 않으면 버튼을 누르지 말고 전원을 분리하세요.
 5. **보드 전원을 유지합니다.** `LX RAM WAV 3 s.`가 보이면 성공입니다. 마이크가 받은 소리 3초가 보드의 임시 메모리에 남습니다. USB를 빼거나 터미널을 다시 열어 보드를 재시작하면 사라집니다.
@@ -217,6 +261,13 @@ python -m serial.tools.miniterm "$PORT" 115200
 | 빨간불이 안 들어옴 | 녹음을 멈추고 보드 버전과 RGB 핀이 GPIO38인지 확인합니다. |
 | `LX cancelled or no signal` | 끝까지 누르기 전에 손을 뗐는지 확인합니다. 전원을 빼고 10번 줄의 L/R, 14번 SD, 18번 SCK, 22번 WS를 다시 맞춥니다. |
 | 시험음만 보임 | `meter`는 저장하지 않습니다. `capture` 완료 문구와 5분 제한을 확인하고 등록한 보드의 파일 목록을 다시 여세요. |
+
+<a id="usb-help"></a>
+### Windows에서 포트가 보이지 않을 때
+
+- **Windows**　`wsl -l -v`에서 Ubuntu가 버전 2인지, `usbipd list`에 보드가 `Attached`인지 확인하세요. Windows에서 포트를 쓰는 프로그램을 닫으세요.
+- **Ubuntu**　경로는 보이는데 `Permission denied`가 나오면 `ls -l /dev/ttyUSB0`에 실제 포트 경로를 넣어 확인하세요. 소속 그룹이 `dialout`이고 내 `id -nG`에 그 그룹이 없을 때만 `sudo usermod -aG dialout "$USER"`로 추가합니다. Ubuntu 작업을 저장하고 로그아웃한 뒤 다시 열어 [USB 연결](#windows-usb)부터 확인하세요. [Espressif 포트 안내](https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32s3/get-started/establish-serial-connection.html)
+- **실습을 마쳤다면**　녹음을 폰으로 모두 받은 뒤 통신 창을 `Ctrl+]`로 닫으세요. PowerShell에서 `usbipd list`로 현재 번호를 확인합니다. 연결을 끝낼 때는 `usbipd detach --busid $board`, 이번에 켠 공유도 해제하려면 관리자 PowerShell에서 `usbipd unbind --busid $board`를 실행하세요. 새 창이라면 먼저 `$board = Read-Host "Board BUSID"`로 번호를 입력하세요. [USB 연결과 해제](https://github.com/dorssel/usbipd-win/wiki/WSL-support)
 
 <a id="python"></a>
 ### ESP-IDF를 켤 때 Python 환경을 찾지 못한다면

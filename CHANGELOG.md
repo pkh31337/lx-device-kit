@@ -2,6 +2,10 @@
 
 [한국어 첫 화면](README.md) · [English](#english)
 
+## 0.2.3 · Windows에서 시작하기
+
+[Windows 안내](docs/START.md#windows)에서 브라우저로 시험음을 들어 보세요. 프로그램을 만들 때는 WSL 2의 Ubuntu를 쓰고, 실제 보드는 [USB 연결 순서](docs/ESP32.md#windows-usb)에 따라 연결합니다. PowerShell과 Ubuntu에서 할 일을 나눴습니다. Windows 실물 시험은 남아 있습니다. 0.2.2의 앱과 기기 연결 방식은 그대로입니다.
+
 ## 0.2.2 · 그림으로 따라 하는 첫 녹음
 
 [첫 화면](README.md#make)에서 지금 가진 부품에 맞춰 시작하세요. 보드의 USB 단자부터 빵판과 녹음 버튼까지 그림으로 짚어 봅니다. [에이전트용 프롬프트](README.md#agent)는 실습용 프로그램을 만든 뒤 설치에 필요한 파일 네 개를 확인합니다. [Python 문제 해결](docs/ESP32.md#python)도 추가했습니다. 0.2.1로 만든 녹음기와 앱은 그대로 쓸 수 있습니다.
@@ -36,6 +40,10 @@
 C 기기, Dart 앱과 독립 Python 예제에서 파일을 읽습니다. 기기가 지원하고 양쪽에서 승인한 범위 안에서 실시간 음성, 상태, 설정, 편집 결과, 사본, Wi-Fi와 서명 업데이트를 추가할 수 있습니다. 소스와 실습 자료, 합성 시험음만 배포합니다. 기존 제품의 설치 파일이나 등록 정보는 포함하지 않습니다.
 
 <a id="english"></a>
+## 0.2.3 · Start on Windows
+
+[Listen in a browser](docs/START.en.md#windows) or build the example in Ubuntu on WSL 2. The [USB instructions](docs/ESP32.en.md#windows-usb) show which commands to run in PowerShell and which to run in Ubuntu. Testing with a physical Windows PC and board is pending. The app and device protocol are unchanged from 0.2.2.
+
 ## 0.2.2 · A visual guide to your first recording
 
 [Start with what you have](README.en.md#make). Follow the pictures from the USB socket to the breadboard and record button. The [agent prompt](README.en.md#agent) now checks all four files needed for installation. See [Python troubleshooting](docs/ESP32.en.md#python) if ESP-IDF uses a different interpreter. Keep your existing app and 0.2.1 board installation.

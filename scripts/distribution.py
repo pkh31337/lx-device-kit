@@ -16,7 +16,7 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.2.2'
+VERSION = '0.2.3'
 # Only these reviewed demo captures may enter a release.
 SCREENSHOTS = {
     'docs/screens/ai-key-en.png': '0143ea54a591749966e6c5526480119cfac8c6b35c52d6d83052ec9957238a64',
