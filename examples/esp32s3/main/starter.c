@@ -65,11 +65,11 @@ static bool pause_link(void) {
 }
 
 static void help(void) {
-    puts("LX 2 | status | pair | pins | match | reject | controllers | forget <full phone pin> | pause | start");
+    puts("LX Device Kit | status | pair | pins | match | reject | controllers | forget <full phone pin> | pause | start");
 #if CONFIG_LX_LIVE
     puts("LX tone = offer the synthetic live signal once, for 30 seconds");
 #endif
-#if CONFIG_LX_PDM
+#if CONFIG_LX_PDM || CONFIG_LX_INMP441
     puts("LX meter | capture | clear (one authorized phone, hold the button, check the red light)");
 #endif
 #if CONFIG_LX_USB_EXERCISE
@@ -88,7 +88,7 @@ static void operate(const char *line) {
     lx_panel_state p;
     lx_link_panel(&p);
     if(!strcmp(line,"status")) {
-        printf("LX 2 mode=%u caps=%lu controllers=%u serving=%u\n",
+        printf("LX Device Kit mode=%u caps=%lu controllers=%u serving=%u\n",
             (unsigned)p.mode,(unsigned long)src.caps,controllers(),lx_link_serving());
     } else if(!strcmp(line,"pair")) {
         shown=false;
@@ -130,7 +130,7 @@ static void operate(const char *line) {
         if(p.mode!=LX_CONNECTED || !lx_link_permitted(LX_CAP_AUDIO_LIVE)) puts("LX connect first");
         else { live_until=(uint32_t)kit_millis()+30000u;puts("LX tone ready"); }
 #endif
-#if CONFIG_LX_PDM
+#if CONFIG_LX_PDM || CONFIG_LX_INMP441
     } else if(!strcmp(line,"meter") || !strcmp(line,"capture")) {
         if(p.mode!=LX_IDLE || controllers()!=1 || lx_link_serving() || local_busy()) {
             puts("LX use one paired phone, disconnect, clear any test file");

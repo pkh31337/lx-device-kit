@@ -1,4 +1,7 @@
-# 보드 한 장에서 휴대폰까지
+# 고급 실습과 다른 보드 구성
+
+처음 만드는 분은 [ESP32-S3와 INMP441 실습](ESP32.md)을 따라가세요. 이 장은 마이크가 없는 보드, 별도 PDM 마이크와 컴퓨터 수신기를 위한 보충 설명입니다. 아래 PDM 배선은 INMP441에 사용할 수 없습니다.
+
 
 [English](FIELD.en.md) · [시작으로](../README.md) · [통신 순서](PROTOCOL.md) · [다른 보드로 이식](PORTING.md) · [검사 기준](TESTING.md)
 
@@ -40,7 +43,7 @@ PORT=/dev/your-development-board
 python -m serial.tools.miniterm "$PORT" 115200
 ```
 
-터미널에서 `status`와 Enter를 누릅니다. `LX 2 mode=0 caps=1 controllers=0 serving=0`이면 첫 등록 준비가 됐습니다. `help`는 지원하는 명령만 표시합니다. miniterm은 Ctrl+]로 닫습니다. 시리얼 포트를 다시 열면 보드가 재시작될 수 있습니다.
+터미널에서 `status`와 Enter를 누릅니다. `LX Device Kit mode=0 caps=1 controllers=0 serving=0`이면 첫 등록 준비가 됐습니다. `help`는 지원하는 명령만 표시합니다. miniterm은 Ctrl+]로 닫습니다. 시리얼 포트를 다시 열면 보드가 재시작될 수 있습니다.
 
 <a id="phone"></a>
 ## 2. 폰으로 첫 파일 받기
@@ -118,7 +121,7 @@ python kit.py build --project ../my-recorder --out ../out-provider
 `button` 빌드를 실행하고 버튼을 한 번 눌렀다 떼면 등록 대기가 열립니다. 버튼을 계속 누른 상태에서는 반복해서 열리지 않습니다. 지문은 터미널에서 확인합니다.
 
 <a id="pdm"></a>
-## 5. 마이크를 시험하기
+## 5. PDM 마이크로 녹음하기
 
 주변 사람에게 시험을 알리고 동의를 받은 환경에서 진행하세요. `pdm` 빌드를 사용합니다. [마이크 4346](https://www.adafruit.com/product/4346), [케이블 4209](https://www.adafruit.com/product/4209)와 위 버튼을 준비합니다. 전원을 분리합니다. 선의 색보다 [신호 이름](https://learn.adafruit.com/adafruit-pdm-microphone-breakout/pinouts)을 확인합니다. 3.3 V로 공급하며 이 예제는 왼쪽 채널입니다.
 

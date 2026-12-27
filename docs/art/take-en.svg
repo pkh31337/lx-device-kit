@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="426" viewBox="0 0 1080 426" role="img" aria-labelledby="title description">
+<title id="title">Press when the RGB LED turns red</title><desc id="description">Check levels first. Record on the second pass.</desc>
+<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#0D1A30"/><stop offset="1" stop-color="#1B3447"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
+<rect x="0" y="0" width="1080" height="426" rx="28" fill="url(#night)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1080" height="426" rx="28" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<text x="44" y="57" font-weight="750" font-size="32" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">Press when the RGB LED turns red</text>
+<rect x="28" y="97" width="319" height="292" rx="17" fill="#142439" stroke="#405773" stroke-width="1"/>
+<text x="51" y="143" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">01</text>
+<text x="108" y="143" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="start">meter</text>
+<g transform="translate(112 221) scale(0.85)">
+<rect x="-40" y="-40" width="80" height="80" rx="9" fill="#93A5B8" stroke="#D8E8F8" stroke-width="3"/>
+<circle cx="-30" cy="-30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="-30" cy="30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="30" cy="-30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="30" cy="30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="0" r="26" fill="#142439" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="-3" r="21" fill="#364E63" stroke="#576E8A" stroke-width="2"/>
+</g>
+<circle cx="179" cy="220" r="23" fill="#552C3A" stroke="none" stroke-width="1"/>
+<circle cx="179" cy="220" r="12" fill="#FF858D" stroke="none" stroke-width="1"/>
+<path d="M228 215v12" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M237 203v36" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M246 193v56" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M255 188v66" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M264 189v64" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M273 194v54" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282 202v38" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M291 210v22" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 213v16" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M309 209v24" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M318 209v24" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="188" y="307" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="middle">Watch the level</text>
+<text x="188" y="352" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFCB87" text-anchor="middle">Nothing saved</text>
+<rect x="379" y="97" width="319" height="292" rx="17" fill="#142439" stroke="#405773" stroke-width="1"/>
+<text x="402" y="143" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">02</text>
+<text x="459" y="143" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="start">capture</text>
+<g transform="translate(463 221) scale(0.85)">
+<rect x="-40" y="-40" width="80" height="80" rx="9" fill="#93A5B8" stroke="#D8E8F8" stroke-width="3"/>
+<circle cx="-30" cy="-30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="-30" cy="30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="30" cy="-30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="30" cy="30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="0" r="26" fill="#142439" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="-3" r="21" fill="#364E63" stroke="#576E8A" stroke-width="2"/>
+</g>
+<circle cx="530" cy="220" r="23" fill="#552C3A" stroke="none" stroke-width="1"/>
+<circle cx="530" cy="220" r="12" fill="#FF858D" stroke="none" stroke-width="1"/>
+<path d="M579 215v12" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M588 203v36" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M597 193v56" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M606 188v66" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M615 189v64" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M624 194v54" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633 202v38" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M642 210v22" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M651 213v16" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M660 209v24" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M669 209v24" stroke="#62E4BE" fill="none" stroke-width="4.41" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="539" y="307" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="middle">Record 3 seconds</text>
+<text x="539" y="352" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFCB87" text-anchor="middle">Hold until the LED is off</text>
+<rect x="730" y="97" width="319" height="292" rx="17" fill="#142439" stroke="#405773" stroke-width="1"/>
+<text x="753" y="143" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">03</text>
+<text x="810" y="143" font-weight="600" font-size="26" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="start">Button test</text>
+<path d="M776 213v14" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M784 200v40" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M792 189v62" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M800 183v74" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M808 183v74" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M816 189v62" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M824 198v44" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M832 208v24" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M840 211v18" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M848 207v26" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M856 207v26" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M864 210v20" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M872 212v16" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M880 208v24" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M888 208v24" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M896 211v18" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M904 208v24" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M912 199v42" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M920 190v60" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M928 184v72" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M936 184v72" stroke="#91BBFF" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="981" cy="222" r="29" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<path d="M972 210l21 12 -21 12Z" fill="#142439"/>
+<text x="890" y="307" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="middle">Import on the phone</text>
+<text x="890" y="352" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFCB87" text-anchor="middle">Within 5 minutes</text>
+</svg>

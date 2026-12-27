@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Check a local wire 2 field sheet. This command never connects to devices."""
+"""Check a local LX field sheet. This command never connects to devices."""
 import json
 import os
 import stat

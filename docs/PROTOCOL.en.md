@@ -1,4 +1,4 @@
-# LX wire 2 at a glance
+# LX Device Kit protocol
 
 [한국어](PROTOCOL.md) · [Profile](../protocol/profile.json) · [CBOR grammar](../protocol/lx.cddl) · [Examples](../protocol/cases.json) · [Tests](TESTING.en.md)
 

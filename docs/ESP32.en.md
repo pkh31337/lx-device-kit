@@ -1,0 +1,215 @@
+# Build a push-button recorder with an ESP32-S3
+
+[한국어](ESP32.md) · [Home](../README.en.md) · [Parts](#parts) · [Install](#install) · [Pair](#connect) · [Wire the mic](#wiring) · [Record](#record) · [Troubleshooting](#help)
+
+**Start with just the board.** Transfer a built-in test tone to your phone first. That way, if your own recording is silent later, you know the Bluetooth connection worked. Install the program once. It can play the sample and read the microphone.
+
+Use a Mac or Linux computer and a Bluetooth phone. Menu names match the λx 1.23.0 app. If the app is unavailable, you can [try a transfer on your computer](START.en.md) while you wait. Pairing and importing your voice require a compatible app.
+
+<a id="parts"></a>
+## 1. Choose the parts
+
+![Seven items for the workbench](art/parts-en.svg)
+
+The links in the first column go to example AliExpress listings. Many sellers offer several different products on one page. **Check the selected option as well as the photograph.** If a listing is unavailable in your region, use the search link in the last column.
+
+| Item | Check before ordering | Alternative |
+| --- | --- | --- |
+| [1 board](https://www.aliexpress.com/item/1005003979778978.html) | ESP32-S3-DevKitC-1 **v1.1 N16R8**, 22 pins per side, addressable RGB LED on GPIO38 | [Search](https://www.aliexpress.com/w/wholesale-ESP32-S3-DevKitC-1-N16R8.html) |
+| [1 microphone](https://www.aliexpress.com/item/1005007889064664.html) | **INMP441 I²S** breakout with soldered headers marked VDD, GND, L/R, SD, SCK and WS | [Search](https://www.aliexpress.com/w/wholesale-INMP441-I2S-module.html) |
+| [1 button](https://www.aliexpress.com/item/1005009294660310.html) | Normally open momentary switch. Two straight legs about 5 mm apart for breadboard use | [Search](https://www.aliexpress.com/w/wholesale-6x6-2pin-tact-switch.html) |
+| [1 breadboard](https://www.aliexpress.com/item/1005012767719623.html) | 400 tie points, columns a to j, rows 1 to 30. Solderless | [Search](https://www.aliexpress.com/w/wholesale-400-point-breadboard.html) |
+| [13 jumpers](https://www.aliexpress.com/item/1005006205169394.html) | **Male to female**, 2.54 mm pitch, 10 to 20 cm. One pack with at least 13 of this type | [Search](https://www.aliexpress.com/w/wholesale-dupont-male-female-20cm.html) |
+| [1 resistor](https://www.aliexpress.com/item/1005005305821597.html) | 100 kΩ, ¼ W, axial metal film. Choose **100K** in the options | [Search](https://www.aliexpress.com/w/wholesale-100k-ohm-axial-resistor.html) |
+| [1 USB cable](https://www.aliexpress.com/item/4000074326222.html) | Micro-B on the reference board. Choose a data cable that fits the computer at the other end | [Search](https://www.aliexpress.com/w/wholesale-micro-usb-data-cable.html) |
+
+**To avoid soldering**, look for metal pins already attached to both the board and the microphone. Pins in a separate bag still need soldering. Get a microphone module with a small circuit board and six labeled connections. You can skip the breadboard power supply.
+
+**Similar-looking boards.** N16 means 16 MB of flash for the program. R8 means 8 MB of working memory. Pick the DevKitC-1 with the antenna printed on the board. The 1U needs an external antenna. Even an N16R8 can have the older RGB LED on GPIO48. Ask the seller, “Is this the ESP32-S3-DevKitC-1 v1.1, N16R8, with the RGB LED on GPIO38 and headers soldered?” Compare the [manufacturer’s pin table](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html) before ordering. Compatible boards may have different USB connectors and positions.
+
+**Already have a mic?** The INMP441 uses a digital audio interface called I²S with separate SCK and WS signals. If your microphone uses PDM with CLK and DAT, follow the [PDM example](FIELD.en.md#pdm) for both the wiring and the program. The two types need different connections.
+
+<a id="install"></a>
+## 2. Install the example before attaching the mic
+
+### Tools to install once
+
+In **Releases** on GitHub, download `lx-device-kit-0.2.0-dev.3.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
+
+Open a terminal, the window for typing commands on your computer. Run the lines in order, in the same window. Stop at any error before continuing. Skip tools you already have.
+
+**Mac.** Request the command line tools and finish the installation dialog before continuing.
+
+```sh
+xcode-select --install
+```
+
+With [Homebrew](https://brew.sh/) installed, use the following command. Check that `python3 --version` reports 3.11 or later. The example was checked with Python 3.12.
+
+```sh
+brew install python cmake ninja dfu-util
+```
+
+**Ubuntu.** Use an environment with Python 3.11 or later. Skip this block on a Mac.
+
+```sh
+sudo apt-get update
+sudo apt-get install build-essential git wget flex bison gperf python3 python3-pip python3-venv cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0
+```
+
+**Both systems.** ESP-IDF turns the source code into a program the ESP32-S3 can run. Install [ESP-IDF 5.5.6](https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32s3/get-started/linux-macos-setup.html) with the commands below. This requires internet access. If you already have this version, use your installation path in the next step.
+
+```sh
+mkdir -p "$HOME/esp"
+cd "$HOME/esp"
+git clone -b v5.5.6 --recursive https://github.com/espressif/esp-idf.git esp-idf-v5.5.6
+cd esp-idf-v5.5.6
+./install.sh esp32s3
+```
+
+### Build the program
+
+Repeat the first two lines whenever you open a new terminal. Include the dot and the space at the start of the second line.
+
+```sh
+cd "$HOME/lx-kit"
+. "$HOME/esp/esp-idf-v5.5.6/export.sh"
+idf.py --version
+python --version
+python kit.py doctor
+python kit.py check
+```
+
+Look for `v5.5.6` and `LX Device Kit checks passed`. These commands test the included sample on your computer. The board is still untouched. If ESP-IDF selected an older Python, follow the [Python path instructions](FIELD.en.md).
+
+![Doctor locates tools and check verifies the sample transfer](art/terminal-en.svg)
+
+Now build the program for your microphone.
+
+```sh
+python kit.py build --mode inmp441 --out ../lx-build
+```
+
+Wait for `Checked inmp441 example`. The new `lx-build` folder sits next to `lx-kit`. If the folder already exists, choose a new name here and use the same name when flashing below.
+
+### Find the right USB port
+
+![With the antenna at the top, locate the UART connector on the left, the header pins and the RGB indicator](art/pins-en.svg)
+
+1. Unplug other development boards and serial devices. **Leave all jumper wires off the board.**
+2. Run the command below once. An empty list is fine.
+3. Face the board toward you with the antenna up. Use a data cable to connect the **UART** socket on the left of the reference board to the computer.
+4. Run the command again. The new line starts with the name of your board’s port.
+
+```sh
+python -m serial.tools.list_ports -v
+```
+
+On macOS it may look like `/dev/cu.usbserial-…`. On Linux it may be `/dev/ttyUSB0`. If you cannot identify the new port, check the cable and UART socket before proceeding.
+
+### Flash the board and talk to it
+
+**Use a blank development board dedicated to this exercise.** Flashing replaces the bootloader and partition table. Do not run this on a recorder in use or any board containing data you need to keep.
+
+Replace `/dev/your-board` with the port you found. For example, if the new port is `/dev/ttyUSB0`, type `PORT=/dev/ttyUSB0` on the first line.
+
+```sh
+PORT=/dev/your-board
+(cd ../lx-build && python -m esptool --chip esp32s3 -p "$PORT" -b 460800 write_flash "@flash_args")
+```
+
+After writing and verification finish successfully, open the serial console below. The number 115200 is the speed of the connection.
+
+```sh
+python -m serial.tools.miniterm "$PORT" 115200
+```
+
+Now type **only the command for the board** and press Return. You may not see your own typing. Send `status`. A fresh board should report `mode=0 caps=1 controllers=0 serving=0`. Send `help` and check for `meter` and `capture`. Leave the window open. To return to computer commands later, press **Ctrl+]**.
+
+<a id="connect"></a>
+## 3. Get the sample on your phone
+
+![Find the device, compare fingerprints, confirm access and import a file](art/pair-en.svg)
+
+1. **Phone.** Turn on Bluetooth and open **Devices** in λx. Leave demo mode first. Allow Bluetooth or Nearby devices access if prompted.
+2. **Board.** Type `pair`. Once you see `LX pair 120s`, tap **Add device** on the phone within two minutes.
+3. **Phone.** Pick the entry marked `LX · …` and tap **Confirm on device**. If several devices have similar names, put only your test board in pairing mode.
+4. **Board.** Type `pins`. Compare `device` with the device fingerprint on your phone and `phone` with the phone fingerprint. These long strings identify the two ends of the connection. Check **all 64 characters in each pair**. If either differs or you did not request pairing, enter `reject`. Keep the fingerprints private.
+5. **Phone.** Tap **Both match**. On the board, send `status` and enter `match` when it shows `mode=3`. The comparison window lasts up to 60 seconds. If it expires, dismiss the old prompt and start again at step 2.
+6. **Phone.** Check the requested access and tap **Confirm**. This example only offers reading. In **Devices**, open the board’s card and choose **Storage**. If you see **All files and tracks**, open that list.
+7. Choose `Sample 01`, then **Import → Open record**. Start with low playback volume. You should hear a ten-second tone. It is built into the board and works without a microphone.
+
+**Time to wire the microphone.** Keep the phone paired. Press Ctrl+] in the console, unplug the USB cable and check that the lights go out.
+
+<a id="wiring"></a>
+## 4. Unplug power and connect the parts
+
+Lay the board and microphone next to the breadboard. Slide the **socket end** of each jumper onto a metal pin on the board or mic. Push the **pin end** into the breadboard. Wire colors are up to you. Small tape labels at both ends help.
+
+### How a breadboard connects the holes
+
+![Holes a through e in one numbered row connect inside the breadboard. The next row and the opposite side of the gap are separate.](art/rows-en.svg)
+
+Place row 1 at the top. Each row of five holes on the left, a through e, is connected internally. Putting one wire in a8 and another in e8 joins them together. Holes a8 and a9 are separate. The center gap also breaks the connection. Use only a through e. Leave the long red and blue power rails empty.
+
+### Start with the button
+
+1. Insert one leg in **e3** and the other in **e5**. If your legs have a different spacing, use two empty rows that fit and move both jumper ends to the corresponding rows.
+2. Connect the pin marked **6** on the left side of the board to **a3**. GPIO means a signal pin. GPIO6 reads the button.
+3. Connect **G** at the bottom left of the board to **a5**. G and GND both mean ground. Putting the legs in the same row makes the button look permanently pressed.
+
+### Connect the board, then the microphone
+
+![Board pin labels on the left, individual breadboard holes and resistor in the center, microphone connections on the right](art/map-en.svg)
+
+J1 and J3 label the left and right headers. J1-4 is the fourth pin from the top on the left. Mic layouts vary. **Follow the names printed on your module** even if their order differs from the drawing. Finish each row before moving on.
+
+| Start on the board | Breadboard | Connect to | What it does |
+| --- | --- | --- | --- |
+| J1-6 · 6 | a3 ↔ e3 | Button leg | Detect a press |
+| J1-22 · G | a5 ↔ e5 | Other leg | Button ground |
+| J1-1 · **3V3** | a8 ↔ e8 | VDD or 3V3 | Supply power |
+| J3-1 · G | a10 ↔ e10 | GND | Mic ground |
+| Same row 10 | d10 | L/R | Select the left channel |
+| J1-5 · 5 | a14 ↔ e14 | SD or DOUT | Audio from the mic |
+| J1-4 · 4 | a18 ↔ e18 | SCK or BCLK | Clock from the board |
+| J1-7 · 7 | a22 ↔ e22 | WS or LRCLK | Identify left and right slots |
+
+**Add the resistor last.** Put one lead of the 100 kΩ resistor in **c10** and the other in **c14**. Either orientation works. This holds the data line low while the mic releases it. A plain jumper here would short SD to ground. See the [microphone manufacturer’s connection example](https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf).
+
+![Row 10 joins the two ground pins, L/R and a resistor lead. The other resistor lead goes to row 14.](art/detail-en.svg)
+
+**Before restoring power**, row 8 should contain only 3V3 and VDD. Row 10 should contain G from the board, one resistor lead, L/R and GND. **Leave 5V unused.** L/R fixes the mic to the left channel. WS receives timing pulses from the board. Keep the tiny sound port clear of tape and the desk.
+
+<a id="record"></a>
+## 5. Record your voice and bring it back to the phone
+
+Use your own voice. Explain the exercise to anyone nearby and get consent first. You will check the level once, then make a separate recording. Each time you send a command, check that the RGB LED turns red before pressing the button. The power light that comes on with USB is a separate indicator.
+
+![Check the level, capture a short clip, then import it within five minutes](art/take-en.svg)
+
+1. **Disconnect temporarily.** If you can do so without interrupting other devices, turn Bluetooth off in the phone’s Settings. Keep the pairing. Leave the device in the app.
+2. **Restore power.** Plug USB back into UART and run `python -m serial.tools.miniterm "$PORT" 115200` again. If the port changed, [find it again](#install). Send `status`. Check for `mode=0`, `controllers=1` and `serving=0`. Exactly one phone must be enrolled.
+3. **Check the level.** Enter `meter`. When the RGB LED turns red, press the button within 15 seconds. Count to three while holding it until the light goes out, about 3 to 4 seconds. Look for changing `LX level` numbers followed by `LX meter done, nothing saved`. The meter discards the samples.
+4. **Record.** Release the button and enter `capture`. Check for red again, then press and hold. Allow about 0.3 seconds for the mic to settle before speaking. Release after the light goes out. Releasing early cancels the take. If the light never turns red, leave the button alone and unplug the board.
+5. **Keep USB connected.** `LX RAM WAV 3 s.` means the board has a three-second clip in temporary memory. Unplugging it or reopening a serial port that resets the board loses the clip.
+6. **Use the same phone within five minutes.** Restore Bluetooth, open the paired board in **Devices** and return to **Storage**. Select `Button test` this time. Tap **Import** and keep the connection open until it finishes. Listen with **Open record** or find the clip in **Recordings**.
+
+**What stays on the board?** It holds one temporary 96,044-byte mono WAV at 16 kHz. Once reading starts, closing the file or disconnecting removes the temporary copy. Make another recording if the transfer breaks. Before import, `clear` discards it. Manage any copy already imported on the phone separately.
+
+<a id="help"></a>
+## 6. If something goes wrong
+
+| Symptom | What to try |
+| --- | --- |
+| No new port | Try a data cable in the UART socket. Check the [serial connection guide](https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32s3/get-started/establish-serial-connection.html) for drivers. |
+| `Could not open port` | Close other serial monitors and find the port again. Check your Linux user’s access to serial devices. |
+| Stuck at `Connecting…` | Hold BOOT on the board, tap RST and release BOOT. Retry flashing, then tap RST. The breadboard button has a different job. |
+| No board in the app | Exit demo mode. For a new board, enter `pair` again and tap **Scan again**. For a paired board use the existing entry. |
+| `LX unknown command` | Type lower-case commands. If `help` lacks `meter`, check the build. The INMP441 needs `--mode inmp441`. |
+| `LX use one paired phone…` | Send `status`. For zero registrations, go back to step 3. If connected, start step 5 again. If several phones are enrolled, use a dedicated board and keep other people’s registrations intact. |
+| No red RGB indicator | Stop. Check the board revision and confirm the LED uses GPIO38. |
+| `LX cancelled or no signal` | Hold until the light goes out. With USB unplugged, check L/R on row 10, SD on 14, SCK on 18 and WS on 22. |
+| Only the sample appears | `meter` discards the audio. Check for the `capture` success message and five-minute window. Reopen the paired board’s file list. |
+
+[Other modules and buttons](FIELD.en.md) · [Load the rest of a long list](PORTING.en.md#practice) · [Port the kit to another device](PORTING.en.md)

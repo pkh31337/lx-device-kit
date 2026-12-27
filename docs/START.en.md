@@ -1,8 +1,25 @@
-# Your first recorder
+# Try both ends of the connection on one computer
 
-[Start](../README.en.md) · [한국어](START.md) · [Use a board](FIELD.en.md) · [Troubleshooting](#help)
+The kit runs two programs. One sends a test clip as if it were a recorder. The other receives it as a phone would. No microphone or board is needed.
 
-You have three ways to start. Stay on one computer to see what a file provider does. Use a Mac and a phone to hear the clip in the app. Move to the [board guide](FIELD.en.md) when you want to connect a button or microphone.
+On macOS or Linux, install Python 3.11+ and a C11 compiler. Open a terminal in the folder containing `kit.py` and run each line separately. The last two commands build and test your own project. If the folder already exists, choose a fresh path in both commands.
+
+```sh
+python3 kit.py doctor
+python3 kit.py sample
+python3 kit.py check
+python3 kit.py new ../my-recorder --name "My recorder"
+python3 kit.py test-project ../my-recorder
+```
+
+![Tool check, sample size and success message](art/terminal-en.svg)
+
+Look for `LX Device Kit checks passed`, followed by the name you chose. The checks are silent.
+
+
+[Start](../README.en.md) · [한국어](START.md) · [Use a board](ESP32.en.md) · [Troubleshooting](#help)
+
+You have three ways to start. Stay on one computer to see what a file provider does. Use a Mac and a phone to hear the clip in the app. Move to the [board guide](ESP32.en.md) when you want to connect a button or microphone.
 
 ## What's in my project?
 
@@ -10,7 +27,7 @@ Open the `my-recorder` folder created in the [first exercise](../README.en.md). 
 
 | File | Try this | What to look for |
 | --- | --- | --- |
-| `device.json` | Set `name` to `Kitchen desk`. Leave `wire` at 2. | The test prints your new name. |
+| `device.json` | Set `name` to `Kitchen desk`. | The test prints your new name. |
 | `sample.opus` | Listen in an Opus player. | The sender and receiver should agree on the exact bytes. |
 | `source.c` | Find `view`, `list` and `read_file`. | Trace how the client selects one item and reads from a byte offset. |
 

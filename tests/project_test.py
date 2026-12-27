@@ -56,8 +56,21 @@ class StarterTest(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 project.validate(value)
 
+    def test_short_config_and_existing_projects(self):
+        path = self.src / "device.json"
+        current = json.loads(path.read_text())
+        self.assertEqual(set(current), {"name"})
+        for profile in (False, True):
+            item = dict(current, wire=2)
+            if profile:
+                item["profile"] = "recorder"
+            path.write_text(json.dumps(item))
+            info = project.stage(self.src, self.base / str(profile), allow_recorder=True)
+            self.assertEqual(info["name"], current["name"])
+            self.assertEqual(info["recorder"], profile)
+
     def test_confusing_configuration(self):
-        for text in ('{"name":"A","wire":2,"wire":2}', '[]', '{}',
+        for text in ('{"name":"A","wire":2,"wire":2}', '[]', '{}', '{"name":"ok","extra":true}',
                      *(json.dumps({'name': 'ok', 'wire': value}) for value in (True, 1, '2', 2.0)),
                      '{"wire":2,"name":"name","path":"local"}'):
             (self.src/'device.json').write_text(text)
@@ -109,7 +122,7 @@ class StarterTest(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             project.create(other, '시험 기기', fixture.TONE, recorder=True)
         self.assertEqual(json.loads((other / 'device.json').read_text()),
-                         dict(name='시험 기기', wire=2, profile='recorder'))
+                         dict(name='시험 기기', profile='recorder'))
         self.assertEqual((other / 'source.c').read_bytes(),
                          (ROOT / 'examples/recorder/source.c').read_bytes())
         # The radio and single-file builds both use the default stage().

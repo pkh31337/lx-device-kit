@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""A one-record wire 2 provider. No radio, microphone or local file enumeration.
+"""A one-record LX provider. No radio, microphone or local file enumeration.
 Call handle() only from an authenticated, authorized single-owner session.
 """
 import hashlib

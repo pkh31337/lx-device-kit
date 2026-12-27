@@ -29,7 +29,7 @@ def fragment(hello, mtu=23):
 
 class Link:
     def __init__(self):
-        # One wire 2 response plus TLS overhead can span more than 200 indications.
+        # One LX response plus TLS overhead can span more than 200 indications.
         self.queue=asyncio.Queue(maxsize=416)
         self.closed=False
         self.inflight=0

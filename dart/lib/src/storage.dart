@@ -114,7 +114,7 @@ Future<Uint8List> storageCall(
 
 /// Storage payloads shared with existing recorder archives. New applications
 /// normally use LxAnalysis and LxCopies. This bridge keeps durable transaction
-/// IDs from older clients intact. All requests still use authenticated Wire 2.
+/// IDs from older clients intact. All requests still use the authenticated LX protocol.
 /// Deleting an original always goes through LxClient.delete with a full selector.
 final class LxFolderModule {
   LxFolderModule(this.client) : medium = client.profile.medium;

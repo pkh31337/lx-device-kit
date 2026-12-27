@@ -17,25 +17,27 @@ def verify(out, mode, custom=False):
     cfg = dict(l.split('=', 1) for l in (out / 'sdkconfig').read_text('utf-8').splitlines()
                if l.startswith('CONFIG_') and '=' in l)
     desc = json.loads((out / 'project_description.json').read_bytes())
-    require(mode in ('basic', 'usb', 'button', 'live', 'pdm'), 'unknown mode')
+    require(mode in ('basic', 'usb', 'button', 'live', 'pdm', 'inmp441'), 'unknown mode')
     require(not custom or mode in ('basic', 'button'), 'unexpected provider')
     require(desc['target'] == 'esp32s3' and desc['app_bin'] == 'lx_starter.bin'
-            and desc['project_name'] == 'lx_starter' and desc['project_version'] == '0.2.0-dev.2',
+            and desc['project_name'] == 'lx_starter' and desc['project_version'] == '0.2.0-dev.3',
             'wrong project, target or release')
     require(cfg.get('CONFIG_IDF_INIT_VERSION') == '"5.5.6"', 'use ESP-IDF v5.5.6')
     require(cfg.get('CONFIG_BT_NIMBLE_MAX_CONNECTIONS') == '1', 'BLE connection count')
     usb = mode == 'usb'
     pdm = mode == 'pdm'
-    button = mode == 'button' or pdm
+    i2s = mode == 'inmp441'
+    mic = pdm or i2s
+    button = mode == 'button' or mic
     live = mode == 'live' or usb
     for key, expected in {
         'ESPTOOLPY_FLASHSIZE_16MB': True, 'PARTITION_TABLE_CUSTOM': True,
         'BT_NIMBLE_ENABLED': True, 'BT_NIMBLE_NVS_PERSIST': False,
         'MBEDTLS_SSL_PROTO_TLS1_3': True, 'MBEDTLS_SSL_KEEP_PEER_CERTIFICATE': True,
-        'LX_LIVE': live, 'LX_BUTTON': button, 'LX_PDM': pdm, 'LX_USB_EXERCISE': usb,
+        'LX_LIVE': live, 'LX_BUTTON': button, 'LX_PDM': pdm, 'LX_INMP441': i2s, 'LX_USB_EXERCISE': usb,
         'ESP_CONSOLE_USB_SERIAL_JTAG': usb, 'ESP_CONSOLE_UART_DEFAULT': not usb,
         'ESP_PHY_CALIBRATION_AND_DATA_STORAGE': not usb,
-        'SPIRAM': pdm, 'SPIRAM_MODE_OCT': pdm,
+        'SPIRAM': mic, 'SPIRAM_MODE_OCT': mic,
     }.items():
         require((cfg.get('CONFIG_' + key) == 'y') == expected, key)
     table = (out / 'partition_table/partition-table.bin').read_bytes()
@@ -50,7 +52,7 @@ def verify(out, mode, custom=False):
                         (0, 0, 0x10000, 1500 * 1024, b'lx_starter')], 'wrong flash layout')
     image = (out / 'lx_starter.bin').read_bytes()
     require(256 < len(image) <= entries[-1][3] and image[0] == 0xe9 and image[12:14] == b'\t\0'
-            and image[32:36] == b'2T\xcd\xab' and image[48:80].rstrip(b'\0') == b'0.2.0-dev.2'
+            and image[32:36] == b'2T\xcd\xab' and image[48:80].rstrip(b'\0') == b'0.2.0-dev.3'
             and image[80:112].rstrip(b'\0') == b'lx_starter', 'unexpected app descriptor')
     require(image[23] == 1 and hashlib.sha256(image[:-32]).digest() == image[-32:],
             'application integrity')
@@ -68,7 +70,9 @@ def verify(out, mode, custom=False):
         required.update({'nvs_flash_init', 'nvs_set_blob', 'nvs_open'})
     if button:
         required.add('rmt_new_tx_channel')
-    (required if pdm else forbidden).update({'i2s_new_channel', 'i2s_channel_read'})
+    (required if pdm else forbidden).add('i2s_channel_init_pdm_rx_mode')
+    (required if i2s else forbidden).add('i2s_channel_init_std_mode')
+    (required if mic else forbidden).update({'i2s_new_channel', 'i2s_channel_read'})
     require(not required - symbols, 'missing ' + ', '.join(sorted(required - symbols)))
     require(not forbidden & symbols, 'unexpected ' + ', '.join(sorted(forbidden & symbols)))
     print('Checked', mode, 'provider' if custom else 'example', len(image), 'bytes ·',

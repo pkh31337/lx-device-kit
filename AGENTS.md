@@ -1,5 +1,7 @@
 # LX Device Kit을 이용한 작업 순서
 
+첫 보드는 [ESP32-S3와 INMP441 실습](docs/ESP32.md)에서 시작하세요. [ESP32-S3 walkthrough](docs/ESP32.en.md).
+
 이 지침은 이 키트의 소스와 예제에 적용합니다. 첫 목표는 컴퓨터에서 합성음을 온전히 읽는 것입니다. 실제 기기 이름, 인증 정보, 녹음과 식별 가능한 로그는 예제로 쓰지 않습니다.
 
 ## 1. 대상을 정하기
@@ -29,6 +31,6 @@
 
 1. Read [the English guide](README.en.md). Run `python3 kit.py doctor` and `python3 kit.py check` from the SDK root. Confirm 20,935 bytes and 160,000 valid samples.
 2. Start a new workspace with `python3 kit.py new ../my-recorder --name "Desk recorder"`. Inspect it before `python3 kit.py test-project ../my-recorder`. Keep the [storage exercise](docs/PORTING.en.md#practice) on the host.
-3. Read the [wire format](docs/PROTOCOL.en.md) alongside the profile, CDDL and cases. After changing the contract run `python3 -B scripts/generate.py --write` and retest C, Dart and Python. Keep grants and local consent checks on the device.
+3. Read the [protocol format](docs/PROTOCOL.en.md) alongside the profile, CDDL and cases. After changing the contract run `python3 -B scripts/generate.py --write` and retest C, Dart and Python. Keep grants and local consent checks on the device.
 4. For Dart run `(cd dart && dart pub get && dart analyze)` and `python3 kit.py check --dart`. For capture, storage or transfer changes run `python3 kit.py check --full --sanitize`. Follow the [test guide](docs/TESTING.en.md) for hardware and independent checks.
 5. Use synthetic material only. Never commit identities, addresses, private keys, field logs or recordings. Review each source path, run `python3 kit.py audit` and test a fresh export. Distinguish host tests, builds and physical observations. Obtain explicit authorization before flashing hardware, changing protections or publishing.

@@ -9,7 +9,10 @@ menu "LX Device Kit"
     config LX_PDM
         bool "Local PDM capture with consent and visible indicator"
         depends on LX_BUTTON && SPIRAM && !LX_LIVE
+    config LX_INMP441
+        bool "INMP441 I2S microphone with consent and visible indicator"
+        depends on LX_BUTTON && SPIRAM && !LX_LIVE && !LX_PDM
     config LX_USB_EXERCISE
         bool "RAM only, USB Serial/JTAG, no external pins, new identity at each start"
-        depends on !LX_BUTTON && !LX_PDM && ESP_CONSOLE_USB_SERIAL_JTAG
+        depends on !LX_BUTTON && !LX_PDM && !LX_INMP441 && ESP_CONSOLE_USB_SERIAL_JTAG
 endmenu

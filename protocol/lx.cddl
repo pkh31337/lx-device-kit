@@ -1,4 +1,4 @@
-; LX wire 2. Preferred deterministic CBOR. One array per uint16be-sized TLS message.
+; LX Device Kit. Preferred deterministic CBOR. One array per uint16be-sized TLS message.
 ; Integers are nonnegative and representable by native signed 64-bit clients.
 u = 0..9223372036854775807
 pos = 1..9223372036854775807

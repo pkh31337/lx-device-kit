@@ -1,4 +1,7 @@
-# From a development board to a phone
+# Advanced examples and alternative board configurations
+
+Start with the [ESP32-S3 and INMP441 walkthrough](ESP32.en.md). This chapter covers a board without a microphone, a separate PDM module and desktop receivers. Do not use the PDM wiring with the INMP441.
+
 
 [Start](../README.en.md) · [한국어](FIELD.md) · [Porting](PORTING.en.md) · [Tests](TESTING.en.md)
 
@@ -37,7 +40,7 @@ PORT=/dev/your-development-board
 python -m serial.tools.miniterm "$PORT" 115200
 ```
 
-Type `status` and press Return. A fresh board should show `LX 2 mode=0 caps=1 controllers=0 serving=0`. Type `help` to see supported commands. Ctrl+] exits miniterm. Reopening the port may reset the board.
+Type `status` and press Return. A fresh board should show `LX Device Kit mode=0 caps=1 controllers=0 serving=0`. Type `help` to see supported commands. Ctrl+] exits miniterm. Reopening the port may reset the board.
 
 <a id="phone"></a>
 ## 2. Import your first file
@@ -92,7 +95,7 @@ Disconnect power before wiring. Place a normally open momentary button across e2
 Run the button build. Press and release once to open pairing. Holding the button does not keep opening new windows. Compare the fingerprints in the terminal as before.
 
 <a id="pdm"></a>
-## 5. Measure first, then capture
+## 5. Record with a PDM microphone
 
 Use the button and the **pdm** build with [Adafruit 4346](https://www.adafruit.com/product/4346) and [cable 4209](https://www.adafruit.com/product/4209). Disconnect USB power. Follow [signal labels](https://learn.adafruit.com/adafruit-pdm-microphone-breakout/pinouts) even if your wire colors differ. Use 3.3 V and the left channel.
 

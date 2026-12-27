@@ -1,12 +1,12 @@
 # Port a recorder or a client
 
-[Start](../README.en.md) · [한국어](PORTING.md) · [Wire format](PROTOCOL.en.md) · [Hardware](FIELD.en.md) · [Tests](TESTING.en.md)
+[Start](../README.en.md) · [한국어](PORTING.md) · [Protocol](PROTOCOL.en.md) · [Hardware](FIELD.en.md) · [Tests](TESTING.en.md)
 
 ![The device owns its originals. The phone can request only operations it has been granted.](art/roles-en.svg)
 
 ## 1. Make one file work
 
-Start with a read-only source. Your first milestone is to fetch one known clip, close it, disconnect and repeat. No Wi-Fi, clock, display or microphone is required. You can replace the BLE and filesystem drivers without replacing the wire format.
+Start with a read-only source. Your first milestone is to fetch one known clip, close it, disconnect and repeat. No Wi-Fi, clock, display or microphone is required. You can replace the BLE and filesystem drivers without replacing the protocol format.
 
 ```sh
 python3 kit.py new ../single --name "My recorder"
@@ -25,7 +25,11 @@ Open `../single/source.c`. The build generates `sample.inc` from the included fi
 The test fixture derives an ID from a fixed clip. Assign each real medium its own persistent ID. Give each capture a distinct identity. Match the device, medium, recording, track, revision, length and hash before reusing data. Two files with the same title and size can contain different audio.
 
 <a id="practice"></a>
-## 2. Practice with a card on your computer
+## 2. Load the rest of a long recording list
+
+Imagine 13 recordings on a card. The phone asks for up to 12 entries at a time. It gets the first 12 titles and lengths, then requests the last entry using the same snapshot. This is what “2 pages” means in the test output. The phone only needs the audio for the item you pick.
+
+![Fetch twelve entries, then the last one from the same list](art/list-en.svg)
 
 The following project uses temporary storage. Its mock grants only exist to exercise the branches on your computer. Never install that project on a board. On Linux, install the OpenSSL development headers and libcrypto first.
 

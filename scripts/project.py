@@ -43,7 +43,7 @@ def create(dst, name, audio, *, recorder=False):
         raise ValueError('Use a regular, unlinked audio file')
     data,info=fixture.load_asset(audio)
     dst.mkdir(parents=True,exist_ok=False)
-    config = dict(wire=2, name=name)
+    config = dict(name=name)
     if recorder:
         config['profile'] = 'recorder'
     (dst/'device.json').write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n',
@@ -93,10 +93,13 @@ def stage(src,dst, *, allow_recorder=False):
     recorder = isinstance(config, dict) and config.get('profile') == 'recorder'
     if recorder and not allow_recorder:
         raise ValueError('Use test-project for this host-only recorder')
-    keys = {'wire','name','profile'} if recorder else {'wire','name'}
-    if (not isinstance(config,dict) or set(config)!=keys or
-            type(config['wire']) is not int or config['wire']!=2):
-        raise ValueError('Expected wire 2 and name')
+    # Older generated projects carry an explicit protocol number. Never
+    # silently reinterpret a foreign format, a boolean or a string.
+    keys = {'name','profile'} if recorder else {'name'}
+    if not isinstance(config, dict) or set(config) not in (keys, keys | {'wire'}):
+        raise ValueError('Check device.json. Use name and, for a recorder, profile.')
+    if 'wire' in config and (type(config['wire']) is not int or config['wire'] != 2):
+        raise ValueError('This project uses an incompatible protocol. Check the SDK version.')
     name=validate(config['name'])
     audio,info=fixture.load_asset(file('sample.opus',256*1024))
     source=file('source.c',256*1024).read_bytes()

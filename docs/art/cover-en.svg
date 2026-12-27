@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="392" viewBox="0 0 1080 392" role="img" aria-labelledby="title description">
-<title id="title">LX Device Kit</title><desc id="description">A development board sends the test tone to a phone.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="402" viewBox="0 0 1080 402" role="img" aria-labelledby="title description">
+<title id="title">LX Device Kit</title><desc id="description">An ESP32-S3, a button, a mic and a phone.</desc>
 <defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#0D1A30"/><stop offset="1" stop-color="#1B3447"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
-<rect x="0" y="0" width="1080" height="392" rx="28" fill="url(#night)" stroke="none" stroke-width="1"/>
-<rect x="0" y="0" width="1080" height="392" rx="28" fill="url(#dots)" stroke="none" stroke-width="1"/>
-<rect x="46" y="48" width="164" height="36" rx="18" fill="#224857" stroke="none" stroke-width="1"/>
-<text x="128" y="73" font-weight="600" font-size="18" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="middle">WIRE 2    /    0.2</text>
-<text x="43" y="154" font-weight="700" font-size="65" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">LX Device Kit</text>
-<text x="48" y="216" font-weight="600" font-size="34" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">From board to phone,</text>
-<text x="48" y="261" font-weight="700" font-size="34" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="start">one 10-second clip.</text>
-<text x="48" y="338" font-weight="500" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">C11    /    Dart    /    Python</text>
-<g transform="translate(550 66) scale(0.88)">
+<rect x="0" y="0" width="1080" height="402" rx="28" fill="url(#night)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1080" height="402" rx="28" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<rect x="44" y="50" width="223" height="39" rx="19" fill="#224857" stroke="none" stroke-width="1"/>
+<text x="155" y="77" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="middle">ESP32-S3   +   I²S</text>
+<text x="42" y="172" font-weight="770" font-size="65" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">LX Device Kit</text>
+<text x="44" y="239" font-weight="700" font-size="34" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="start">Press, speak, listen.</text>
+<text x="44" y="287" font-weight="600" font-size="29" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">Build your first recorder.</text>
+<text x="45" y="354" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">INMP441     /     BLE     /     16 kHz</text>
+<g transform="translate(605 79) scale(0.91)">
 <rect x="0" y="0" width="166" height="280" rx="14" fill="#146260" stroke="#4BA59F" stroke-width="2"/>
 <circle cx="12" cy="18" r="5" fill="#E9C380" stroke="none" stroke-width="1"/>
 <circle cx="12" cy="18" r="2.4" fill="#101D31" stroke="none" stroke-width="1"/>
@@ -100,52 +100,65 @@
 <rect x="103" y="253" width="36" height="31" rx="5" fill="#D2DBE4" stroke="none" stroke-width="1"/>
 <rect x="108" y="272" width="26" height="7" rx="3" fill="#101D31" stroke="none" stroke-width="1"/>
 </g>
-<path d="M710 176v14" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M717 161v44" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M724 149v68" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M731 143v80" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M738 143v80" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M745 149v68" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M752 159v48" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M759 170v26" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M766 173v20" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M773 169v28" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M780 168v30" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M787 172v22" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M794 174v18" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M801 170v26" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M808 170v26" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M745 253h58m-10 -9l10 9 -10 9" stroke="#91BBFF" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="820" y="15" width="223" height="363" rx="32" fill="#070E1C" stroke="#718EAB" stroke-width="3"/>
-<rect x="900" y="30" width="62" height="7" rx="4" fill="#364A64" stroke="none" stroke-width="1"/>
-<rect x="894" y="358" width="76" height="5" rx="2" fill="#8797AF" stroke="none" stroke-width="1"/>
-<text x="841" y="76" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">Sample 01</text>
-<text x="841" y="112" font-weight="600" font-size="18" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">00:10   ·   Opus</text>
-<rect x="839" y="143" width="184" height="105" rx="17" fill="#1C344F" stroke="none" stroke-width="1"/>
-<path d="M851 190v12" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M858 178v36" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M865 168v56" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M872 163v66" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M879 164v64" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M886 169v54" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M893 177v38" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M900 185v22" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M907 188v16" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M914 184v24" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M921 184v24" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M928 187v18" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M935 189v14" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M942 186v20" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M949 185v22" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M956 188v16" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M963 186v20" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M970 177v38" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M977 170v52" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M984 165v62" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M991 164v64" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M998 169v54" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1005 178v36" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1012 190v12" stroke="#62E4BE" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="931" cy="298" r="29" fill="#62E4BE" stroke="none" stroke-width="1"/>
-<path d="M924 285l20 13 -20 13Z" fill="#102037"/>
+<circle cx="511" cy="123" r="50" fill="#266CAF" stroke="#80B4D7" stroke-width="3"/>
+<circle cx="477.5" cy="103.0" r="5.75" fill="#F7C97D" stroke="none" stroke-width="1"/>
+<circle cx="477.5" cy="103.0" r="3.4000000000000004" fill="#101D31" stroke="none" stroke-width="1"/>
+<circle cx="544.5" cy="103.0" r="5.75" fill="#F7C97D" stroke="none" stroke-width="1"/>
+<circle cx="544.5" cy="103.0" r="3.4000000000000004" fill="#101D31" stroke="none" stroke-width="1"/>
+<circle cx="477.5" cy="123.0" r="5.75" fill="#F7C97D" stroke="none" stroke-width="1"/>
+<circle cx="477.5" cy="123.0" r="3.4000000000000004" fill="#101D31" stroke="none" stroke-width="1"/>
+<circle cx="544.5" cy="123.0" r="5.75" fill="#F7C97D" stroke="none" stroke-width="1"/>
+<circle cx="544.5" cy="123.0" r="3.4000000000000004" fill="#101D31" stroke="none" stroke-width="1"/>
+<circle cx="477.5" cy="143.0" r="5.75" fill="#F7C97D" stroke="none" stroke-width="1"/>
+<circle cx="477.5" cy="143.0" r="3.4000000000000004" fill="#101D31" stroke="none" stroke-width="1"/>
+<circle cx="544.5" cy="143.0" r="5.75" fill="#F7C97D" stroke="none" stroke-width="1"/>
+<circle cx="544.5" cy="143.0" r="3.4000000000000004" fill="#101D31" stroke="none" stroke-width="1"/>
+<rect x="495.0" y="101.5" width="32.0" height="43.0" rx="3" fill="#CCD6DC" stroke="none" stroke-width="1"/>
+<circle cx="511" cy="113.5" r="4.45" fill="#101D31" stroke="none" stroke-width="1"/>
+<rect x="500" y="151.0" width="8" height="14" rx="1" fill="#CFAC86" stroke="none" stroke-width="1"/>
+<rect x="514" y="151.0" width="8" height="14" rx="1" fill="#CFAC86" stroke="none" stroke-width="1"/>
+<g transform="translate(514 269) scale(0.83)">
+<rect x="-40" y="-40" width="80" height="80" rx="9" fill="#93A5B8" stroke="#D8E8F8" stroke-width="3"/>
+<circle cx="-30" cy="-30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="-30" cy="30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="30" cy="-30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="30" cy="30" r="4" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="0" r="26" fill="#142439" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="-3" r="21" fill="#364E63" stroke="#576E8A" stroke-width="2"/>
+</g>
+<path d="M553 146H577V156H614" stroke="#91BBFF" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M554 157H568V178H614" stroke="#FF858D" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M514 235V214H615" stroke="#62E4BE" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M547 269H575V264H615" stroke="#FFCB87" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M766 202h35m-10 -9l10 9 -10 9" stroke="#62E4BE" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="822" y="19" width="223" height="363" rx="32" fill="#070E1C" stroke="#718EAB" stroke-width="3"/>
+<rect x="902" y="34" width="62" height="7" rx="4" fill="#364A64" stroke="none" stroke-width="1"/>
+<rect x="896" y="362" width="76" height="5" rx="2" fill="#8797AF" stroke="none" stroke-width="1"/>
+<text x="845" y="101" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">Button test</text>
+<text x="845" y="139" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">0:03  /  WAV</text>
+<rect x="837" y="162" width="194" height="90" rx="14" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<path d="M849 201v12" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M857 189v36" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M865 179v56" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M873 174v66" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M881 175v64" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M889 180v54" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M897 188v38" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M905 196v22" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M913 199v16" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M921 195v24" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M929 195v24" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M937 198v18" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M945 200v14" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M953 197v20" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M961 196v22" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M969 199v16" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M977 197v20" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M985 188v38" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M993 181v52" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1001 176v62" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1009 175v64" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1017 180v54" stroke="#62E4BE" fill="none" stroke-width="3.92" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="932" cy="300" r="27" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<path d="M925 288l19 12 -19 12Z" fill="#142439"/>
 </svg>

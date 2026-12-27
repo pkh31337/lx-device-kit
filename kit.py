@@ -54,6 +54,12 @@ def check(args):
     sample()
     run('generate')
     run('console')
+    with tempfile.TemporaryDirectory() as temp:
+        exe = Path(temp) / 'inmp441'
+        subprocess.run([os.environ.get('CC', 'cc'), '-std=c11', '-Wall', '-Wextra', '-Werror',
+                        'tests/inmp441.c', '-o', exe], cwd=ROOT, check=True)
+        subprocess.run([exe], timeout=5, check=True)
+    print('INMP441 left channel and signed PCM conversion OK')
     subprocess.run([sys.executable, '-B', 'tests/project_test.py'], cwd=ROOT, check=True)
     subprocess.run([sys.executable, '-B', 'tests/trial_test.py'], cwd=ROOT, check=True)
     subprocess.run([sys.executable, '-B', '-m', 'unittest', 'test_provider', 'test_first_owner',
@@ -75,7 +81,7 @@ def check(args):
         run('volume', *extra)
         run('bulk', *extra)
         run('capture', *extra)
-    print('LX wire 2 checks passed')
+    print('LX Device Kit checks passed')
 
 
 def python_port():
@@ -148,7 +154,7 @@ def main():
     sub.add_parser('sample').add_argument('--opus', type=Path, help='Optional trusted libopus for decoding')
     p = sub.add_parser('check')
     p.add_argument('--sanitize', action='store_true')
-    p.add_argument('--dart', action='store_true', help='Include Dart wire checks')
+    p.add_argument('--dart', action='store_true', help='Include Dart protocol checks')
     p.add_argument('--full', action='store_true', help='Also run storage, audio and large catalog (needs Dart and Opus)')
     p = sub.add_parser('new')
     p.add_argument('path', type=Path)
@@ -165,7 +171,7 @@ def main():
     p.add_argument('--project', type=Path)
     p.add_argument('--sanitize', action='store_true')
     p = sub.add_parser('build', help='Build only. Never installs or opens a port.')
-    p.add_argument('--mode', choices=['basic','usb','button','pdm','live'], default='basic')
+    p.add_argument('--mode', choices=['basic','usb','button','pdm','inmp441','live'], default='basic')
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--arduino', type=Path)
     p.add_argument('--project', type=Path)

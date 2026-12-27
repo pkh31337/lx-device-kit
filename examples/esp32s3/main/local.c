@@ -8,8 +8,13 @@
 #include "driver/rmt_tx.h"
 #include "driver/rmt_encoder.h"
 #include "esp_err.h"
-#if CONFIG_LX_PDM
+#if CONFIG_LX_PDM || CONFIG_LX_INMP441
+#if CONFIG_LX_INMP441
+#include "driver/i2s_std.h"
+#include "inmp441.h"
+#else
 #include "driver/i2s_pdm.h"
+#endif
 #include "esp_heap_caps.h"
 #include "esp_random.h"
 #include "mbedtls/platform_util.h"
@@ -40,7 +45,7 @@ void local_light(bool on) {
 }
 
 void local_init(void) {
-#if CONFIG_LX_PDM
+#if CONFIG_LX_PDM || CONFIG_LX_INMP441
     gate=xSemaphoreCreateMutex();
     if(!gate) abort();
 #endif
@@ -76,7 +81,7 @@ bool local_pressed(void) { return false; }
 void local_light(bool on) { printf("LX synthetic stream %s\n",on?"on":"off"); }
 #endif
 
-#if CONFIG_LX_PDM
+#if CONFIG_LX_PDM || CONFIG_LX_INMP441
 enum { BLOCK=320, BLOCKS=150, DATA_BYTES=BLOCK*BLOCKS*2, TOTAL=44+DATA_BYTES };
 static uint8_t *wav;
 static lx_record entry;
@@ -102,6 +107,19 @@ static void put32(uint8_t *p,unsigned n) {
     for(unsigned i=0;i<4;i++) p[i]=(uint8_t)(n>>(8*i));
 }
 static bool capture(i2s_chan_handle_t channel,bool keep) {
+#if CONFIG_LX_INMP441
+    // Philips I2S, 64 SCK pulses per frame. L/R is tied low.
+    i2s_std_config_t config={
+        .clk_cfg=I2S_STD_CLK_DEFAULT_CONFIG(16000),
+        .slot_cfg=I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_32BIT,I2S_SLOT_MODE_STEREO),
+        .gpio_cfg={.mclk=I2S_GPIO_UNUSED,.bclk=GPIO_NUM_4,.ws=GPIO_NUM_7,
+                   .dout=I2S_GPIO_UNUSED,.din=GPIO_NUM_5}
+    };
+    if(i2s_channel_init_std_mode(channel,&config)!=ESP_OK ||
+       i2s_channel_enable(channel)!=ESP_OK) return false;
+    uint32_t slots[2*BLOCK];
+    unsigned warmup=15; // 300 ms at 16 kHz covers the initial 2^18 clocks.
+#else
     i2s_pdm_rx_config_t config={
         .clk_cfg=I2S_PDM_RX_CLK_DEFAULT_CONFIG(16000),
         .slot_cfg=I2S_PDM_RX_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_16BIT,I2S_SLOT_MODE_MONO),
@@ -111,12 +129,20 @@ static bool capture(i2s_chan_handle_t channel,bool keep) {
     config.slot_cfg.slot_mask=I2S_PDM_SLOT_LEFT;
     if(i2s_channel_init_pdm_rx_mode(channel,&config)!=ESP_OK ||
        i2s_channel_enable(channel)!=ESP_OK) return false;
+#endif
     int16_t samples[BLOCK];
     unsigned done=0, peak=0, overall=0;
-    for(;done<BLOCKS && !gpio_get_level(BUTTON);done++) {
+    while(done<BLOCKS && !gpio_get_level(BUTTON)) {
         size_t got=0;
+#if CONFIG_LX_INMP441
+        if(i2s_channel_read(channel,slots,sizeof(slots),&got,200)!=ESP_OK ||
+           got!=sizeof(slots) || gpio_get_level(BUTTON)) break;
+        if(warmup) { warmup--; continue; }
+        lx_inmp441_left(slots,samples,BLOCK);
+#else
         if(i2s_channel_read(channel,samples,sizeof(samples),&got,200)!=ESP_OK ||
-           got!=sizeof(samples)) break;
+           got!=sizeof(samples) || gpio_get_level(BUTTON)) break;
+#endif
         if(keep) memcpy(wav+44+done*sizeof(samples),samples,sizeof(samples));
         for(unsigned j=0;j<BLOCK;j++) {
             unsigned magnitude=(unsigned)abs((int)samples[j]);
@@ -127,15 +153,19 @@ static bool capture(i2s_chan_handle_t channel,bool keep) {
             if(peak>overall) overall=peak;
             peak=0;
         }
+        done++;
     }
     i2s_channel_disable(channel);
+#if CONFIG_LX_INMP441
+    mbedtls_platform_zeroize(slots,sizeof(slots));
+#endif
     mbedtls_platform_zeroize(samples,sizeof(samples));
     return done==BLOCKS && overall>0;
 }
 void local_capture(bool keep) {
     if(keep && !meter_ok) { puts("LX run meter first"); return; }
     if(wav) { puts("LX transfer first or type clear"); return; }
-    puts("LX check red LED. With consent hold GPIO6 for 3 seconds. Release cancels.");
+    puts("LX check red LED. With consent hold GPIO6 until the light goes out. Release cancels.");
     const uint64_t released_by=kit_millis()+2000;
     while(!gpio_get_level(BUTTON) && kit_millis()<released_by) wait_ms(20);
     if(!gpio_get_level(BUTTON)) { puts("LX release button first"); return; }

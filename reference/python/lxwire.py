@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Small independent wire 2 reference. No platform BLE or third-party CBOR dependency."""
+"""Small independent LX reference. No platform BLE or third-party CBOR dependency."""
 from pathlib import Path
 import json
 import hashlib

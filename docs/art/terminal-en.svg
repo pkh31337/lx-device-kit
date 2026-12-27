@@ -23,5 +23,5 @@
 <text x="98" y="260" font-weight="500" font-size="23" font-family="IBM Plex Mono,Menlo,monospace" fill="#F6F9FE" text-anchor="start">python3 kit.py check</text>
 <circle cx="560" cy="253" r="16" fill="#62E4BE" stroke="none" stroke-width="1"/>
 <path d="M553 253l5 5 10 -11" stroke="#101D31" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="592" y="260" font-weight="600" font-size="24" font-family="IBM Plex Mono,Menlo,monospace" fill="#62E4BE" text-anchor="start">LX wire 2 checks passed</text>
+<text x="592" y="260" font-weight="600" font-size="24" font-family="IBM Plex Mono,Menlo,monospace" fill="#62E4BE" text-anchor="start">LX Device Kit checks passed</text>
 </svg>

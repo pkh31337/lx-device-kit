@@ -16,7 +16,7 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.2.0-dev.2'
+VERSION = '0.2.0-dev.3'
 MANDATORY = {MANIFEST, 'LICENSE', 'README.md', 'kit.py', 'SECURITY.md', 'AGENTS.md', 'CLAUDE.md',
              'THIRD_PARTY.md', 'protocol/profile.json', 'protocol/lx.cddl', '.gitignore', TONE,
              'scripts/distribution.py', 'scripts/trial.py', 'tests/trial_test.py',
@@ -25,7 +25,7 @@ NAMES = {'.gitignore', 'LICENSE', MANIFEST, 'dart/pubspec.lock', 'dart/pubspec.y
          'reference/python/requirements.txt', 'examples/esp32s3/main/Kconfig.projbuild'}
 SUFFIXES = {'.c', '.h', '.cpp', '.dart', '.py', '.md', '.svg', '.json', '.csv', '.cddl'}
 EXTRA = {'CMakeLists.txt', 'sdkconfig.button', 'sdkconfig.live', 'sdkconfig.defaults',
-         'sdkconfig.pdm', 'sdkconfig.usb', 'sdkconfig.arduino'}
+         'sdkconfig.pdm', 'sdkconfig.inmp441', 'sdkconfig.usb', 'sdkconfig.arduino'}
 LIMIT = 1024 * 1024
 
 

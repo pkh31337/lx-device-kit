@@ -102,7 +102,7 @@ When a registered controller invites another, the sponsor must release its BLE c
 ### Single radio for products
 
 Drive `esp/lx_unit.h` from one local task. Start with a zeroed unit and
-a long-lived source. The normal service is Wire 2. After a deliberate action
+a long-lived source. Use the standard LX Device Kit service for ordinary connections. After a deliberate action
 on the product, `lx_unit_previous` can temporarily replace it with an
 existing-bond-only transfer. The temporary service cannot read files, grant
 access or update firmware. `lx_unit_tick` stops the first host before starting
