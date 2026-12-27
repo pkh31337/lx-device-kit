@@ -1,8 +1,140 @@
-# Try both ends of the connection on one computer
+# Connect your computer to λx without a board
 
-The kit runs two programs. One sends a test clip as if it were a recorder. The other receives it as a phone would. No microphone or board is needed.
+[Use Windows](#pc) · [Use Mac](#mac) · [Troubleshooting](#help) · [Home](../README.en.md#make)
 
-**Windows**　[Pair without a board](#pc) · [Install in a browser](ESP32.en.md#browser) · [Build locally](ESP32.en.md#native)
+**Choose Windows or Mac below.** Connect over Bluetooth and bring a ten-second test clip into λx. You can leave the microphone off and skip AI setup.
+
+**On the phone**　Install λx and turn on Bluetooth. If you see **Demo mode**, turn the virtual switch off and tap **Exit**. Keep the phone near the computer.
+
+**On the computer**　[Download the source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.1/lx-device-kit-0.3.1.zip) and extract it on your computer. It contains all the kit files.
+
+<a id="windows"></a>
+## Want to hear the sample first?
+
+Download the [offline handbook](../README.en.md#downloads). Open the HTML file in your browser and press Play below the first table. To connect a phone, continue below.
+
+<a id="pc"></a>
+## Use your Windows PC as the recorder
+
+You need a Windows 11 x64 PC and a phone running λx. Your Bluetooth adapter needs **peripheral mode**. This lets the PC announce itself to your phone. A PC that can pair with headphones may still lack this feature. The program checks when you make it visible.
+
+### 1. Launch the program
+
+1. Download the **Source ZIP** from the [home page](../README.en.md#downloads). Right-click it and select **Extract All**. Open the extracted folder.
+
+![Find Start-PC.cmd in the extracted folder](art/unpack-en.svg)
+
+2. If you do not have Python 3.12, get the **Windows installer (64-bit)** from [Python 3.12.10](https://www.python.org/downloads/release/python-31210/). Keep the Python launcher and Tcl/Tk options selected.
+3. Right-click an empty area of the folder containing `Start-PC.cmd` and choose **Open in Terminal**. Run `.\Start-PC.cmd --en`. Double-clicking the file opens the Korean interface.
+4. On first use, press `Y` to download dependencies into a separate environment for your account. Press `N` to cancel. Use the same command next time. If your workplace blocks scripts, check with your administrator.
+
+![Choose a sample on Windows, check both IDs and import it in λx](art/desk-en.svg)
+
+### 2. Get the sample on your phone
+
+1. Choose **10-second sample → Make visible to phone**. Keep the phone nearby. Start pairing within 90 seconds.
+2. Open **λx → Devices → Add device** and select the PC. Windows may show your computer name. Tap **Confirm on device**.
+
+![Start sharing on the PC and find the computer in λx](art/discover-en.svg)
+
+**What is a fingerprint?** It is a long code that identifies the PC or the phone. No fingerprint sensor is needed. Compare codes with matching labels across the two screens.
+
+![Compare all 64 characters for each device and phone ID](art/compare-en.svg)
+
+3. Compare **DEVICE** with the device ID on your phone and **PHONE** with the phone ID. Check all 64 characters of each. Approve on the phone first, then click **Both fingerprints match · Approve** on the PC within 50 seconds. If either differs, select **Stop and clear clip**.
+4. Allow reading on the phone. Under **Available files**, select **Sample 01**, import it, and play it from Records. You should hear ten seconds of audio. If the session ends, select the same clip on the PC and use the blue button again. Your paired phone can reconnect.
+
+![Import Sample 01 from Available files and play it back](art/playback-en.svg)
+
+**If the sample plays, the connection works.** You can stop here.
+
+<a id="voice"></a>
+### 3. Try your own clip
+
+![Allow recording, capture three seconds and then choose whether to share](art/pcvoice-en.svg)
+
+- **Choose a WAV file** opens one 16-bit PCM WAV, mono or stereo, up to ten seconds. The PC converts a copy to 16 kHz mono. The phone sees **PC audio** in place of the original filename.
+- **Record my voice for 3 seconds** asks before opening the microphone. Get everyone's consent first. The phone can only read the result after you press the blue button.
+- One phone can read one clip at a time. Stopping or closing the window clears the temporary clip from the PC. Files already imported remain on the phone. To change phones, choose **Forget phone on this PC** and remove the PC on the old phone separately. The Windows account protects your registration.
+
+**Troubleshooting**　Check Bluetooth on both devices. If peripheral mode is unavailable, use the sample player or [install on a board](ESP32.en.md#browser). Check desktop app microphone permission in **Settings → Privacy & security → Microphone**. Automated Windows tests cover the window, registration storage and a simulated connection. Over-the-air transfer from Windows to a physical phone still needs verification.
+
+[Home](../README.en.md#make) · [Connect a board](ESP32.en.md#browser)
+
+<a id="mac"></a>
+## Play the clip on a phone using a Mac
+
+The Mac advertises a read-only recorder with a single synthetic original. Keep the Mac and the phone close together. This exercise needs Python 3.12, Bluetooth and a compatible app on the phone. We use the λx 1.23.0 screen labels.
+
+### 1. Open the extracted folder in Terminal
+
+1. Double-click the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.1/lx-device-kit-0.3.1.zip) and find the folder containing `kit.py`.
+2. Press **Command + Space**, find **Terminal** and open it. This is where you enter commands.
+3. Type `cd` followed by a space. Drag the **folder** containing `kit.py` from Finder into Terminal. Press Return.
+4. Enter `ls kit.py`. If it prints `kit.py`, you are in the right place. Paste the commands below one line at a time.
+
+![Drag the folder into Terminal and check for kit.py](art/finder-en.svg)
+
+### 2. Set up the connection tools
+
+Run `python3.12 --version`. Look for a version beginning with 3.12. If the command is missing, install the macOS package from [Python 3.12.10](https://www.python.org/downloads/release/python-31210/) and repeat step 1.
+
+**One-time setup.** Start in the extracted folder. Package installation needs internet access. The virtual environment lives in `../lx-test`. The Mac's local identity will live in `../lx-mac-local`. Keep both outside version control and cloud sync folders.
+
+```sh
+python3.12 -m venv ../lx-test
+. ../lx-test/bin/activate
+python -m pip install -r reference/python/requirements.txt
+python kit.py python-port
+```
+
+The last command tests local connections. Your phone will only see the Mac **after you run the following command**.
+
+### 3. Find your Mac and approve pairing
+
+```sh
+python reference/python/macos.py --home ../lx-mac-local --recorder --pair
+```
+
+![Compare the device and phone fingerprints on the Mac and mobile screen](art/mac-en.svg)
+
+1. Allow Bluetooth access for your terminal if macOS asks. On the phone, open **Devices → Add device** and begin connecting within 90 seconds.
+2. Pick the test device and choose **Confirm on device**. Here the device is the Mac. Compare the device fingerprints with each other and then the phone fingerprints. Check all 64 characters in each pair. Press Ctrl+C in the terminal if anything differs.
+3. If both match, tap **Both match** on the phone. Type `YES` on the Mac within 50 seconds and press Return. Review read access on the phone and tap **Confirm**.
+4. In **Devices**, open the active device, then **Storage**. Open **All files and tracks** if available. Import the item for `badge_000000001.opus`. Open the saved record and play all ten seconds.
+
+### Reconnect later
+
+![Use --pair only the first time](art/macstep-en.svg)
+
+If you opened a new window, return to the folder in step 1 and run `. ../lx-test/bin/activate` first.
+
+The example exits after one connection or three minutes. Run the following command with the same home folder to reconnect. Keep the same profile and omit `--pair`.
+
+```sh
+python reference/python/macos.py --home ../lx-mac-local --recorder
+```
+
+Open the same item again. Importing the same revision should leave a single record. Press Ctrl+C when you're done and keep the home folder to reconnect another day. If you open a new terminal, activate the virtual environment again.
+
+[Home](../README.en.md#make) · [Connect a board](ESP32.en.md#browser)
+
+<a id="help"></a>
+## Get unstuck
+
+| What happened | What to try |
+| --- | --- |
+| Python can't find `kit.py` | Use `pwd` and `ls` to find the directory containing both `kit.py` and `protocol`. |
+| Python is too old | Try `python3 --version`. If you installed 3.12 alongside an older system Python, try `python3.12 kit.py doctor`. |
+| No `cc` | On macOS, run `xcode-select --install`. On Linux, install your distribution's C development tools. Check with `cc --version`. |
+| `No module named 'OpenSSL'` | Activate the virtual environment and run `python -m pip install -r reference/python/requirements.txt` in that terminal. |
+| The device doesn't appear | Make sure the program is still running, allow Bluetooth on the phone and choose **Scan again**. |
+| The prompt expired | Dismiss the old prompt. Compare both values again on a fresh request. If pairing finished, reconnect without `--pair`. |
+| The file appears but I can't save to the device | Check the direction. This example grants read access. Sending a copy back requires a writable implementation. |
+
+## Optional checks for developers
+
+If the clip played on your phone, you can skip this part. These checks run both ends on one computer. On Windows, [prepare Ubuntu first](#wsl).
 
 <a id="check"></a>
 ## Send and receive the test clip
@@ -21,44 +153,23 @@ python3 kit.py test-project ../my-recorder
 
 Look for `LX Device Kit checks passed`, followed by the name you chose. The checks are silent.
 
+## What's in my project?
 
-[Start](../README.en.md) · [한국어](START.md) · [Use a board](ESP32.en.md) · [Troubleshooting](#help)
+Open the `my-recorder` folder created in the [first exercise](#check). It sits next to the SDK. Keep the included clip for now so you can compare results without recording anyone.
 
-You have three ways to start. Stay on one computer to see what a file provider does. Use a Windows PC or Mac and a phone to hear the clip in the app. Move to the [board guide](ESP32.en.md) when you want to connect a button or microphone. On Windows, skip the Mac Bluetooth exercise below.
+| File | Try this | What to look for |
+| --- | --- | --- |
+| `device.json` | Set `name` to `Kitchen desk`. | The test prints your new name. |
+| `sample.opus` | Listen in an Opus player. | The sender and receiver should agree on the exact bytes. |
+| `source.c` | Find `view`, `list` and `read_file`. | Trace how the client selects one item and reads from a byte offset. |
 
-<a id="windows"></a>
-## Start on Windows
+Run this from the SDK folder after each change.
 
-**Hear the clip now.** Download the **Offline handbook** from the [GitHub home page](../README.en.md) and open the HTML file in your browser. Press ▶ below the “Where can I start?” table on the first page. The ten-second clip needs no board or development tools.
+```sh
+python3 kit.py test-project ../my-recorder
+```
 
-<a id="pc"></a>
-## Use your Windows PC as the recorder
-
-You need a Windows 11 x64 PC and a phone running λx. Your Bluetooth adapter needs **peripheral mode**. This lets the PC announce itself to your phone. A PC that can pair with headphones may still lack this feature. The program checks when you make it visible.
-
-![Choose a sample on Windows, check both IDs and import it in λx](art/desk-en.svg)
-
-### 1. Launch the program
-
-1. Download the **Source ZIP** from the [home page](../README.en.md). Right-click it and select **Extract All**. Open the extracted folder.
-2. If you do not have Python 3.12, get the **Windows installer (64-bit)** from [Python 3.12.10](https://www.python.org/downloads/release/python-31210/). Keep the Python launcher and Tcl/Tk options selected.
-3. Right-click an empty area of the folder containing `Start-PC.cmd` and choose **Open in Terminal**. Run `.\Start-PC.cmd --en`. Double-clicking the file opens the Korean interface.
-4. On first use, press `Y` to download dependencies into a separate environment for your account. Press `N` to cancel. Use the same command next time. If your workplace blocks scripts, check with your administrator.
-
-### 2. Get the sample on your phone
-
-1. Choose **10-second sample → Make visible to phone**. Keep the phone nearby. Start pairing within 90 seconds.
-2. Open **λx → Devices → Add device** and select the PC. Windows may show your computer name. Choose approval on the device.
-3. Compare **DEVICE** with the device ID on your phone and **PHONE** with the phone ID. Check all 64 characters of each. Approve on the phone first, then click **Both fingerprints match · Approve** on the PC within 50 seconds. If either differs, select **Stop and clear clip**.
-4. Allow reading on the phone. Under **Available files**, select **Sample 01**, import it, and play it from Records. You should hear ten seconds of audio. If the session ends, select the same clip on the PC and use the blue button again. Your paired phone can reconnect.
-
-### 3. Try your own clip
-
-- **Choose a WAV file** opens one 16-bit PCM WAV, mono or stereo, up to ten seconds. The PC converts a copy to 16 kHz mono. The phone sees **PC audio** in place of the original filename.
-- **Record my voice for 3 seconds** asks before opening the microphone. Get everyone's consent first. The phone can only read the result after you press the blue button.
-- One phone can read one clip at a time. Stopping or closing the window clears the temporary clip from the PC. Files already imported remain on the phone. To change phones, choose **Forget phone on this PC** and remove the PC on the old phone separately. The Windows account protects your registration.
-
-**Troubleshooting**　Check Bluetooth on both devices. If peripheral mode is unavailable, use the sample player or [install on a board](ESP32.en.md#browser). Check desktop app microphone permission in **Settings → Privacy & security → Microphone**. Automated Windows tests cover the window, registration storage and a simulated connection. Over-the-air transfer from Windows to a physical phone still needs verification.
+If the name didn't change, check the path at the end of the command. Each project has its own copy of these files. To try multiple items, create a separate [storage practice project](PORTING.en.md#practice).
 
 <a id="wsl"></a>
 ## Optional developer exercise in Ubuntu
@@ -109,72 +220,7 @@ ls kit.py
 
 If you see `kit.py`, go back to [Send and receive the test clip](#check). If the file is missing, look for an extra folder inside `lx-kit`. The test is silent. Look for `LX Device Kit checks passed`.
 
-Once you have a board, continue in the same Ubuntu window with [Build the ESP32-S3 program](ESP32.en.md#install). The [USB tools](ESP32.en.md#windows-usb) can wait until you are ready to install it on the board.
-
-## What's in my project?
-
-Open the `my-recorder` folder created in the [first exercise](#check). It sits next to the SDK. Keep the included clip for now so you can compare results without recording anyone.
-
-| File | Try this | What to look for |
-| --- | --- | --- |
-| `device.json` | Set `name` to `Kitchen desk`. | The test prints your new name. |
-| `sample.opus` | Listen in an Opus player. | The sender and receiver should agree on the exact bytes. |
-| `source.c` | Find `view`, `list` and `read_file`. | Trace how the client selects one item and reads from a byte offset. |
-
-Run this from the SDK folder after each change.
-
-```sh
-python3 kit.py test-project ../my-recorder
-```
-
-If the name didn't change, check the path at the end of the command. Each project has its own copy of these files. To try multiple items, create a separate [storage practice project](PORTING.en.md#practice).
-
-<a id="mac"></a>
-## Play the clip on a phone using a Mac
-
-The Mac advertises a read-only recorder with a single synthetic original. Keep the Mac and the phone close together. This exercise needs Python 3.12, Bluetooth and a compatible app on the phone. We use the λx 1.23.0 screen labels.
-
-![Compare the device and phone fingerprints on the Mac and mobile screen](art/mac-en.svg)
-
-**One-time setup.** Start in the SDK directory. Package installation needs internet access. The virtual environment lives in `../lx-test`. The Mac's local identity will live in `../lx-mac-local`. Keep both outside version control and cloud sync folders.
-
-```sh
-python3.12 -m venv ../lx-test
-. ../lx-test/bin/activate
-python -m pip install -r reference/python/requirements.txt
-python kit.py python-port
-```
-
-The last command tests local connections. Your phone will only see the Mac **after you run the following command**.
-
-```sh
-python reference/python/macos.py --home ../lx-mac-local --recorder --pair
-```
-
-1. Allow Bluetooth access for your terminal if macOS asks. On the phone, open **Devices → Add device** and begin connecting within 90 seconds.
-2. Pick the test device and choose **Confirm on device**. Here the device is the Mac. Compare the device fingerprints with each other and then the phone fingerprints. Check all 64 characters in each pair. Press Ctrl+C in the terminal if anything differs.
-3. If both match, tap **Both match** on the phone. Type `YES` on the Mac within 50 seconds and press Return. Review read access on the phone and tap **Confirm**.
-4. In **Devices**, open the active device, then **Storage**. Open **All files and tracks** if available. Import the item for `badge_000000001.opus`. Open the saved record and play all ten seconds.
-5. The example exits after one connection or three minutes. Run the following command with the same home folder to reconnect. Keep the same profile and omit `--pair`.
-
-```sh
-python reference/python/macos.py --home ../lx-mac-local --recorder
-```
-
-Open the same item again. Importing the same revision should leave a single record. Press Ctrl+C when you're done and keep the home folder to reconnect another day. If you open a new terminal, activate the virtual environment again.
-
-<a id="help"></a>
-## Get unstuck
-
-| What happened | What to try |
-| --- | --- |
-| Python can't find `kit.py` | Use `pwd` and `ls` to find the directory containing both `kit.py` and `protocol`. |
-| Python is too old | Try `python3 --version`. If you installed 3.12 alongside an older system Python, try `python3.12 kit.py doctor`. |
-| No `cc` | On macOS, run `xcode-select --install`. On Linux, install your distribution's C development tools. Check with `cc --version`. |
-| `No module named 'OpenSSL'` | Activate the virtual environment and run `python -m pip install -r reference/python/requirements.txt` in that terminal. |
-| The device doesn't appear | Make sure the program is still running, allow Bluetooth on the phone and choose **Scan again**. |
-| The prompt expired | Dismiss the old prompt. Compare both values again on a fresh request. If pairing finished, reconnect without `--pair`. |
-| The file appears but I can't save to the device | Check the direction. This example grants read access. Sending a copy back requires a writable implementation. |
+Once you have a board, continue in the same Ubuntu window with [Build the ESP32-S3 program](ESP32.en.md#unix). The [USB tools](ESP32.en.md#windows-usb) can wait until you are ready to install it on the board.
 
 <a id="agent"></a>
 ## Try a coding assistant

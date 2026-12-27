@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img"><title>전원을 유지한 채 5분 안에 가져오세요</title>
+<rect x="0" y="0" width="960" height="390" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">전원을 유지한 채 5분 안에 가져오세요</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<rect x="31" y="87" width="443" height="211" rx="18" fill="#1B1B22" stroke="#363640" stroke-width="2"/>
+<rect x="33" y="89" width="439" height="49" rx="15" fill="#262630" stroke="none" stroke-width="2"/>
+<circle cx="53" cy="113" r="5" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<circle cx="71" cy="113" r="5" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<circle cx="89" cy="113" r="5" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<text x="272.5" y="121" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#B7BDC9">보드 응답</text>
+<text x="252" y="199" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="600" text-anchor="middle" fill="#81BCFF">LX RAM WAV 3 s.</text>
+<text x="252" y="259" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#B7BDC9">USB를 그대로 두세요</text>
+<path d="M490 197 H550 m-14 -12 l14 12 -14 12" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="572" y="87" width="358" height="212" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="751" y="143" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="29" font-weight="600" text-anchor="middle" fill="#F7F7FA">Button test</text>
+<path d="M667 189 v22" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M676 178 v44" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M685 185 v30" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M694 165 v70" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M704 180 v40" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M713 186 v28" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M722 192 v16" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M731 182 v36" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M740 161 v78" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M750 169 v62" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M759 178 v44" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M768 171 v58" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M777 188 v24" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M786 194 v12" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M795 182 v36" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M804 170 v60" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M814 180 v40" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M823 186 v28" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M832 190 v20" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="751" y="275" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#81BCFF">폰으로 가져오기</text>
+<path d="M34 323 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="366" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">USB를 빼거나 보드를 다시 켜면 임시 녹음이 사라집니다.</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="398" viewBox="0 0 960 398" role="img"><title>Mac은 처음에만 등록합니다</title>
+<rect x="0" y="0" width="960" height="398" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">Mac은 처음에만 등록합니다</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<rect x="35" y="92" width="890" height="95" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<circle cx="83" cy="139" r="19" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<text x="83" y="147" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="800" text-anchor="middle" fill="#0B0B0F">1</text>
+<text x="120" y="149" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="27" font-weight="600" text-anchor="start" fill="#F7F7FA">첫 등록</text>
+<text x="465" y="149" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#B7BDC9">…/macos.py   …</text>
+<text x="734" y="149" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#81BCFF">--recorder --pair</text>
+<rect x="35" y="207" width="890" height="95" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<circle cx="83" cy="254" r="19" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<text x="83" y="262" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="800" text-anchor="middle" fill="#0B0B0F">2</text>
+<text x="120" y="264" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="27" font-weight="600" text-anchor="start" fill="#F7F7FA">다시 연결</text>
+<text x="465" y="264" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#B7BDC9">…/macos.py   …</text>
+<text x="734" y="264" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#81BCFF">--recorder</text>
+<path d="M34 331 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="374" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">명령 끝부분 예시입니다. 아래 전체 명령을 복사하세요.</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="417" viewBox="0 0 960 417" role="img"><title>A jumper lead has two different ends</title>
+<rect x="0" y="0" width="960" height="417" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">A jumper lead has two different ends</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<rect x="38" y="91" width="884" height="225" rx="20" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<rect x="62" y="169" width="42" height="67" rx="7" fill="#31568D" stroke="none" stroke-width="2"/>
+<rect x="103" y="193" width="92" height="15" rx="3" fill="#FFCC6F" stroke="none" stroke-width="2"/>
+<rect x="205" y="181" width="96" height="39" rx="4" fill="#363640" stroke="#B7BDC9" stroke-width="2"/>
+<rect x="196" y="188" width="11" height="24" rx="2" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<path d="M301 201 C445 201 408 100 545 148 S716 280 801 160" fill="none" stroke="#81BCFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="774" y="102" width="38" height="86" rx="5" fill="#363640" stroke="#B7BDC9" stroke-width="2"/>
+<rect x="788" y="190" width="10" height="44" rx="2" fill="#FFCC6F" stroke="none" stroke-width="2"/>
+<rect x="690" y="242" width="202" height="43" rx="7" fill="#F7F7FA" stroke="none" stroke-width="2"/>
+<rect x="707" y="254" width="19" height="19" rx="3" fill="#363640" stroke="none" stroke-width="2"/>
+<rect x="745" y="254" width="19" height="19" rx="3" fill="#363640" stroke="none" stroke-width="2"/>
+<rect x="783" y="254" width="19" height="19" rx="3" fill="#363640" stroke="none" stroke-width="2"/>
+<rect x="821" y="254" width="19" height="19" rx="3" fill="#363640" stroke="none" stroke-width="2"/>
+<rect x="859" y="254" width="19" height="19" rx="3" fill="#363640" stroke="none" stroke-width="2"/>
+<text x="249" y="273" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#81BCFF">Socket</text>
+<text x="858" y="188" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">Pin</text>
+<path d="M34 350 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="393" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">Socket onto a board or mic pin. Metal tip into the breadboard.</text>
+</svg>

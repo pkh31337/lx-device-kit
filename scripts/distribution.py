@@ -16,9 +16,22 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.3.0'
+VERSION = '0.3.1'
 # Only these reviewed demo captures may enter a release.
 SCREENSHOTS = {
+    # Public installer with simulated console, and app tour fixtures.
+    "docs/screens/choose-en.png": "f2408941ef58708b67a50c5bad7519c0bb22adfa6d06e7f6203d2f0ed8dd4b14",
+    "docs/screens/choose-ko.png": "f64ad742ede14574200c0bf87c5b82c943751160936ea988b81b3f5a473f63fa",
+    "docs/screens/console-en.png": "34175d755bc69fdc356eba132ab4760440ffeedfd1a0b5258869751db05dba4d",
+    "docs/screens/console-ko.png": "87ee34ecd37a84fa9746eb61a27e08ab4bc806b5a154b2e9070ae0992f1313cc",
+    "docs/screens/install-en.png": "d6a14d55001218e608b5bdf265ecc20b79c5949ee70a48232f4a452937547ff8",
+    "docs/screens/install-ko.png": "f61433c261e5be6c7aaf9fbd1fb913a77f5a2d9fa1eb62b61639681e0ea50c6f",
+    "docs/screens/speech-en.png": "01452d430d0f55f66c3388b71d5f04578975da7ae78b055817ed0fc30e50e032",
+    "docs/screens/speech-ko.png": "7573e16f81859e34562c547a53df0cd0560d116b4b1a0c40f138a4872a3afab6",
+    "docs/screens/switch-en.png": "860e7eb029f0f32132f921376306f06bb2ebd02269f92af9725cee1e22e518ea",
+    "docs/screens/switch-ko.png": "c36edcdf1940bf54b4e73ec3954b28adedd42be7061978858bd13536145113be",
+    "docs/screens/tour-en.png": "c6203d9cf93a8cf43409ad1b2fba5672fc63014c368c1890d615859498b03f68",
+    "docs/screens/tour-ko.png": "189e644a58855811c16f616110ee4c8eb271b86a8624c2729d0153813d6f335b",
     'docs/screens/ai-key-en.png': '0143ea54a591749966e6c5526480119cfac8c6b35c52d6d83052ec9957238a64',
     'docs/screens/ai-key-ko.png': '9b23ed24963612ae10a7a120e30a33fad0e3055f5a199b13e2fb66785a89bbbf',
     'docs/screens/ai-overview-en.png': 'e3b5c30252afcb70142ae16a7cc3d9305c9968cb24517f663a8ab17ee1236ca9',

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img"><title>전원을 빼고 배선하세요</title>
+<rect x="0" y="0" width="960" height="390" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">전원을 빼고 배선하세요</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<rect x="36" y="86" width="264" height="210" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="168" y="264" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#F7F7FA">콘솔 닫기</text>
+<rect x="83" y="131" width="170" height="54" rx="15" fill="#363640" stroke="none" stroke-width="2"/>
+<text x="168.0" y="166" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="650" text-anchor="middle" fill="#F7F7FA">닫기</text>
+<rect x="348" y="86" width="264" height="210" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="480" y="264" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#F7F7FA">USB 뽑기</text>
+<rect x="370" y="114" width="55" height="92" rx="8" fill="#363640" stroke="none" stroke-width="2"/>
+<rect x="414" y="138" width="20" height="46" rx="3" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<rect x="483" y="140" width="33" height="43" rx="4" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<rect x="511" y="127" width="60" height="68" rx="8" fill="#47495A" stroke="none" stroke-width="2"/>
+<path d="M570 160 h20" fill="none" stroke="#363640" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M455 213 H524 m-14 -12 l14 12 -14 12" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="660" y="86" width="264" height="210" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="792" y="264" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#F7F7FA">불이 꺼졌는지 확인</text>
+<rect x="734" y="102" width="116" height="106" rx="16" fill="#363640" stroke="none" stroke-width="2"/>
+<circle cx="792" cy="155" r="36" fill="#0B0B0F" stroke="#B7BDC9" stroke-width="3"/>
+<path d="M752 195 l80 -79" fill="none" stroke="#FFCC6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 323 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="366" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">연결을 확인한 뒤 다시 꽂으세요. 설치를 반복할 필요는 없습니다.</text>
+</svg>

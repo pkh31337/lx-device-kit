@@ -2,6 +2,10 @@
 
 [한국어 첫 화면](README.md) · [English](#english)
 
+## 0.3.1 · 하고 싶은 일부터 고르세요
+
+[다섯 가지 시작 방법](README.md#make) 중 하나를 고르세요. 처음 여는 앱, 컴퓨터와 폰, USB 설치 화면, 버튼과 마이크를 연결하는 순서에 그림을 더했습니다. 개발자용 명령은 각 실습 뒤에 있습니다. 설치 화면과 예제 프로그램은 0.3.0 그대로입니다. 이미 쓰고 있다면 다시 설치할 필요가 없습니다.
+
 ## 0.3.0 · 컴퓨터에서 바로 시작하기
 
 [브라우저로 설치](docs/ESP32.md#browser)하거나 [Windows에서 직접 빌드](docs/ESP32.md#native)할 수 있습니다. 보드가 없다면 [PC에 있는 소리 하나를 폰으로 가져와 보세요](docs/START.md#pc). Windows에서 두 예제 빌드와 PC 창, 등록 저장, 모의 전송을 확인했습니다. 실제 USB 설치와 Windows에서 폰으로 보내는 무선 시험은 남아 있습니다. 앱 통신 규격을 유지했습니다. 기존 기기에 재설치할 필요가 없습니다.
@@ -44,6 +48,10 @@
 C 기기, Dart 앱과 독립 Python 예제에서 파일을 읽습니다. 기기가 지원하고 양쪽에서 승인한 범위 안에서 실시간 음성, 상태, 설정, 편집 결과, 사본, Wi-Fi와 서명 업데이트를 추가할 수 있습니다. 소스와 실습 자료, 합성 시험음만 배포합니다. 기존 제품의 설치 파일이나 등록 정보는 포함하지 않습니다.
 
 <a id="english"></a>
+## 0.3.1 · Pick a goal
+
+Choose [one of five starting points](README.en.md#make). Follow the new pictures from the app tour through computer pairing, USB setup and wiring. Developer commands come after the walkthrough. The installer and example programs remain at 0.3.0. Existing users can keep their installations.
+
 ## 0.3.0 · Start from your computer
 
 [Install in a browser](docs/ESP32.en.md#browser), [build on Windows](docs/ESP32.en.md#native), or [send a clip from a PC](docs/START.en.md#pc) without a board. Both builds, the desktop window, registration storage and simulated transfers passed on Windows. Physical USB flashing and over-the-air phone tests on Windows remain open. The protocol is unchanged. Keep your existing app and device installation.

@@ -1,8 +1,23 @@
 # LX Device Kit
 
-[한국어](README.md) · [Parts](docs/ESP32.en.md#parts) · [Build](#make) · [App](#app) · [Help](docs/ESP32.en.md#help)
+[한국어](README.md) · [Choose a goal](#make) · [Downloads](#downloads) · [Help](docs/ESP32.en.md#help)
 
-**Press a button, say “one, two, three” and hear your voice on your phone.** Build a recorder that sends a three-second clip over Bluetooth.
+**λx is an AI recording app for iPhone and Android.** Try transcription, summaries and live interpretation with just your phone. Use this kit when you want to connect a recorder of your own.
+
+**Get the λx app**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
+
+<a id="make"></a>
+## What would you like to do?
+
+| I want to… | What I need |
+| --- | --- |
+| [Try the λx app](#app) | A smartphone |
+| [Test the connection before buying parts](#computer) | A [Windows PC](docs/START.en.md#pc) or [Mac](docs/START.en.md#mac) and a phone |
+| [Build a recorder](#board) | An ESP32-S3, a USB data cable and a [computer for setup](docs/ESP32.en.md#browser) |
+| [Record my voice](#voice) | The board plus a [microphone, a button and wiring supplies](docs/ESP32.en.md#parts) |
+| [Write my own firmware](#develop) | A development setup on [Windows](docs/ESP32.en.md#native), [Mac or Linux](docs/ESP32.en.md#unix) |
+
+**Pick just one row.** The demo and test clip work without an API key. [Listen to the sample first](docs/START.en.md#windows)
 
 <a id="agent"></a>
 <details>
@@ -15,18 +30,19 @@ Help me build a push-button recorder with an ESP32-S3-DevKitC-1 v1.1 N16R8
 and an INMP441. I want to hear three seconds of my voice in λx.
 Run the computer steps now, even if I have no board. Guide me one step at a time.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.0/AGENTS.md#english
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.0/docs/ESP32.en.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.3.0
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.1/AGENTS.md#english
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.1/docs/ESP32.en.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.3.1
 
 On Windows read docs/ESP32.en.md#native. Skip WSL 2 and Ubuntu.
 After step 1, use ESP-IDF 5.5.6 PowerShell to run python kit.py sample and
 python kit.py build --mode inmp441 --out ../lx-build, then continue at step 3.
 For a stock example on a board also explain docs/ESP32.en.md#browser.
-Only if I request PC pairing instead of a build, use docs/START.en.md#pc.
+If I only want to pair a computer, skip building and use docs/START.en.md
+#pc for Windows or #mac for Mac. For a phone alone, show README.en.md#app and stop.
 Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
-1. Clone only tag v0.3.0 from the public repo at the last link into a new
+1. Clone only tag v0.3.1 from the public repo at the last link into a new
    lx-kit folder. Use another fresh workspace if it exists. Verify the tag
    and commit. Read the first two files locally. Use the included INMP441 example.
 2. Check my OS and tools. Save the path to Python 3.11+ for the kit before
@@ -57,83 +73,93 @@ Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
 </details>
 
-![A button and microphone connect to a board that sends recordings to λx](docs/art/cover-en.svg)
+<a id="downloads"></a>
 
-**λx** is an AI recorder for iPhone and Android. It transcribes speech, summarizes recordings and interprets conversations. **LX Device Kit** includes the program and wiring diagram for a little recorder that works with the app.
-
-**Get the λx app**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
-
-[AI setup](docs/AI.en.md) · You can record and play back your first clip without a key.
-
-[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.0/lx-device-kit-0.3.0.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.0/LX-Device-Kit-Guide.html)
-
-<a id="make"></a>
-## Where can I start?
-
-| What you have | What you can try |
-| --- | --- |
-| Just a phone | Choose **Try without a device** in λx or [see the app](#app). |
-| A Windows PC | [Connect the PC to λx](docs/START.en.md#pc) or [just listen](docs/START.en.md#windows). |
-| Mac or Linux | [Pair a Mac](docs/START.en.md#mac) or [try Linux](docs/FIELD.en.md#linux). |
-| Board and USB cable | [Install from a browser](docs/ESP32.en.md#browser) · [Open installer](https://pkh31337.github.io/lx-device-kit/#en) |
-| I want to change the code | [Build on a PC](docs/ESP32.en.md#native) · [Mac and Linux](docs/ESP32.en.md#install) |
-
-[Full developer checks](docs/START.en.md#wsl) are optional. You can get started without Ubuntu.
-
-### 1. Match your parts to the picture
-
-The **board** is a tiny computer that runs your recorder. When shopping for ① and ②, check the options for **v1.1 N16R8** and **INMP441**. Several versions look alike.
-
-![① Board ② microphone ③ button ④ breadboard ⑤ jumper wires ⑥ resistor ⑦ USB data cable](docs/art/parts-en.svg)
-
-[See quantities and example listings](docs/ESP32.en.md#parts). USB provides power. You can skip the battery and SD card.
-
-### 2. Start with just the board
-
-The program that runs on the board is called **firmware**. A **build** turns the source code into files you can install. [Follow the build instructions](docs/ESP32.en.md#install) or [copy the prompt](#agent).
-
-![The terminal shows tool checks and a successful test transfer](docs/art/terminal-en.svg)
-
-**First time?** Choose **Button recorder** in the [browser installer](docs/ESP32.en.md#browser). You can play the sample without the mic and skip the terminal checks.
-
-The **terminal** is the window where you type commands. After the checks, run the build and look for `Checked inmp441 example`.
-
-![The UART socket is at the lower left when the antenna points up](docs/art/pins-en.svg)
-
-Use the socket marked **UART** for the USB data cable. [Install the files](docs/ESP32.en.md#install) only on a **blank practice board**. Type `status` and look for a reply.
-
-### 3. Hear the ten-second sample on your phone
-
-![Find the board, compare both fingerprints, confirm and play Sample 01](docs/art/pair-en.svg)
-
-[Pair the phone and board](docs/ESP32.en.md#connect). Compare both pairs of codes, called **fingerprints**, in full. Open **Storage → Sample 01 → Import → Open record**. If the clip plays, Bluetooth is working before you even connect a mic.
-
-### 4. Unplug USB and connect the wires
-
-A **breadboard** connects parts when you push wires into its holes. On the left, a8 and e8 are linked inside. Moving up or down a row or crossing the center gap takes you to a separate connection.
-
-![Which holes share a connection and where each strip ends](docs/art/rows-en.svg)
-
-Keep the [full diagram and wiring steps](docs/ESP32.en.md#wiring) open. Read from the board labels on the left, through the breadboard in the center, to the button and microphone on the right.
-
-![Wires from the board through numbered breadboard rows to the button and microphone](docs/art/map-en.svg)
-
-Power the mic from **3V3**. Leave **5V** empty. Check each row number and pin label before you reconnect USB.
-
-### 5. Play back three seconds of your voice
-
-![Check sound with meter, record with capture and import Button test](docs/art/take-en.svg)
-
-[Follow the recording steps](docs/ESP32.en.md#record). Run `meter` to see the sound level and `capture` to record. Each time, hold the button when the light turns red and release it when the light goes out.
-
-**Keep USB connected and the terminal open.** Import **Button test** on the same phone within five minutes. Restarting the board clears the temporary clip.
-
-[No sound?](docs/ESP32.en.md#help) · [Test coverage](CHANGELOG.md#english)
-
-> We built and tested the example on a computer. The full exercise with these parts and a physical phone still needs verification. Menu names follow λx 1.23.0.
+[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.1/lx-device-kit-0.3.1.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.1/LX-Device-Kit-Guide.html)
 
 <a id="app"></a>
-## What can I do with recordings in λx?
+## 1. Try a recorder on your phone
+
+1. Open λx and follow the welcome screens. Tap **Try without a device**.
+2. In **Live**, turn on the **Virtual device switch**. A sample conversation appears even if you stay silent.
+3. Turn the switch off. In **Recordings**, open a sample to explore the summary and transcript.
+
+<table>
+<thead><tr>
+  <th width="33.33%" align="center">① Try the demo</th>
+  <th width="33.33%" align="center">② Flip the switch</th>
+  <th width="33.33%" align="center">③ Follow the script</th>
+</tr></thead>
+<tbody><tr>
+  <td><img src="docs/screens/tour-en.png" alt="Try without a device on the first run screen" width="100%"></td>
+  <td><img src="docs/screens/switch-en.png" alt="Virtual device switch at the top of the Live tab" width="100%"></td>
+  <td><img src="docs/screens/speech-en.png" alt="Sample text appears when the virtual switch is on" width="100%"></td>
+</tr></tbody>
+</table>
+
+**Demo mode** at the top means you are looking at examples. Turn the switch off and tap **Exit** before connecting a real device. [See what λx can make from a conversation](#results)
+
+<a id="computer"></a>
+## 2. Pair a computer before buying parts
+
+Your computer acts as the recorder. Find it in λx and bring a ten-second test clip to your phone. The microphone stays off.
+
+![The computer sends the test clip to the phone over Bluetooth](docs/art/listen-en.svg)
+
+- **[Start on Windows](docs/START.en.md#pc)**　Extract the ZIP and open `Start-PC.cmd`. You need Windows 11 and a Bluetooth adapter that lets your phone discover the PC.
+- **[Start on a Mac](docs/START.en.md#mac)**　Copy the commands into Terminal. The guide shows how to connect for the first time and how to come back.
+
+Once the clip plays in **Recordings**, you're done. [Try your own voice on Windows](docs/START.en.md#voice)
+
+<a id="board"></a>
+## 3. Hear your first sound from the board
+
+A **board** is the tiny computer inside your recorder. Start with the board and a USB data cable. You can attach the microphone later.
+
+![A finished recorder connected to λx](docs/art/cover-en.svg)
+
+1. [Check the parts guide](docs/ESP32.en.md#parts) for **ESP32-S3-DevKitC-1 v1.1 N16R8**. Leave the other parts disconnected.
+2. On your computer open the [illustrated installation guide](docs/ESP32.en.md#browser). Use a **spare board** whose existing software you can replace.
+3. Plug the cable into the **UART** port shown below. Choose **Button recorder** in the [Chrome or Edge installer](https://pkh31337.github.io/lx-device-kit/#en). It includes the test clip.
+
+![With the antenna on top, find UART at the bottom left](docs/art/pins-en.svg)
+
+Follow [Pair your board](docs/ESP32.en.md#connect) and import **Sample 01**. Hearing it confirms the Bluetooth connection and playback.
+
+![Pair the board and play Sample 01](docs/art/pair-en.svg)
+
+<a id="voice"></a>
+## 4. Add a microphone and button
+
+If you have the board and cable, get items ② through ⑥. The white **breadboard** connects parts when you push the wires into the holes. [Shopping list and quantities](docs/ESP32.en.md#parts)
+
+![Board, mic, button, breadboard, leads, resistor and USB cable](docs/art/parts-en.svg)
+
+**Unplug USB and wait for the lights to go out** before wiring. The picture shows the finished layout. [Connect one row at a time](docs/ESP32.en.md#wiring).
+
+![Complete wiring for the microphone and button](docs/art/map-en.svg)
+
+Follow the [three-second voice test](docs/ESP32.en.md#record) to check the level, then record. Get consent from everyone nearby. Wait for red, hold the button and count to three. Release when the light goes out.
+
+![Check the level, record and import Button test](docs/art/take-en.svg)
+
+**Keep the cable connected and the console open.** Import **Button test** on the same phone within five minutes. A restart clears the recording. [Troubleshooting](docs/ESP32.en.md#help)
+
+<a id="develop"></a>
+## 5. Write your own program
+
+**Firmware** is the program that runs on your board. A **build** turns code into files you can install. You can build before the board arrives.
+
+![Windows commands for building, installing and opening the console](docs/art/build-en.svg)
+
+[Build on Windows](docs/ESP32.en.md#native) · [Build on Mac or Linux](docs/ESP32.en.md#unix) · [Ask Claude Code or Codex](#agent)
+
+Windows can build directly. Use [WSL 2 and Ubuntu](docs/START.en.md#wsl) only for the full developer checks.
+
+> Screens show λx 1.23.0. Builds and simulated connections have been tested. Physical installation, wireless transfer from Windows to a phone and recording with a wired mic still need hardware tests.
+
+<a id="results"></a>
+## How can λx help with a recording?
 
 **“When did we promise to send the quote?”** In this sample meeting, tap a line in the transcript to hear the exact words. Find the terms in the summary and turn the conversation into minutes.
 
@@ -179,4 +205,4 @@ These screens use demo conversations. Live interpretation needs the phone microp
 
 [Port to your board](docs/PORTING.en.md) · [Audio capture](docs/CAPTURE.md) · [Protocol](docs/PROTOCOL.en.md) · [Tests](docs/TESTING.en.md) · [Coding assistants](AGENTS.md#english) · [Dependencies](THIRD_PARTY.md) · [Report an issue](SECURITY.md)
 
-**LX Device Kit 0.3.0**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.3.1**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)

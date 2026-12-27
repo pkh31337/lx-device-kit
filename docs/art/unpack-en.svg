@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="418" viewBox="0 0 960 418" role="img"><title>Find the launcher in the download</title>
+<rect x="0" y="0" width="960" height="418" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">Find the launcher in the download</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<rect x="81" y="130" width="102" height="34" rx="9" fill="#FFCC6F" stroke="none" stroke-width="2"/>
+<rect x="81" y="150" width="244" height="130" rx="12" fill="#FFCC6F" stroke="none" stroke-width="2"/>
+<rect x="184" y="150" width="26" height="130" rx="2" fill="#A5742F" stroke="none" stroke-width="2"/>
+<rect x="183" y="157" width="17" height="8" rx="2" fill="#FFDD99" stroke="none" stroke-width="2"/>
+<rect x="193" y="174" width="17" height="8" rx="2" fill="#FFDD99" stroke="none" stroke-width="2"/>
+<rect x="183" y="191" width="17" height="8" rx="2" fill="#FFDD99" stroke="none" stroke-width="2"/>
+<rect x="193" y="208" width="17" height="8" rx="2" fill="#FFDD99" stroke="none" stroke-width="2"/>
+<rect x="183" y="225" width="17" height="8" rx="2" fill="#FFDD99" stroke="none" stroke-width="2"/>
+<rect x="193" y="242" width="17" height="8" rx="2" fill="#FFDD99" stroke="none" stroke-width="2"/>
+<text x="204" y="322" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#FFCC6F">Extract all</text>
+<path d="M352 204 H435 m-14 -12 l14 12 -14 12" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="466" y="84" width="450" height="244" rx="18" fill="#1B1B22" stroke="#363640" stroke-width="2"/>
+<rect x="468" y="86" width="446" height="49" rx="15" fill="#262630" stroke="none" stroke-width="2"/>
+<circle cx="488" cy="110" r="5" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<circle cx="506" cy="110" r="5" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<circle cx="524" cy="110" r="5" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<text x="711.0" y="118" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#B7BDC9">Extracted folder</text>
+<rect x="503" y="147" width="31" height="28" rx="4" fill="#FFCC6F" stroke="none" stroke-width="2"/>
+<text x="555" y="170" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="650" text-anchor="start" fill="#F7F7FA">docs</text>
+<rect x="503" y="204" width="31" height="28" rx="4" fill="#363640" stroke="none" stroke-width="2"/>
+<text x="555" y="227" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="650" text-anchor="start" fill="#F7F7FA">kit.py</text>
+<rect x="479" y="248" width="424" height="54" rx="10" fill="#1C3961" stroke="#81BCFF" stroke-width="2"/>
+<rect x="503" y="261" width="31" height="28" rx="4" fill="#363640" stroke="none" stroke-width="2"/>
+<text x="555" y="284" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="650" text-anchor="start" fill="#81BCFF">Start-PC.cmd</text>
+<circle cx="862" cy="276" r="19" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<path d="M853 276 l6 6 12 -13" fill="none" stroke="#0B0B0F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 351 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="394" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">On Windows, double-click Start-PC.cmd.</text>
+</svg>

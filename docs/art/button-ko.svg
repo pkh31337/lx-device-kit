@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="498" viewBox="0 0 960 498" role="img"><title>버튼 다리는 서로 다른 줄에</title>
+<rect x="0" y="0" width="960" height="498" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">버튼 다리는 서로 다른 줄에</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<text x="132" y="113" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#B7BDC9">보드 핀</text>
+<text x="809" y="113" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#B7BDC9">버튼</text>
+<rect x="290" y="81" width="340" height="319" rx="16" fill="#EBEDF4" stroke="none" stroke-width="2"/>
+<text x="349" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">a</text>
+<text x="408" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">b</text>
+<text x="467" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">c</text>
+<text x="526" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">d</text>
+<text x="585" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">e</text>
+<text x="482" y="155" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#363640">3</text>
+<rect x="30" y="149" width="184" height="68" rx="12" fill="#1B1B22" stroke="#B6A1FF" stroke-width="2"/>
+<text x="122" y="193" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#B6A1FF">6</text>
+<path d="M214 183 H585" fill="none" stroke="#B6A1FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="349" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="349" cy="183" r="8" fill="#B6A1FF" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="183" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="183" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="183" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="183" r="8" fill="#B6A1FF" stroke="none" stroke-width="2"/>
+<text x="251" y="170" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#B6A1FF">a3</text>
+<text x="657" y="169" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#B6A1FF">e3</text>
+<path d="M585 183 H827 V257" fill="none" stroke="#B6A1FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="482" y="304" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#363640">5</text>
+<rect x="30" y="298" width="184" height="68" rx="12" fill="#1B1B22" stroke="#81BCFF" stroke-width="2"/>
+<text x="122" y="342" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#81BCFF">G</text>
+<path d="M214 332 H585" fill="none" stroke="#81BCFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="349" cy="332" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="349" cy="332" r="8" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="332" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="332" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="332" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="332" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="332" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="332" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="332" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="332" r="8" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<text x="251" y="319" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#81BCFF">a5</text>
+<text x="657" y="318" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#81BCFF">e5</text>
+<path d="M585 332 H827 V257" fill="none" stroke="#81BCFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="349" cy="257" r="10" fill="#A8ABB5" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="257" r="10" fill="#A8ABB5" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="257" r="10" fill="#A8ABB5" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="257" r="10" fill="#A8ABB5" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="257" r="10" fill="#A8ABB5" stroke="none" stroke-width="2"/>
+<rect x="766" y="197" width="122" height="122" rx="12" fill="#B2B3BD" stroke="none" stroke-width="2"/>
+<circle cx="827" cy="258" r="47" fill="#363640" stroke="none" stroke-width="2"/>
+<circle cx="827" cy="258" r="38" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<path d="M34 431 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="474" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">두 다리를 e3과 e5에 꽂습니다. 가운데 4번 줄은 비웁니다.</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="474" viewBox="0 0 960 474" role="img"><title>Match each line across both screens</title>
+<rect x="0" y="0" width="960" height="474" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">Match each line across both screens</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<rect x="40" y="90" width="374" height="285" rx="22" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="227" y="135" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#F7F7FA">Computer</text>
+<rect x="57" y="160" width="340" height="93" rx="14" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="227" y="192" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#81BCFF">DEVICE</text>
+<text x="227" y="229" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="27" font-weight="600" text-anchor="middle" fill="#F7F7FA">32A7   …   16B9</text>
+<rect x="57" y="264" width="340" height="93" rx="14" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="227" y="296" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#B6A1FF">PHONE</text>
+<text x="227" y="333" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="27" font-weight="600" text-anchor="middle" fill="#F7F7FA">40D2   …   549C</text>
+<rect x="546" y="90" width="374" height="285" rx="22" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="733" y="135" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#F7F7FA">Phone</text>
+<rect x="563" y="160" width="340" height="93" rx="14" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="733" y="192" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#81BCFF">Device ID</text>
+<text x="733" y="229" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="27" font-weight="600" text-anchor="middle" fill="#F7F7FA">32A7   …   16B9</text>
+<rect x="563" y="264" width="340" height="93" rx="14" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="733" y="296" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#B6A1FF">Phone ID</text>
+<text x="733" y="333" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="27" font-weight="600" text-anchor="middle" fill="#F7F7FA">40D2   …   549C</text>
+<path d="M420 206 H540" fill="none" stroke="#81BCFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="480" cy="206" r="19" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<path d="M471 206 l6 6 12 -13" fill="none" stroke="#0B0B0F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M420 310 H540" fill="none" stroke="#B6A1FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="480" cy="310" r="19" fill="#B6A1FF" stroke="none" stroke-width="2"/>
+<path d="M471 310 l6 6 12 -13" fill="none" stroke="#0B0B0F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 407 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="450" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">Shortened example. Compare all 64 characters on each line.</text>
+</svg>

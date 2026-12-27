@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img"><title>Connect the three signal leads</title>
+<rect x="0" y="0" width="960" height="550" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">Connect the three signal leads</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<text x="132" y="113" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#B7BDC9">Board pin</text>
+<text x="809" y="113" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#B7BDC9">INMP441</text>
+<rect x="290" y="81" width="340" height="371" rx="16" fill="#EBEDF4" stroke="none" stroke-width="2"/>
+<text x="349" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">a</text>
+<text x="408" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">b</text>
+<text x="467" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">c</text>
+<text x="526" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">d</text>
+<text x="585" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">e</text>
+<text x="482" y="155" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#363640">14</text>
+<rect x="30" y="149" width="184" height="68" rx="12" fill="#1B1B22" stroke="#81BCFF" stroke-width="2"/>
+<text x="122" y="193" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#81BCFF">5</text>
+<path d="M214 183 H585" fill="none" stroke="#81BCFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="349" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="349" cy="183" r="8" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="183" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="183" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="183" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="183" r="8" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<text x="251" y="170" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#81BCFF">a14</text>
+<path d="M585 183 H761" fill="none" stroke="#81BCFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="679" y="169" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#81BCFF">e14</text>
+<rect x="760" y="156" width="165" height="54" rx="15" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="842.5" y="191" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="650" text-anchor="middle" fill="#81BCFF">SD</text>
+<text x="482" y="265" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#363640">18</text>
+<rect x="30" y="259" width="184" height="68" rx="12" fill="#1B1B22" stroke="#FFCC6F" stroke-width="2"/>
+<text x="122" y="303" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#FFCC6F">4</text>
+<path d="M214 293 H585" fill="none" stroke="#FFCC6F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="349" cy="293" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="349" cy="293" r="8" fill="#FFCC6F" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="293" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="293" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="293" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="293" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="293" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="293" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="293" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="293" r="8" fill="#FFCC6F" stroke="none" stroke-width="2"/>
+<text x="251" y="280" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#FFCC6F">a18</text>
+<path d="M585 293 H761" fill="none" stroke="#FFCC6F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="679" y="279" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#FFCC6F">e18</text>
+<rect x="760" y="266" width="165" height="54" rx="15" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="842.5" y="301" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="650" text-anchor="middle" fill="#FFCC6F">SCK</text>
+<text x="482" y="375" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#363640">22</text>
+<rect x="30" y="369" width="184" height="68" rx="12" fill="#1B1B22" stroke="#FF995B" stroke-width="2"/>
+<text x="122" y="413" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#FF995B">7</text>
+<path d="M214 403 H585" fill="none" stroke="#FF995B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="349" cy="403" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="349" cy="403" r="8" fill="#FF995B" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="403" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="403" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="403" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="403" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="403" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="403" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="403" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="403" r="8" fill="#FF995B" stroke="none" stroke-width="2"/>
+<text x="251" y="390" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#FF995B">a22</text>
+<path d="M585 403 H761" fill="none" stroke="#FF995B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="679" y="389" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#FF995B">e22</text>
+<rect x="760" y="376" width="165" height="54" rx="15" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="842.5" y="411" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="650" text-anchor="middle" fill="#FF995B">WS</text>
+<path d="M34 483 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="526" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">Match the printed names. The order on the mic can vary.</text>
+</svg>

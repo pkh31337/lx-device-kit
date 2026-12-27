@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="498" viewBox="0 0 960 498" role="img"><title>Two rows for microphone power</title>
+<rect x="0" y="0" width="960" height="498" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">Two rows for microphone power</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<text x="132" y="113" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#B7BDC9">Board pin</text>
+<text x="809" y="113" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#B7BDC9">INMP441</text>
+<rect x="290" y="81" width="340" height="319" rx="16" fill="#EBEDF4" stroke="none" stroke-width="2"/>
+<text x="349" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">a</text>
+<text x="408" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">b</text>
+<text x="467" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">c</text>
+<text x="526" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">d</text>
+<text x="585" y="122" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#0B0B0F">e</text>
+<text x="482" y="155" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#363640">8</text>
+<rect x="30" y="149" width="184" height="68" rx="12" fill="#1B1B22" stroke="#FF8277" stroke-width="2"/>
+<text x="122" y="193" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#FF8277">3V3</text>
+<path d="M214 183 H585" fill="none" stroke="#FF8277" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="349" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="349" cy="183" r="8" fill="#FF8277" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="183" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="183" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="183" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="183" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="183" r="8" fill="#FF8277" stroke="none" stroke-width="2"/>
+<text x="251" y="170" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#FF8277">a8</text>
+<path d="M585 183 H761" fill="none" stroke="#FF8277" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="679" y="169" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#FF8277">e8</text>
+<rect x="760" y="156" width="165" height="54" rx="15" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="842.5" y="191" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="650" text-anchor="middle" fill="#FF8277">VDD</text>
+<text x="482" y="304" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#363640">10</text>
+<rect x="30" y="298" width="184" height="68" rx="12" fill="#1B1B22" stroke="#81BCFF" stroke-width="2"/>
+<text x="122" y="342" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#81BCFF">G</text>
+<path d="M214 332 H585" fill="none" stroke="#81BCFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="349" cy="332" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="349" cy="332" r="8" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="332" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="332" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="332" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="332" r="8" fill="#9EA5B1" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="332" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="332" r="8" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="332" r="14" fill="#39404B" stroke="none" stroke-width="2"/>
+<circle cx="585" cy="332" r="8" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<text x="251" y="319" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#81BCFF">a10</text>
+<path d="M585 332 H761" fill="none" stroke="#81BCFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="679" y="318" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#81BCFF">e10</text>
+<rect x="760" y="305" width="165" height="54" rx="15" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="842.5" y="340" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="650" text-anchor="middle" fill="#81BCFF">GND</text>
+<path d="M526 332 V385 H762" fill="none" stroke="#81BCFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="681" y="376" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#81BCFF">d10</text>
+<rect x="760" y="357" width="165" height="54" rx="15" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="842.5" y="392" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="650" text-anchor="middle" fill="#81BCFF">L/R</text>
+<path d="M34 431 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="474" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">Connect L/R to d10 on the GND row. Leave 5V empty.</text>
+</svg>

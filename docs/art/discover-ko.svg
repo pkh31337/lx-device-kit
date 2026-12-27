@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img"><title>폰에서 내 컴퓨터 찾기</title>
+<rect x="0" y="0" width="960" height="430" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">폰에서 내 컴퓨터 찾기</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<rect x="30" y="91" width="284" height="245" rx="20" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<circle cx="68" cy="128" r="19" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<text x="68" y="136" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="800" text-anchor="middle" fill="#0B0B0F">1</text>
+<text x="172" y="174" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#B7BDC9">컴퓨터</text>
+<text x="172" y="226" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#F7F7FA">10초 시험음</text>
+<rect x="42" y="263" width="260" height="54" rx="15" fill="#2062C3" stroke="none" stroke-width="2"/>
+<text x="172.0" y="298" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="650" text-anchor="middle" fill="#F7F7FA">폰에서 찾을 수 있게 열기</text>
+<rect x="337" y="91" width="284" height="245" rx="20" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<circle cx="375" cy="128" r="19" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<text x="375" y="136" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="800" text-anchor="middle" fill="#0B0B0F">2</text>
+<text x="479" y="174" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#B7BDC9">폰에서 λx 열기</text>
+<text x="479" y="226" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#F7F7FA">기기</text>
+<rect x="349" y="263" width="260" height="54" rx="15" fill="#2062C3" stroke="none" stroke-width="2"/>
+<text x="479.0" y="298" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="650" text-anchor="middle" fill="#F7F7FA">기기 등록</text>
+<rect x="644" y="91" width="284" height="245" rx="20" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<circle cx="682" cy="128" r="19" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<text x="682" y="136" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="800" text-anchor="middle" fill="#0B0B0F">3</text>
+<text x="786" y="174" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#B7BDC9">목록에서 선택</text>
+<text x="786" y="226" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#F7F7FA">내 PC 이름</text>
+<rect x="656" y="263" width="260" height="54" rx="15" fill="#2062C3" stroke="none" stroke-width="2"/>
+<text x="786.0" y="298" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="650" text-anchor="middle" fill="#F7F7FA">본체에서 승인하기</text>
+<path d="M34 363 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="406" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">PC에서 파란 버튼을 누른 뒤 90초 안에 폰에서 시작하세요.</text>
+</svg>

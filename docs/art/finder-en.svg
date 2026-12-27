@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img"><title>Open the kit folder in Terminal on Mac</title>
+<rect x="0" y="0" width="960" height="450" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">Open the kit folder in Terminal on Mac</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<rect x="37" y="92" width="287" height="248" rx="18" fill="#1B1B22" stroke="#363640" stroke-width="2"/>
+<rect x="39" y="94" width="283" height="49" rx="15" fill="#262630" stroke="none" stroke-width="2"/>
+<circle cx="59" cy="118" r="5" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<circle cx="77" cy="118" r="5" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<circle cx="95" cy="118" r="5" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<text x="200.5" y="126" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#B7BDC9">Finder</text>
+<rect x="108" y="174" width="68" height="46" rx="7" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<rect x="108" y="193" width="145" height="85" rx="7" fill="#81BCFF" stroke="none" stroke-width="2"/>
+<text x="180" y="315" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#F7F7FA">lx-kit</text>
+<path d="M242 235 C385 235 329 161 451 199" fill="none" stroke="#FFCC6F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M437 179 L451 199 428 205" fill="none" stroke="#FFCC6F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="473" y="92" width="444" height="248" rx="18" fill="#1B1B22" stroke="#363640" stroke-width="2"/>
+<rect x="475" y="94" width="440" height="49" rx="15" fill="#262630" stroke="none" stroke-width="2"/>
+<circle cx="495" cy="118" r="5" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<circle cx="513" cy="118" r="5" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<circle cx="531" cy="118" r="5" fill="#B7BDC9" stroke="none" stroke-width="2"/>
+<text x="715.0" y="126" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#B7BDC9">Terminal</text>
+<text x="496" y="213" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#FFCC6F">cd </text>
+<text x="544" y="213" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="28" font-weight="600" text-anchor="start" fill="#F7F7FA">…/lx-kit</text>
+<text x="497" y="273" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="27" font-weight="650" text-anchor="start" fill="#FFCC6F">ls kit.py</text>
+<text x="497" y="313" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#81BCFF">kit.py</text>
+<path d="M34 383 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="426" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">Type cd and a space, drag the folder in, then press Return.</text>
+</svg>

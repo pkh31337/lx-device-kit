@@ -18,6 +18,8 @@ You can start without a board. On first launch, choose **Try without a device** 
 
 **ChatGPT subscriptions and API usage have separate billing.** Signing in to ChatGPT does not connect λx to the API. Check your [API credit balance](https://platform.openai.com/account/billing) first. [How OpenAI bills for each service](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform)
 
+![Compare playback, on-device AI and OpenAI](art/ai-en.svg)
+
 <a id="openai"></a>
 
 ## 1. Create a key on the OpenAI website

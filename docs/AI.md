@@ -18,6 +18,8 @@
 
 **ChatGPT를 유료로 쓰고 있어도 API 이용료는 따로 계산됩니다.** ChatGPT 로그인만으로 λx가 연결되지는 않습니다. 먼저 [API 잔액](https://platform.openai.com/account/billing)을 확인하세요. [OpenAI의 결제 안내](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform)
 
+![녹음과 재생, 폰 안에서 AI 사용, OpenAI 연결에 각각 필요한 것](art/ai-ko.svg)
+
 <a id="openai"></a>
 
 ## 1. OpenAI 사이트에서 내 키 만들기

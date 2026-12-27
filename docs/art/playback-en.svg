@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img"><title>Listen for ten seconds</title>
+<rect x="0" y="0" width="960" height="380" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">Listen for ten seconds</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<rect x="32" y="92" width="377" height="188" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="222" y="142" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#B7BDC9">Available files</text>
+<text x="188" y="220" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="33" font-weight="600" text-anchor="middle" fill="#F7F7FA">Sample 01</text>
+<circle cx="351" cy="210" r="24" fill="#2062C3" stroke="none" stroke-width="2"/>
+<path d="M351 197 V219 m-9 -9 9 9 9 -9 M340 225 h22" fill="none" stroke="#F7F7FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M443 185 H510 m-14 -12 l14 12 -14 12" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="550" y="92" width="377" height="188" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="738" y="141" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#B7BDC9">Recordings</text>
+<circle cx="607" cy="214" r="28" fill="#F7F7FA" stroke="none" stroke-width="2"/>
+<path d="M600 202 l18 12 -18 12 Z" fill="#0B0B0F" stroke="#0B0B0F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M663 199 v22" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M670 188 v44" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M677 195 v30" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M684 175 v70" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M691 190 v40" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M699 196 v28" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M706 202 v16" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M713 192 v36" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M720 171 v78" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M727 179 v62" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M734 188 v44" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M741 181 v58" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M748 198 v24" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M755 204 v12" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M763 192 v36" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770 180 v60" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M777 190 v40" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M784 196 v28" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M791 200 v20" fill="none" stroke="#81BCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="853" y="219" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#F7F7FA">0:10</text>
+<path d="M34 313 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="356" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">Your own clip from Windows appears as PC audio.</text>
+</svg>

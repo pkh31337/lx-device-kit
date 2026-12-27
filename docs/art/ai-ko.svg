@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img"><title>처음 들어 볼 때는 키가 필요 없어요</title>
+<rect x="0" y="0" width="960" height="420" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">처음 들어 볼 때는 키가 필요 없어요</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<rect x="29" y="97" width="274" height="214" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="166" y="157" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#81BCFF">녹음과 재생</text>
+<text x="166" y="203" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#B7BDC9">폰으로 가져오기</text>
+<rect x="41" y="238" width="250" height="54" rx="15" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="166.0" y="273" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="650" text-anchor="middle" fill="#F7F7FA">키 없이 시작</text>
+<rect x="343" y="97" width="274" height="214" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="480" y="157" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#B6A1FF">폰 안에서 AI</text>
+<text x="480" y="203" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#B7BDC9">지원 여부 확인</text>
+<rect x="355" y="238" width="250" height="54" rx="15" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="480.0" y="273" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="650" text-anchor="middle" fill="#F7F7FA">모델 받기</text>
+<rect x="657" y="97" width="274" height="214" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="794" y="157" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#FFCC6F">OpenAI</text>
+<text x="794" y="203" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#B7BDC9">외부 서비스</text>
+<rect x="669" y="238" width="250" height="54" rx="15" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="794.0" y="273" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="650" text-anchor="middle" fill="#F7F7FA">개인 키와 요금 확인</text>
+<path d="M34 353 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="396" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">키는 비밀번호처럼 다루세요. 앱에서 직접 입력하세요.</text>
+</svg>

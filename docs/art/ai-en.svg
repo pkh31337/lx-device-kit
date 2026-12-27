@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img"><title>You can listen without an API key</title>
+<rect x="0" y="0" width="960" height="420" rx="26" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="34" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="31" font-weight="750" text-anchor="start" fill="#F7F7FA">You can listen without an API key</text>
+<text x="920" y="54" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="32" font-weight="750" text-anchor="end" fill="#FFCC6F">λx</text>
+<rect x="29" y="97" width="274" height="214" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="166" y="157" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#81BCFF">Record and play</text>
+<text x="166" y="203" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#B7BDC9">Import a file</text>
+<rect x="41" y="238" width="250" height="54" rx="15" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="166.0" y="273" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="650" text-anchor="middle" fill="#F7F7FA">No key</text>
+<rect x="343" y="97" width="274" height="214" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="480" y="157" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#B6A1FF">On-device AI</text>
+<text x="480" y="203" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#B7BDC9">Check support</text>
+<rect x="355" y="238" width="250" height="54" rx="15" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="480.0" y="273" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="650" text-anchor="middle" fill="#F7F7FA">Get model</text>
+<rect x="657" y="97" width="274" height="214" rx="16" fill="#1B1B22" stroke="none" stroke-width="2"/>
+<text x="794" y="157" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#FFCC6F">OpenAI</text>
+<text x="794" y="203" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#B7BDC9">Online service</text>
+<rect x="669" y="238" width="250" height="54" rx="15" fill="#0B0B0F" stroke="none" stroke-width="2"/>
+<text x="794.0" y="273" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="22" font-weight="650" text-anchor="middle" fill="#F7F7FA">Check key and cost</text>
+<path d="M34 353 H926" fill="none" stroke="#363640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="396" font-family="Pretendard, Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#FFCC6F">Treat your key like a password. Enter it yourself in λx.</text>
+</svg>
