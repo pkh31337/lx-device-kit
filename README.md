@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [처음 시작하기](#make) · [파일 받기](#downloads) · [도움말](docs/ESP32.md#help)
 
-**λx는 대화를 녹음하고 AI로 받아쓰기, 요약, 통역을 하는 앱입니다.** 폰만 있어도 체험할 수 있어요. 직접 만든 녹음기를 연결하고 싶을 때는 이 키트를 쓰세요.
+**λx는 대화를 녹음하면서 AI로 실시간 받아쓰기와 통역을 하고, 녹음이 끝나면 내용을 요약해 주는 앱입니다.** 폰으로 바로 녹음할 수 있어요. 직접 만든 녹음기를 연결할 때 이 키트를 쓰세요.
 
 **λx 앱 설치**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
 
@@ -10,14 +10,14 @@
 ## 무엇을 해 보고 싶으세요?
 
 | 하고 싶은 일 | 필요한 것 |
-| --- | --- |
-| [λx 앱을 체험하고 싶어요](#app) | 스마트폰 |
-| [부품을 사기 전에 기기 연동을 시험하고 싶어요](#computer) | [Windows PC](docs/START.md#pc) 또는 [Mac](docs/START.md#mac)과 스마트폰 |
-| [직접 녹음기를 만들고 싶어요](#board) | ESP32-S3와 USB 데이터 케이블 · [컴퓨터로 설치](docs/ESP32.md#browser) |
-| [내 목소리를 녹음하고 싶어요](#voice) | 보드에 [마이크와 버튼 등](docs/ESP32.md#parts) 추가 |
-| [나만의 펌웨어를 개발하고 싶어요](#develop) | [Windows](docs/ESP32.md#native), [Mac 또는 Linux](docs/ESP32.md#unix) 개발 환경 |
+| :---: | --- |
+| ![](docs/icons/app.svg)<br>[폰으로 실시간 받아쓰기를 하고 싶어요](#app) | 스마트폰 |
+| ![](docs/icons/computer.svg)<br>[부품을 사기 전에 기기 연동을 시험하고 싶어요](#computer) | [Windows PC](docs/START.md#pc) 또는 [Mac](docs/START.md#mac)과 스마트폰 |
+| ![](docs/icons/board.svg)<br>[직접 녹음기를 만들고 싶어요](#board) | ESP32-S3와 USB 데이터 케이블 · [컴퓨터로 설치](docs/ESP32.md#browser) |
+| ![](docs/icons/voice.svg)<br>[내 녹음기로 목소리를 담고 싶어요](#voice) | 보드에 [마이크와 버튼 등](docs/ESP32.md#parts) 추가 |
+| ![](docs/icons/develop.svg)<br>[나만의 펌웨어를 개발하고 싶어요](#develop) | [Windows](docs/ESP32.md#native), [Mac 또는 Linux](docs/ESP32.md#unix) 개발 환경 |
 
-**한 가지만 골라 시작하세요.** 처음 듣는 시험음과 앱 둘러보기에는 AI 키가 필요 없습니다. [시험음만 먼저 듣기](docs/START.md#windows)
+**한 가지만 골라 시작하세요.** 실시간 받아쓰기를 해 보려면 첫 줄을 고르세요. 녹음과 재생에는 키가 필요 없습니다. [시험음만 먼저 듣기](docs/START.md#windows)
 
 <a id="agent"></a>
 <details>
@@ -30,9 +30,9 @@ ESP32-S3-DevKitC-1 v1.1 N16R8과 INMP441로 버튼 녹음기를 만들어
 내 목소리 3초를 λx에서 듣고 싶어. 한국어로 한 단계씩 도와줘.
 보드가 아직 없어도 컴퓨터에서 가능한 단계는 지금 직접 실행해 줘.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.1/AGENTS.md
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.1/docs/ESP32.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.3.1
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.2/AGENTS.md
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.2/docs/ESP32.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.3.2
 
 Windows에서는 docs/ESP32.md#native를 우선 읽어 줘. WSL 2와 Ubuntu는 설치하지 마.
 1번을 마친 뒤 ESP-IDF 5.5.6 PowerShell에서 python kit.py sample을 실행하고
@@ -42,7 +42,7 @@ python kit.py build --mode inmp441 --out ../lx-build로 만든 뒤 3번으로 �
 Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈춰 줘.
 설치, USB 쓰기, 블루투스 공개, 마이크와 등록 승인은 내가 직접 확인할게.
 
-1. 마지막 링크의 공개 저장소에서 태그 v0.3.1만 새 폴더 lx-kit에 받아 줘.
+1. 마지막 링크의 공개 저장소에서 태그 v0.3.2만 새 폴더 lx-kit에 받아 줘.
    같은 이름이 있으면 다른 작업 폴더를 써 줘. 태그와 커밋을 확인하고
    위 두 문서를 내려받은 폴더에서 먼저 읽어 줘. 기존 INMP441 예제를 써 줘.
 2. 운영체제와 도구를 확인해 줘. 키트용 Python 3.11 이상의 경로를 저장하고
@@ -72,10 +72,36 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 
 <a id="downloads"></a>
 
-[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.1/lx-device-kit-0.3.1.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.1/LX-Device-Kit-Guide.html)
+[ESP32-S3 녹음기 만들기](docs/ESP32.md)　·　[소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.2/lx-device-kit-0.3.2.zip)　·　[그림 설명서 내려받기](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.2/LX-Device-Kit-Guide.html)
 
 <a id="app"></a>
-## 1. 폰만 있다면 가상 녹음기를 켜 보세요
+## 1. 내 폰으로 녹음하고 실시간으로 받아써 보세요
+
+**폰과 λx만 있으면 됩니다.** 별도 녹음기나 기기 등록은 필요 없습니다. 녹음하기 전에 함께 있는 사람에게 알리고 동의를 받으세요.
+
+1. 시작 화면 맨 아래 **폰으로 녹음하기**를 누르세요. 이미 앱을 쓰고 있다면 **실시간** 탭을 여세요.
+2. **AI 준비 → OpenAI 키 넣기**에서 [내 API 키를 만들고 저장하세요](docs/AI.md#openai). **설정 → AI 서비스**에서도 할 수 있습니다. OpenAI를 선택하면 처리할 음성이나 글을 전송하며, API 사용료는 ChatGPT 구독과 별도입니다. 지원되는 폰은 [폰 안에서 처리](docs/AI.md#phone)도 가능합니다.
+3. **실시간 → 받아쓰기 → 폰으로 녹음**을 누르세요. **계속**을 누르고 마이크 사용을 허용하세요. “금요일 세 시에 만나요”라고 말하면 화면에 글이 나타납니다.
+4. 빨간 정지 버튼을 누르고 **기록**에서 방금 녹음을 여세요. **텍스트**에서 문장을 누르면 그 부분이 재생됩니다. **요약**도 확인해 보세요. 통역을 해 보려면 다음 녹음 전에 **대화 통역**을 고르세요.
+
+아래는 AI를 설정하기 전 화면입니다. 키를 아직 준비하지 못해도 폰으로 녹음하고 다시 들을 수 있습니다.
+
+<table>
+<thead><tr>
+  <th width="33.33%" align="center">① 폰으로 녹음하기</th>
+  <th width="33.33%" align="center">② AI 준비와 녹음 버튼</th>
+  <th width="33.33%" align="center">③ 마이크 사용 확인</th>
+</tr></thead>
+<tbody><tr>
+  <td><img src="docs/screens/phone-start-ko.png" alt="시작 화면 맨 아래 폰으로 녹음하기" width="100%"></td>
+  <td><img src="docs/screens/phone-ready-ko.png" alt="실시간 화면의 AI 준비와 폰으로 녹음 버튼" width="100%"></td>
+  <td><img src="docs/screens/phone-mic-ko.png" alt="폰 마이크로 녹음할지 묻는 창에서 계속 선택" width="100%"></td>
+</tr></tbody>
+</table>
+
+### API 키 설정이 어렵다면 예시로 먼저 둘러보세요
+
+가상 녹음기는 미리 준비한 대화를 보여 줍니다. 내 목소리는 녹음되지 않습니다.
 
 1. λx를 처음 열고 안내를 넘기면 아래에 **기기 없이 둘러보기**가 나옵니다. 눌러 보세요.
 2. **실시간** 화면 위쪽에서 **가상 기기의 스위치**를 켜세요. 말하지 않아도 준비된 대화가 나타납니다.
@@ -110,6 +136,10 @@ Mac은 #mac만 따라 줘. 폰만 있다면 README.md#app을 보여 주고 멈�
 
 <a id="board"></a>
 ## 3. 내 녹음기의 첫 소리를 들어 보세요
+
+![조립한 녹음기의 3D 모습. 왼쪽은 보드, 가운데는 버튼과 저항을 꽂은 빵판, 오른쪽은 마이크](docs/bench/assembly.jpg)
+
+**완성하면 이런 모습입니다.** 3D 그림에서 왼쪽은 ESP32-S3, 가운데는 빵판, 오른쪽은 마이크입니다. [부품 사진과 가격](docs/ESP32.md#parts)을 보고 필요한 것만 준비하세요. 일곱 품목을 모두 사면 예시 배송비를 합쳐 **56,413원**입니다.
 
 **보드**는 녹음기 안에서 일하는 작은 컴퓨터입니다. 처음에는 보드와 USB 데이터 선만 준비하세요. 내 목소리는 다음 단계에서 녹음합니다.
 
@@ -202,4 +232,4 @@ Windows에서는 바로 빌드할 수 있습니다. [WSL 2와 Ubuntu](docs/START
 
 [다른 보드에 이식하기](docs/PORTING.md) · [녹음기 설계](docs/RECORDER.md) · [통신 규격](docs/PROTOCOL.md) · [시험 방법](docs/TESTING.md) · [코딩 도구 안내](AGENTS.md) · [외부 구성요소](THIRD_PARTY.md) · [문제 신고](SECURITY.md)
 
-**LX Device Kit 0.3.1**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.3.2**　[버전 기준과 변경 내역](CHANGELOG.md) · [Apache-2.0](LICENSE)

@@ -4,13 +4,17 @@
 
 **먼저 보드만 연결해 보세요.** 마이크를 달기 전에 폰으로 시험음을 받아 놓으면 나중에 소리가 안 들릴 때 어디부터 확인할지 알 수 있습니다. 프로그램은 처음에 한 번만 설치합니다. 선을 다 연결한 뒤에도 같은 프로그램을 씁니다.
 
-λx는 대화를 녹음하고 AI로 받아쓰기·통역·요약하는 iPhone·Android 앱입니다. 이번 실습에서 녹음을 가져와 들을 때는 키가 필요 없습니다. 나중에 OpenAI를 쓰려면 [직접 API 키를 발급받아 λx에 입력하세요](AI.md).
+λx는 대화를 녹음하면서 AI로 실시간 받아쓰기와 통역을 하고, 녹음이 끝나면 내용을 요약해 주는 앱입니다. 이번 실습에서 녹음을 가져와 들을 때는 키가 필요 없습니다. [폰으로 먼저 녹음해 보기](../README.md#app)도 가능합니다.
 
 **λx 앱 설치**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
 
 Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하세요. 가장 간단한 [브라우저 설치](#browser)부터 보세요. 메뉴 이름은 λx 앱 1.23.0 기준입니다. 앱을 아직 받을 수 없다면 [컴퓨터로 시험음 주고받기](START.md)까지 먼저 해 볼 수 있습니다. 폰에 등록하고 실제 소리를 받아 보는 단계에는 호환 앱이 필요합니다.
 
 **처음에는 1 → 2 → 3까지만 해 보세요.** 10초 소리가 들리면 성공입니다. 내 목소리를 녹음하고 싶을 때 4 → 5로 이어 가세요. 코드를 바꿀 때만 [Windows](#native)나 [Mac·Linux](#unix)로 건너뜁니다.
+
+![빵판에 버튼과 저항을 꽂고 보드와 마이크를 양옆에 연결한 3D 완성도](bench/assembly.jpg)
+
+**완성 모습**　왼쪽의 작은 컴퓨터가 ESP32-S3입니다. 가운데 흰 판은 납땜 없이 선을 꽂는 빵판이고, 오른쪽 동그란 부품이 마이크입니다. 연결을 알아보기 쉽게 실제 20 cm 선보다 짧게 그렸습니다. 이 그림은 조립 예시입니다. 선을 꽂을 때는 USB를 빼고 [4단계의 핀 이름과 구멍 번호](#wiring)를 따라가세요.
 
 <a id="parts"></a>
 ## 1. 부품 고르기
@@ -19,17 +23,27 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 
 ![책상 위에 준비할 일곱 종류의 부품](art/parts-ko.svg)
 
-첫 번째 열을 누르면 알리익스프레스 상품 예시가 열립니다. 한 페이지에서 여러 사양을 함께 판매하기도 합니다. **사진과 선택한 옵션을 모두 확인하세요.** 재고와 배송 지역에 따라 상품이 보이지 않으면 마지막 열에서 같은 부품을 찾을 수 있습니다.
+### 얼마나 들까요?
 
-| 구입할 부품 | 주문할 때 확인할 것 | 대안 |
-| --- | --- | --- |
-| [보드 1장](https://www.aliexpress.com/item/1005003979778978.html) | ESP32-S3-DevKitC-1 **v1.1 N16R8**. 양쪽에 핀이 22개씩 있고 RGB 표시등이 GPIO38에 연결된 것 | [다른 상품](https://www.aliexpress.com/w/wholesale-ESP32-S3-DevKitC-1-N16R8.html) |
-| [마이크 1개](https://www.aliexpress.com/item/1005007889064664.html) | **INMP441 I²S** 모듈. VDD, GND, L/R, SD, SCK, WS 여섯 단자와 납땜된 핀 확인 | [다른 상품](https://www.aliexpress.com/w/wholesale-INMP441-I2S-module.html) |
-| [버튼 1개](https://www.aliexpress.com/item/1005009294660310.html) | 누를 때만 연결되는 2핀 택트 스위치. 다리 간격 약 5 mm, 빵판용 직선형 | [다른 상품](https://www.aliexpress.com/w/wholesale-6x6-2pin-tact-switch.html) |
-| [빵판 1개](https://www.aliexpress.com/item/1005012767719623.html) | 납땜 없이 선을 꽂는 400홀 브레드보드. 열에는 a부터 j까지, 행에는 1부터 30까지 표시된 것 | [다른 상품](https://www.aliexpress.com/w/wholesale-400-point-breadboard.html) |
-| [점퍼선 13개](https://www.aliexpress.com/item/1005006205169394.html) | 한쪽은 구멍, 다른 쪽은 핀인 **암수형 M-F**. 2.54 mm, 길이 10 cm에서 20 cm 사이. 수량은 한 묶음이면 충분 | [다른 상품](https://www.aliexpress.com/w/wholesale-dupont-male-female-20cm.html) |
-| [저항 1개](https://www.aliexpress.com/item/1005005305821597.html) | 다리가 양쪽에 달린 100 kΩ, ¼ W 금속 피막 저항. 선택 항목에서 **100K** 확인 | [다른 상품](https://www.aliexpress.com/w/wholesale-100k-ohm-axial-resistor.html) |
-| [USB 선 1개](https://www.aliexpress.com/item/4000074326222.html) | 기준 보드는 Micro-B. 컴퓨터 쪽 단자도 확인하고 데이터 전송이 되는 선 선택 | [다른 상품](https://www.aliexpress.com/w/wholesale-micro-usb-data-cable.html) |
+- **폰으로 직접 녹음**　추가 부품 0원. OpenAI를 쓰면 API 이용료가 별도입니다.
+- **보드로 시험음 듣기**　보드와 USB 선 22,554원 + 표시 배송비 6,203원 = **28,757원**.
+- **버튼 녹음기 한 대 만들기**　일곱 품목 50,210원 + 표시 배송비 6,203원 = **56,413원**. 보드와 선을 이미 샀다면 나머지 다섯 품목은 **27,656원**입니다.
+
+2026년 12월 27일 AliExpress 한국어 화면에서 아래 옵션을 하나씩 골라 확인했습니다. 신규 회원 전용 할인이 있으면 옆에 표시된 원가를 썼습니다. **가격은 묶음 전체 금액**입니다. 보드 배송비는 4,016원, USB 선은 2,187원이며 나머지 다섯 품목은 무료 배송으로 표시됐습니다. 실제 주소, 묶음 배송, 할인과 세금에 따라 결제액은 달라질 수 있습니다.
+
+상품명을 누르고 **사진 아래 선택한 옵션**을 확인하세요. 같은 페이지에서도 핀이나 선의 종류에 따라 다른 제품이 옵니다. 재고가 없으면 **다른 상품**으로 찾아보세요.
+
+| 부품 | 고를 옵션 | 가격 · 대안 |
+| :---: | --- | :---: |
+| ![보드 1장](https://ae-pic-a1.aliexpress-media.com/kf/U6d4dac3648e64af89147b9e4d278a20bn.png_120x120q75.jpg)<br>[보드 1장](https://www.aliexpress.com/item/1005003979778978.html) | **S3-DevKitC-1-N16R8**. 양쪽 각 22핀. v1.1, RGB 핀 38, 납땜 확인 | **₩21,041**<br>[다른 상품](https://www.aliexpress.com/w/wholesale-ESP32-S3-DevKitC-1-N16R8.html) |
+| ![마이크 1개](https://ae-pic-a1.aliexpress-media.com/kf/S4510c78fa4ab46acb6b421dfbf91f1696.jpg_120x120q75.jpg)<br>[마이크 1개](https://www.aliexpress.com/item/1005010794748755.html) | **Pin Welding**. INMP441. 노란 핀 두 줄이 이미 붙은 사진 선택 | **₩14,270**<br>[다른 상품](https://www.aliexpress.com/w/wholesale-INMP441-I2S-module.html) |
+| ![버튼 50개](https://ae-pic-a1.aliexpress-media.com/kf/S9835a78ed5cc4b27877f45dad3779c074.jpg_120x120q75.jpg)<br>[버튼 50개](https://www.aliexpress.com/item/1005009294660310.html) | **6×6×6 mm · 2핀**. 누를 때만 연결되는 버튼. 다리 간격은 약 5 mm. 1개 사용 | **₩2,905**<br>[다른 상품](https://www.aliexpress.com/w/wholesale-6x6-2pin-tact-switch.html) |
+| ![빵판 1개](https://ae-pic-a1.aliexpress-media.com/kf/S1d3bde077ca34a1d94ef4d00755a7945J.jpg_120x120q75.jpg)<br>[빵판 1개](https://www.aliexpress.com/item/1005012767719623.html) | **400 holes white**. a부터 j까지, 1부터 30까지 적힌 흰 판 | **₩5,453**<br>[다른 상품](https://www.aliexpress.com/w/wholesale-400-point-breadboard.html) |
+| ![점퍼선 40개](https://ae-pic-a1.aliexpress-media.com/kf/S71bbf130435441dfb2fd199c78d92f7ey.jpg_120x120q75.jpg)<br>[점퍼선 40개](https://www.aliexpress.com/item/1005006205169394.html) | **M-F(20CM) 40PCS**. 한쪽은 핀, 반대쪽은 구멍. 13개 사용 | **₩2,086**<br>[다른 상품](https://www.aliexpress.com/w/wholesale-dupont-male-female-20cm.html) |
+| ![저항 100개](https://ae-pic-a1.aliexpress-media.com/kf/S9fbc9264d67e4845beea1cf91a369d8cH.jpg_120x120q75.jpg)<br>[저항 100개](https://www.aliexpress.com/item/1005005305821597.html) | **100K · ¼ W · 1%**. 양쪽에 긴 다리가 있는 금속 피막 저항. 1개 사용 | **₩2,942**<br>[다른 상품](https://www.aliexpress.com/w/wholesale-100k-ohm-axial-resistor.html) |
+| ![Micro-B 선 1개](https://ae-pic-a1.aliexpress-media.com/kf/H4b7651d3546d43b594247bdb7036537aF.jpg_120x120q75.jpg)<br>[Micro-B 선 1개](https://www.aliexpress.com/item/4000092077490.html) | **파란색 · 1미터**. USB-A와 Micro-B를 잇는 데이터 선 | **₩1,513**<br>[다른 상품](https://www.aliexpress.com/w/wholesale-micro-usb-data-cable.html) |
+
+상품 사진은 각 판매 페이지에서 불러옵니다. 내려받는 그림 설명서에는 인터넷 없이도 보이도록 부품별 3D 그림을 넣었습니다.
 
 ![조립한 핀과 납땜이 필요한 빈 구멍 구별하기](art/header-ko.svg)
 
@@ -50,7 +64,7 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 이제부터 컴퓨터에 명령을 입력할 필요가 없습니다. **실습용 보드의 기존 프로그램과 데이터가 사라질 수 있습니다.**
 
 1. **ESP32-S3-DevKitC-1 v1.1 N16R8** 실습 보드인지 확인합니다. 기존 프로그램을 덮어쓰므로 기존 제품과 다른 보드는 빼세요. 배선은 나중에 합니다.
-2. 컴퓨터의 Chrome이나 Edge에서 [USB 설치 화면](https://pkh31337.github.io/lx-device-kit/#ko)을 여세요. 인터넷 없이 사용하려면 [USB 설치 파일](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.1/LX-Device-Kit-USB.html)을 미리 내려받아 같은 브라우저에서 엽니다. 모바일 브라우저에서는 설치할 수 없습니다.
+2. 컴퓨터의 Chrome이나 Edge에서 [USB 설치 화면](https://pkh31337.github.io/lx-device-kit/#ko)을 여세요. 인터넷 없이 사용하려면 [USB 설치 파일](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.2/LX-Device-Kit-USB.html)을 미리 내려받아 같은 브라우저에서 엽니다. 모바일 브라우저에서는 설치할 수 없습니다.
 
 ![윗부분의 안테나와 아래쪽 UART 단자 위치](art/pins-ko.svg)
 
@@ -111,6 +125,10 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 
 빵판을 세로로 놓고 숫자 1을 위로 두세요. 왼쪽 a부터 e까지의 다섯 구멍은 **같은 숫자끼리** 안에서 이어져 있습니다. 예를 들어 a8과 e8에 선을 꽂으면 두 선이 연결됩니다. a8과 a9는 연결되지 않습니다. 가운데 홈을 건너면 같은 숫자라도 별개입니다. 이번에는 왼쪽 다섯 열만 씁니다. 양옆의 긴 빨강·파랑 전원 줄은 비워 두세요.
 
+![위에서 본 점퍼선 13개와 버튼, 마이크의 위치](bench/top.jpg)
+
+**위에서 본 완성 모습**　보드에서 빵판으로 7개, 마이크에서 빵판으로 6개가 갑니다. 선 색은 아래 그림과 맞췄습니다. 실제 선은 색이 달라도 됩니다.
+
 ### 버튼부터 연결하기
 
 ![버튼을 e3과 e5에 꽂고 보드의 6과 G에서 a3과 a5까지 연결](art/button-ko.svg)
@@ -149,6 +167,10 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 **마지막으로 저항을 꽂습니다.** 100 kΩ 저항의 한쪽 다리는 **c10**, 다른 다리는 **c14**에 넣습니다. 방향은 상관없습니다. 마이크가 신호를 보내지 않을 때 SD 선의 전압이 불안정해지지 않도록 합니다. SD와 GND를 점퍼선으로 직접 이어 버리면 소리를 받을 수 없습니다. [마이크 제조사 자료](https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf)의 연결 예도 참고하세요.
 
 ![마이크 안쪽 두 줄 확대. d10과 e10은 GND에 연결되고 c10과 c14 사이에는 저항이 있습니다.](art/detail-ko.svg)
+
+![빵판 확대. 검은 버튼은 e3과 e5, 저항은 c10과 c14에 꽂혀 있음](bench/detail.jpg)
+
+**마지막 확인**　검은 버튼은 e3과 e5, 파란 저항은 c10과 c14입니다. 마이크의 GND와 L/R은 각각 e10과 d10에 꽂아 같은 줄에서 만납니다.
 
 **전원을 넣기 전에** 8번 줄에는 3V3와 VDD만, 10번 줄에는 보드 G와 저항 한쪽, L/R, GND가 있는지 확인합니다. **5V는 비워 둡니다.** 마이크의 L/R은 어느 채널로 보낼지 고정하는 핀이고, WS는 보드에서 오는 신호를 받는 핀입니다. 마이크에 난 작은 소리 구멍을 책상이나 테이프로 막지 마세요.
 
@@ -207,7 +229,7 @@ Windows, Mac 또는 Linux 컴퓨터와 블루투스가 되는 폰을 준비하�
 
 ![Windows에서 확인할 폴더와 빌드 완료 문구, COM 번호](art/native-ko.svg)
 
-**처음 한 번**　[Espressif 공식 설치 안내](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html)에서 Windows 설치 프로그램을 받아 **ESP-IDF 5.5.6**과 **ESP32-S3**를 선택합니다. [소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.1/lx-device-kit-0.3.1.zip)을 풀고 `C:\lx\kit.py`가 보이게 놓으세요. 빈 폴더를 사용하고 공백이 없는 짧은 경로를 권합니다. WSL 2, Ubuntu와 별도 C 컴파일러는 필요 없습니다.
+**처음 한 번**　[Espressif 공식 설치 안내](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html)에서 Windows 설치 프로그램을 받아 **ESP-IDF 5.5.6**과 **ESP32-S3**를 선택합니다. [소스 ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.2/lx-device-kit-0.3.2.zip)을 풀고 `C:\lx\kit.py`가 보이게 놓으세요. 빈 폴더를 사용하고 공백이 없는 짧은 경로를 권합니다. WSL 2, Ubuntu와 별도 C 컴파일러는 필요 없습니다.
 
 **보드 없이 프로그램 만들기**　시작 메뉴의 **ESP-IDF 5.5.6 PowerShell**을 엽니다. 아래 명령을 한 줄씩 실행하세요.
 
@@ -233,7 +255,7 @@ python kit.py monitor --port COM7
 
 **WSL 2를 선택한 경우**　[Ubuntu 준비](START.md#wsl)를 마치고 아래 Ubuntu부터 진행합니다.
 
-GitHub의 **Releases**에서 `lx-device-kit-0.3.1.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
+GitHub의 **Releases**에서 `lx-device-kit-0.3.2.zip`을 받고 압축을 풉니다. 홈 폴더에 `lx-kit`이라는 폴더를 만들고 그 안에 `kit.py`와 `examples`가 바로 보이게 옮기세요. 아래에서 `$HOME`은 내 홈 폴더를 뜻합니다. 경로에는 공백이 없도록 합니다.
 
 터미널은 컴퓨터에 명령을 입력하는 창입니다. 아래 명령은 같은 창에서 위부터 한 줄씩 실행하세요. 오류가 나면 다음 줄로 넘어가기 전에 원인을 확인합니다. 도구가 이미 설치돼 있다면 해당 단계는 건너뛰세요.
 

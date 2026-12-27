@@ -2,9 +2,9 @@
 
 [한국어](AI.md) · [Home](../README.en.md) · [Create an OpenAI key](#openai) · [Set up λx](#phone) · [Troubleshooting](#help)
 
-**λx is an AI voice recorder for iPhone and Android.** Record a meeting, follow a live translation or turn a conversation into a summary and minutes. Try saying “I'll send the quote by Thursday.” Tap that line in the transcript to hear the original words and double-check the date.
+**λx records conversations on iPhone and Android. AI transcribes or interprets speech in real time and can summarize the recording afterward.** Try saying “I'll send the quote by Thursday.” Tap that line in the transcript to hear the original words and double-check the date.
 
-You can start without a board. On first launch, choose **Try without a device** for a demo or **Record on phone** to use your microphone. The screens below show λx 1.23.0.
+Choose **Record on phone** and follow the steps below to try real-time transcription with your own voice. If you need more time to set up a key, **Try without a device** shows sample conversations. These steps use λx 1.23.0.
 
 ## Do I need an API key?
 

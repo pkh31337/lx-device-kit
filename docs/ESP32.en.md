@@ -4,13 +4,17 @@
 
 **Start with just the board.** Transfer a built-in test tone to your phone first. That way, if your own recording is silent later, you know the Bluetooth connection worked. Install the program once. It can play the sample and read the microphone.
 
-λx is an AI voice recorder for iPhone and Android. It can transcribe, translate and summarize a conversation. No key is needed for the first recording and playback. To use OpenAI later, [create your own API key and enter it in λx](AI.en.md).
+λx records conversations on iPhone and Android. AI transcribes or interprets speech in real time and can summarize the recording afterward. To import and play the example you do not need a key. [Try recording on your phone first](../README.en.md#app).
 
 **Get the λx app**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
 
 Use a Windows PC, Mac or Linux computer and a Bluetooth phone. Start with the [browser installer](#browser). Menu names match the λx 1.23.0 app. If the app is unavailable, you can [try a transfer on your computer](START.en.md) while you wait. Pairing and importing your voice require a compatible app.
 
 **Start with steps 1 to 3.** Stop when the ten-second clip plays. Come back to steps 4 and 5 to record your voice. Only jump to [Windows](#native) or [Mac and Linux](#unix) if you want to change the code.
+
+![3D view of the complete recorder with button, resistor, board and microphone](bench/assembly.jpg)
+
+**Finished layout**　The little computer on the left is the ESP32-S3. The white breadboard holds the button and resistor without solder. The round board on the right is the microphone. The model uses shorter leads than the 20 cm set so the connections are easy to see. Unplug USB and follow the [pin names and hole numbers in step 4](#wiring) when wiring.
 
 <a id="parts"></a>
 ## 1. Choose the parts
@@ -19,17 +23,27 @@ Use a Windows PC, Mac or Linux computer and a Bluetooth phone. Start with the [b
 
 ![Seven items for the workbench](art/parts-en.svg)
 
-The links in the first column go to example AliExpress listings. Many sellers offer several different products on one page. **Check the selected option as well as the photograph.** If a listing is unavailable in your region, use the search link in the last column.
+### What will it cost?
 
-| Item | Check before ordering | Alternative |
-| --- | --- | --- |
-| [1 board](https://www.aliexpress.com/item/1005003979778978.html) | ESP32-S3-DevKitC-1 **v1.1 N16R8**, 22 pins per side, addressable RGB LED on GPIO38 | [Search](https://www.aliexpress.com/w/wholesale-ESP32-S3-DevKitC-1-N16R8.html) |
-| [1 microphone](https://www.aliexpress.com/item/1005007889064664.html) | **INMP441 I²S** breakout with soldered headers marked VDD, GND, L/R, SD, SCK and WS | [Search](https://www.aliexpress.com/w/wholesale-INMP441-I2S-module.html) |
-| [1 button](https://www.aliexpress.com/item/1005009294660310.html) | Normally open momentary switch. Two straight legs about 5 mm apart for breadboard use | [Search](https://www.aliexpress.com/w/wholesale-6x6-2pin-tact-switch.html) |
-| [1 breadboard](https://www.aliexpress.com/item/1005012767719623.html) | 400 tie points, columns a to j, rows 1 to 30. Solderless | [Search](https://www.aliexpress.com/w/wholesale-400-point-breadboard.html) |
-| [13 jumpers](https://www.aliexpress.com/item/1005006205169394.html) | **Male to female**, 2.54 mm pitch, 10 to 20 cm. One pack with at least 13 of this type | [Search](https://www.aliexpress.com/w/wholesale-dupont-male-female-20cm.html) |
-| [1 resistor](https://www.aliexpress.com/item/1005005305821597.html) | 100 kΩ, ¼ W, axial metal film. Choose **100K** in the options | [Search](https://www.aliexpress.com/w/wholesale-100k-ohm-axial-resistor.html) |
-| [1 USB cable](https://www.aliexpress.com/item/4000074326222.html) | Micro-B on the reference board. Choose a data cable that fits the computer at the other end | [Search](https://www.aliexpress.com/w/wholesale-micro-usb-data-cable.html) |
+- **Record on your phone**　No additional parts. OpenAI API usage is billed separately.
+- **Play the board's test clip**　Board and USB cable ₩22,554 + shipping ₩6,203 = **₩28,757**.
+- **Build one button recorder**　All seven packs ₩50,210 + shipping ₩6,203 = **₩56,413**. Already bought the board and cable? The other five items cost **₩27,656**.
+
+These are Korean won prices seen on the Korean AliExpress site on 27 December 2026. We selected the options below and used the original price wherever a new customer offer appeared. Each price covers **one entire pack**. Shipping showed ₩4,016 for the board, ₩2,187 for the cable and free shipping for the other five items. Your address, combined shipping, discounts and taxes can change the checkout total.
+
+Open each listing and **check the selected option**. Several versions often share one page. Use **Search** if the item is unavailable.
+
+| Item | Option | Price |
+| :---: | --- | :---: |
+| ![1 board](https://ae-pic-a1.aliexpress-media.com/kf/U6d4dac3648e64af89147b9e4d278a20bn.png_120x120q75.jpg)<br>[1 board](https://www.aliexpress.com/item/1005003979778978.html) | **S3-DevKitC-1-N16R8**. 22 pins per side. Check v1.1, LED on GPIO38 and soldered pins. | **₩21,041**<br>[Search](https://www.aliexpress.com/w/wholesale-ESP32-S3-DevKitC-1-N16R8.html) |
+| ![1 mic](https://ae-pic-a1.aliexpress-media.com/kf/S4510c78fa4ab46acb6b421dfbf91f1696.jpg_120x120q75.jpg)<br>[1 mic](https://www.aliexpress.com/item/1005010794748755.html) | **Pin Welding**. INMP441. Two yellow rows soldered in place. Check all six pin labels below. | **₩14,270**<br>[Search](https://www.aliexpress.com/w/wholesale-INMP441-I2S-module.html) |
+| ![50 but&shy;tons](https://ae-pic-a1.aliexpress-media.com/kf/S9835a78ed5cc4b27877f45dad3779c074.jpg_120x120q75.jpg)<br>[50 but&shy;tons](https://www.aliexpress.com/item/1005009294660310.html) | **6×6×6 mm · 2 pins**. Press to close. Legs about 5 mm apart. Use one. | **₩2,905**<br>[Search](https://www.aliexpress.com/w/wholesale-6x6-2pin-tact-switch.html) |
+| ![1 bread&shy;board](https://ae-pic-a1.aliexpress-media.com/kf/S1d3bde077ca34a1d94ef4d00755a7945J.jpg_120x120q75.jpg)<br>[1 bread&shy;board](https://www.aliexpress.com/item/1005012767719623.html) | **400 holes white**. Columns a to j, rows 1 to 30. | **₩5,453**<br>[Search](https://www.aliexpress.com/w/wholesale-400-point-breadboard.html) |
+| ![40 leads](https://ae-pic-a1.aliexpress-media.com/kf/S71bbf130435441dfb2fd199c78d92f7ey.jpg_120x120q75.jpg)<br>[40 leads](https://www.aliexpress.com/item/1005006205169394.html) | **M-F(20CM) 40PCS**. One pin, one socket. Use 13. | **₩2,086**<br>[Search](https://www.aliexpress.com/w/wholesale-dupont-male-female-20cm.html) |
+| ![100 resis&shy;tors](https://ae-pic-a1.aliexpress-media.com/kf/S9fbc9264d67e4845beea1cf91a369d8cH.jpg_120x120q75.jpg)<br>[100 resis&shy;tors](https://www.aliexpress.com/item/1005005305821597.html) | **100K · ¼ W · 1%** metal film resistor with a lead at each end. Use one. | **₩2,942**<br>[Search](https://www.aliexpress.com/w/wholesale-100k-ohm-axial-resistor.html) |
+| ![1 USB cable](https://ae-pic-a1.aliexpress-media.com/kf/H4b7651d3546d43b594247bdb7036537aF.jpg_120x120q75.jpg)<br>[1 USB cable](https://www.aliexpress.com/item/4000092077490.html) | **Blue · 1 m**. USB-A to Micro-B data cable. Check your computer port. | **₩1,513**<br>[Search](https://www.aliexpress.com/w/wholesale-micro-usb-data-cable.html) |
+
+The photos load from the sellers’ listings. The downloadable guide includes original 3D views of each part so you can see them offline.
 
 ![Compare fitted pins with empty holes before ordering](art/header-en.svg)
 
@@ -50,7 +64,7 @@ The links in the first column go to example AliExpress listings. Many sellers of
 You can follow this path without typing commands. **Installation can replace software and make existing data inaccessible. Use a spare board.**
 
 1. Check the label on a spare **ESP32-S3-DevKitC-1 v1.1 N16R8**. Unplug other boards and products. The installer replaces the program. Leave the microphone disconnected for now.
-2. Open the [USB installer](https://pkh31337.github.io/lx-device-kit/#en) in desktop Chrome or Edge. For offline use, [download the installer](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.1/LX-Device-Kit-USB.html) first and open it in the same browser. Use a computer for this step.
+2. Open the [USB installer](https://pkh31337.github.io/lx-device-kit/#en) in desktop Chrome or Edge. For offline use, [download the installer](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.2/LX-Device-Kit-USB.html) first and open it in the same browser. Use a computer for this step.
 
 ![Locate the antenna and the UART connector](art/pins-en.svg)
 
@@ -111,6 +125,10 @@ Lay the board and microphone next to the breadboard. Slide the **socket end** of
 
 Place row 1 at the top. Each row of five holes on the left, a through e, is connected internally. Putting one wire in a8 and another in e8 joins them together. Holes a8 and a9 are separate. The center gap also breaks the connection. Use only a through e. Leave the long red and blue power rails empty.
 
+![All 13 wires seen from above](bench/top.jpg)
+
+**From above**　Seven jumpers go to the board and six to the microphone. The model follows the colors in the diagrams. Your wires can be different colors.
+
 ### Start with the button
 
 ![Connect e3 and e5 to the button, a3 and a5 to 6 and G](art/button-en.svg)
@@ -149,6 +167,10 @@ J1 and J3 label the left and right headers. J1-4 is the fourth pin from the top 
 **Add the resistor last.** Put one lead of the 100 kΩ resistor in **c10** and the other in **c14**. Either orientation works. This holds the data line low while the mic releases it. A plain jumper here would short SD to ground. See the [microphone manufacturer’s connection example](https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf).
 
 ![Row 10 joins the two ground pins, L/R and a resistor lead. The other resistor lead goes to row 14.](art/detail-en.svg)
+
+![Close-up of the button in e3 and e5 and the resistor in c10 and c14](bench/detail.jpg)
+
+**Final check**　The black button uses e3 and e5. The blue resistor uses c10 and c14. The microphone GND and L/R leads share row 10 at e10 and d10.
 
 **Before restoring power**, row 8 should contain only 3V3 and VDD. Row 10 should contain G from the board, one resistor lead, L/R and GND. **Leave 5V unused.** L/R fixes the mic to the left channel. WS receives timing pulses from the board. Keep the tiny sound port clear of tape and the desk.
 
@@ -207,7 +229,7 @@ If you used the browser above, there is no need to reinstall. A **build** create
 
 ![Find the kit folder, check the build result and identify the new COM port](art/native-en.svg)
 
-**First use**　Follow [Espressif’s Windows installer guide](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html). Choose **ESP-IDF 5.5.6** and **ESP32-S3**. Extract the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.1/lx-device-kit-0.3.1.zip) into a fresh folder so you can see `C:\lx\kit.py`. Keep paths short and free of spaces. You can skip WSL 2, Ubuntu and a host C compiler.
+**First use**　Follow [Espressif’s Windows installer guide](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html). Choose **ESP-IDF 5.5.6** and **ESP32-S3**. Extract the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.2/lx-device-kit-0.3.2.zip) into a fresh folder so you can see `C:\lx\kit.py`. Keep paths short and free of spaces. You can skip WSL 2, Ubuntu and a host C compiler.
 
 **Build without a board**　Open **ESP-IDF 5.5.6 PowerShell** from the Start menu. Run one line at a time.
 
@@ -233,7 +255,7 @@ The first line rebuilds and verifies a fresh image. Only type `INSTALL COM7` wit
 
 **Optional WSL 2 route**　[Set up Ubuntu](START.en.md#wsl) and follow the Ubuntu instructions below.
 
-In **Releases** on GitHub, download `lx-device-kit-0.3.1.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
+In **Releases** on GitHub, download `lx-device-kit-0.3.2.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
 
 Open a terminal, the window for typing commands on your computer. Run the lines in order, in the same window. Stop at any error before continuing. Skip tools you already have.
 

@@ -2,6 +2,10 @@
 
 [한국어 첫 화면](README.md) · [English](#english)
 
+## 0.3.2 · 폰으로 직접 녹음하고 부품값 확인하기
+
+[폰 마이크로 실시간 받아쓰기](README.md#app)를 먼저 해 보세요. [부품 목록](docs/ESP32.md#parts)에 상품 사진과 묶음 가격, 배송비를 넣고 조립 모습을 세 방향에서 그렸습니다. 설치 파일은 그대로입니다.
+
 ## 0.3.1 · 하고 싶은 일부터 고르세요
 
 [다섯 가지 시작 방법](README.md#make) 중 하나를 고르세요. 처음 여는 앱, 컴퓨터와 폰, USB 설치 화면, 버튼과 마이크를 연결하는 순서에 그림을 더했습니다. 개발자용 명령은 각 실습 뒤에 있습니다. 설치 화면과 예제 프로그램은 0.3.0 그대로입니다. 이미 쓰고 있다면 다시 설치할 필요가 없습니다.
@@ -48,6 +52,10 @@
 C 기기, Dart 앱과 독립 Python 예제에서 파일을 읽습니다. 기기가 지원하고 양쪽에서 승인한 범위 안에서 실시간 음성, 상태, 설정, 편집 결과, 사본, Wi-Fi와 서명 업데이트를 추가할 수 있습니다. 소스와 실습 자료, 합성 시험음만 배포합니다. 기존 제품의 설치 파일이나 등록 정보는 포함하지 않습니다.
 
 <a id="english"></a>
+## 0.3.2 · Try live transcription and price the parts
+
+[Start with your phone microphone](README.en.md#app). Check the [photos, pack prices and shipping](docs/ESP32.en.md#parts) and compare three 3D views as you wire the board. The installer is unchanged.
+
 ## 0.3.1 · Pick a goal
 
 Choose [one of five starting points](README.en.md#make). Follow the new pictures from the app tour through computer pairing, USB setup and wiring. Developer commands come after the walkthrough. The installer and example programs remain at 0.3.0. Existing users can keep their installations.

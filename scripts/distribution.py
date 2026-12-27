@@ -16,9 +16,26 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.3.1'
+VERSION = '0.3.2'
 # Only these reviewed demo captures may enter a release.
 SCREENSHOTS = {
+    # Phone recording walkthrough and original assembly renderings.
+    "docs/bench/assembly.jpg": "f3144a9052e4dcf4924f7c695911e3325ad0a73efbee1d307b66177c0f446051",
+    "docs/bench/board.jpg": "dc13fdc4962b40f6da9668a3bd7a44c008a438e26ef7bdba7e61de286ce86e42",
+    "docs/bench/bread.jpg": "485f019042d6c46ff4c378fd91fcd5bb99f4f4e15ab15248485394dccbe1c0d5",
+    "docs/bench/detail.jpg": "658d449ea7fa77963c496972305579836a30f24d967ee832b9bfa8e4a95dda2b",
+    "docs/bench/jumper.jpg": "9b5c4327131fc2428c7492027b660855f210b17f8291c57988d85d50d57f531a",
+    "docs/bench/mic.jpg": "4e33b9ca5a892aebdc18dcff3ca511f2d2b5e7d3c2517de959e58b0f3eabf203",
+    "docs/bench/ohm.jpg": "d54dfd215e79836470aca0472898acc8c264e0a813e0b14e2caa0b6e12ddecea",
+    "docs/bench/press.jpg": "150f89a1c14eec0740ebf6aae1c210705edf64d7ac6a603fd4eaf6dec8293bfc",
+    "docs/bench/top.jpg": "c92501a6759da1e9563cfb13cb51482766c9844af4a279f1cbaee210c4641ec7",
+    "docs/bench/usb.jpg": "2d1ffc8da7e4ae30963de05f55fffef3b33a05e72c3ad7c30fd3f2da5bb714e0",
+    "docs/screens/phone-mic-en.png": "6afe75b817fdd6f7bb2577959a559ba9574e1b908a78eb9669cb6db4ecad1b3b",
+    "docs/screens/phone-mic-ko.png": "2fc085fc2d6f4f38704dc8f518c89fb5e180e48423ad5f227f4e9ad016b10752",
+    "docs/screens/phone-ready-en.png": "031b55ad3f518cfea2045a4be1b8351e8e203669115a70b47bd790b4227f7c5f",
+    "docs/screens/phone-ready-ko.png": "6648c0cedcd2a7205908d37f8544e40583eba3d238bc338f7ea8289ef896dae8",
+    "docs/screens/phone-start-en.png": "c6203d9cf93a8cf43409ad1b2fba5672fc63014c368c1890d615859498b03f68",
+    "docs/screens/phone-start-ko.png": "189e644a58855811c16f616110ee4c8eb271b86a8624c2729d0153813d6f335b",
     # Public installer with simulated console, and app tour fixtures.
     "docs/screens/choose-en.png": "f2408941ef58708b67a50c5bad7519c0bb22adfa6d06e7f6203d2f0ed8dd4b14",
     "docs/screens/choose-ko.png": "f64ad742ede14574200c0bf87c5b82c943751160936ea988b81b3f5a473f63fa",
@@ -144,6 +161,19 @@ def get_file(root, name):
     return data
 
 
+# The seven external thumbnails belong to the sellers. The offline reader
+# uses our own local renderings and never downloads shop content.
+SHOP_PHOTOS = {
+    "https://ae-pic-a1.aliexpress-media.com/kf/U6d4dac3648e64af89147b9e4d278a20bn.png_120x120q75.jpg": "docs/bench/board.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/S4510c78fa4ab46acb6b421dfbf91f1696.jpg_120x120q75.jpg": "docs/bench/mic.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/S9835a78ed5cc4b27877f45dad3779c074.jpg_120x120q75.jpg": "docs/bench/press.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/S1d3bde077ca34a1d94ef4d00755a7945J.jpg_120x120q75.jpg": "docs/bench/bread.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/S71bbf130435441dfb2fd199c78d92f7ey.jpg_120x120q75.jpg": "docs/bench/jumper.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/S9fbc9264d67e4845beea1cf91a369d8cH.jpg_120x120q75.jpg": "docs/bench/ohm.jpg",
+    "https://ae-pic-a1.aliexpress-media.com/kf/H4b7651d3546d43b594247bdb7036537aF.jpg_120x120q75.jpg": "docs/bench/usb.jpg"
+}
+
+
 def check_links(files):
     """Check the simple inline links and explicit anchors used by the offline guides."""
     for name, data in files.items():
@@ -159,7 +189,11 @@ def check_links(files):
         for image, ref in re.findall(r'(!?)\[[^\]\n]*\]\(([^)\n]+)\)', data.decode()):
             error = 'Check link in ' + name + ': ' + ref
             if ref.startswith('https://'):
-                require(not image and '@' not in ref.split('/')[2], error)
+                if image:
+                    require(name in ('docs/ESP32.md', 'docs/ESP32.en.md') and
+                            ref in SHOP_PHOTOS and SHOP_PHOTOS[ref] in files, error)
+                else:
+                    require('@' not in ref.split('/')[2], error)
                 continue
             path, _, fragment = ref.partition('#')
             require(not path.startswith('/') and ':' not in path and '\\' not in path, error)

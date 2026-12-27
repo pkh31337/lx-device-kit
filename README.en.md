@@ -2,7 +2,7 @@
 
 [한국어](README.md) · [Choose a goal](#make) · [Downloads](#downloads) · [Help](docs/ESP32.en.md#help)
 
-**λx is an AI recording app for iPhone and Android.** Try transcription, summaries and live interpretation with just your phone. Use this kit when you want to connect a recorder of your own.
+**λx records conversations on iPhone and Android. AI transcribes or interprets speech in real time and can summarize the recording afterward.** Start with your phone. Use this kit to connect a recorder you build.
 
 **Get the λx app**　[**Google Play**](https://play.google.com/store/apps/details?id=com.commonsourcelab.lambdax)　·　[**App Store**](https://apps.apple.com/app/id6842183382)
 
@@ -10,14 +10,14 @@
 ## What would you like to do?
 
 | I want to… | What I need |
-| --- | --- |
-| [Try the λx app](#app) | A smartphone |
-| [Test the connection before buying parts](#computer) | A [Windows PC](docs/START.en.md#pc) or [Mac](docs/START.en.md#mac) and a phone |
-| [Build a recorder](#board) | An ESP32-S3, a USB data cable and a [computer for setup](docs/ESP32.en.md#browser) |
-| [Record my voice](#voice) | The board plus a [microphone, a button and wiring supplies](docs/ESP32.en.md#parts) |
-| [Write my own firmware](#develop) | A development setup on [Windows](docs/ESP32.en.md#native), [Mac or Linux](docs/ESP32.en.md#unix) |
+| :---: | --- |
+| ![](docs/icons/app.svg)<br>[Record on my phone and try AI](#app) | A smartphone |
+| ![](docs/icons/computer.svg)<br>[Test the connection before buying parts](#computer) | A [Windows PC](docs/START.en.md#pc) or [Mac](docs/START.en.md#mac) and a phone |
+| ![](docs/icons/board.svg)<br>[Build a recorder](#board) | An ESP32-S3, a USB data cable and a [computer for setup](docs/ESP32.en.md#browser) |
+| ![](docs/icons/voice.svg)<br>[Record my voice with the board](#voice) | The board plus a [microphone, a button and wiring supplies](docs/ESP32.en.md#parts) |
+| ![](docs/icons/develop.svg)<br>[Write my own firmware](#develop) | A development setup on [Windows](docs/ESP32.en.md#native), [Mac or Linux](docs/ESP32.en.md#unix) |
 
-**Pick just one row.** The demo and test clip work without an API key. [Listen to the sample first](docs/START.en.md#windows)
+**Pick just one row.** Start with the first row to try live transcription. Recording and playback need no key. [Listen to the sample first](docs/START.en.md#windows)
 
 <a id="agent"></a>
 <details>
@@ -30,9 +30,9 @@ Help me build a push-button recorder with an ESP32-S3-DevKitC-1 v1.1 N16R8
 and an INMP441. I want to hear three seconds of my voice in λx.
 Run the computer steps now, even if I have no board. Guide me one step at a time.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.1/AGENTS.md#english
-https://github.com/pkh31337/lx-device-kit/blob/v0.3.1/docs/ESP32.en.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.3.1
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.2/AGENTS.md#english
+https://github.com/pkh31337/lx-device-kit/blob/v0.3.2/docs/ESP32.en.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.3.2
 
 On Windows read docs/ESP32.en.md#native. Skip WSL 2 and Ubuntu.
 After step 1, use ESP-IDF 5.5.6 PowerShell to run python kit.py sample and
@@ -42,7 +42,7 @@ If I only want to pair a computer, skip building and use docs/START.en.md
 #pc for Windows or #mac for Mac. For a phone alone, show README.en.md#app and stop.
 Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
-1. Clone only tag v0.3.1 from the public repo at the last link into a new
+1. Clone only tag v0.3.2 from the public repo at the last link into a new
    lx-kit folder. Use another fresh workspace if it exists. Verify the tag
    and commit. Read the first two files locally. Use the included INMP441 example.
 2. Check my OS and tools. Save the path to Python 3.11+ for the kit before
@@ -75,10 +75,36 @@ Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
 <a id="downloads"></a>
 
-[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.1/lx-device-kit-0.3.1.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.1/LX-Device-Kit-Guide.html)
+[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.2/lx-device-kit-0.3.2.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.3.2/LX-Device-Kit-Guide.html)
 
 <a id="app"></a>
-## 1. Try a recorder on your phone
+## 1. Record on your phone and follow the live transcript
+
+**All you need is a phone and λx.** You can skip device registration. Get everyone's consent before recording.
+
+1. Tap **Record on phone** at the bottom of the welcome screen. Already using λx? Open **Live**.
+2. Tap **Set up AI → Enter OpenAI key** and [create and save your own API key](docs/AI.en.md#openai). You can also start in **Settings → AI services**. OpenAI processes the audio or text you send. API usage is billed separately from ChatGPT. Supported phones can [run models locally](docs/AI.en.md#phone).
+3. In **Live**, select **Transcribe**, then **Record on phone**. Tap **Continue** and allow microphone access. Say “Let's meet Friday at three” and watch the words appear.
+4. Tap the red stop button. Open the new item in **Recordings** and tap a sentence in **Transcript** to hear it again. Check **Summary** too. To try live interpretation, choose **Interpret** before your next recording.
+
+These screens show the app before AI setup. You can already record and listen without a key.
+
+<table>
+<thead><tr>
+  <th width="33.33%" align="center">① Phone</th>
+  <th width="33.33%" align="center">② Set up AI</th>
+  <th width="33.33%" align="center">③ Allow mic</th>
+</tr></thead>
+<tbody><tr>
+  <td><img src="docs/screens/phone-start-en.png" alt="Record on phone at the bottom of the welcome screen" width="100%"></td>
+  <td><img src="docs/screens/phone-ready-en.png" alt="Set up AI and Record on phone in Live" width="100%"></td>
+  <td><img src="docs/screens/phone-mic-en.png" alt="Continue to use the phone microphone" width="100%"></td>
+</tr></tbody>
+</table>
+
+### If key setup is difficult, try the guided demo
+
+The virtual recorder plays a prepared conversation. It does not record your voice.
 
 1. Open λx and follow the welcome screens. Tap **Try without a device**.
 2. In **Live**, turn on the **Virtual device switch**. A sample conversation appears even if you stay silent.
@@ -113,6 +139,10 @@ Once the clip plays in **Recordings**, you're done. [Try your own voice on Windo
 
 <a id="board"></a>
 ## 3. Hear your first sound from the board
+
+![3D assembly with the ESP32-S3 on the left, breadboard in the middle and microphone on the right](docs/bench/assembly.jpg)
+
+**Here is the finished layout.** The button and resistor sit on the breadboard. Check the [parts, photos and prices](docs/ESP32.en.md#parts) before ordering. A complete set in our Korean example costs **₩56,413** including shipping.
 
 A **board** is the tiny computer inside your recorder. Start with the board and a USB data cable. You can attach the microphone later.
 
@@ -205,4 +235,4 @@ These screens use demo conversations. Live interpretation needs the phone microp
 
 [Port to your board](docs/PORTING.en.md) · [Audio capture](docs/CAPTURE.md) · [Protocol](docs/PROTOCOL.en.md) · [Tests](docs/TESTING.en.md) · [Coding assistants](AGENTS.md#english) · [Dependencies](THIRD_PARTY.md) · [Report an issue](SECURITY.md)
 
-**LX Device Kit 0.3.1**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.3.2**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)
