@@ -7,7 +7,8 @@ import hashlib
 import hmac
 import time
 
-from lxwire import Session, decode, encode, label
+from lxwire import decode, encode, label, validate_view, validate_row
+from tone import Session
 from tlsio import Channel
 
 
@@ -18,7 +19,7 @@ def pins(board, phone):
     print('PHONE  '+show(phone), flush=True)
 
 
-async def serve(identity, stream, name, deadline, show, approve, fragment=20):
+async def serve(identity, stream, name, deadline, show, approve, fragment=20, *, recorder=False):
     if not identity.server:
         raise ValueError('need server identity')
     first = identity.pinned() is None
@@ -32,7 +33,7 @@ async def serve(identity, stream, name, deadline, show, approve, fragment=20):
                 show(identity.digest, tls.peer)
             # The app sends OPEN only after its owner compares the fingerprints.
             request = await tls.receive()
-            if request != b'\x83\x01\x01\x00':
+            if request != b'\x83\x02\x01\x00':
                 raise ValueError('expected OPEN')
             if first:
                 if not await asyncio.wait_for(approve(), 50):
@@ -43,7 +44,7 @@ async def serve(identity, stream, name, deadline, show, approve, fragment=20):
             return request
         lifetime = deadline - time.monotonic() if first else 90
         body = await asyncio.wait_for(start(), lifetime)
-        provider = Session(label(name), lambda: identity.forget(tls.peer))
+        provider = Session(label(name), lambda: identity.forget(tls.peer), caps=5 if recorder else 1)
         while True:
             if identity.pinned() != tls.peer:
                 raise PermissionError('grant ended')
@@ -64,36 +65,42 @@ class Reader:
 
     async def ask(self, op, *args):
         self.seq += 1
-        request = [1, self.seq, op]
+        request = [2, self.seq, op]
         await self.tls.send(encode([*request, *args]))
         response = decode(await self.tls.receive())
         if len(response) < 4 or response[:3] != request or type(response[3]) is not int:
             raise ValueError('reply mismatch')
         if response[3]:
             raise ValueError('device status %d' % response[3])
-        if len(response) != 4 + (4, 6, 2, 0, 2, 3, 0, 0)[op]:
+        if len(response) != 4 + (10, 1, 2, 0, 4, 3, 0, 0, 4, 4)[op]:
             raise ValueError('unexpected fields')
         return response[4:]
 
     async def open(self):
-        name, caps, size, count = await self.ask(0)
-        self.name = label(name)
-        if caps not in (1, 3) or not 1 <= count <= 32 or not 1 <= size <= 2048:
-            raise ValueError('file read not supported')
-        self.limit = size
+        profile = validate_view(await self.ask(0))
+        self.name, caps, _, self.grants, self.limit, count, _, self.generation, self.maximum, _ = profile
+        if caps not in (1, 3, 5) or count != 1 or not self.grants & 1:
+            raise ValueError('expected the single-file lab example')
 
     async def sample(self, expected, progress=None):
-        record, revision, length, digest, title, fmt = await self.ask(1, 0)
+        gen, pos, after, rows = await self.ask(8, self.generation, 0, 1)
+        if (gen, pos, after) != (self.generation, 0, 1) or type(rows) is not list or len(rows) != 1:
+            raise ValueError('wrong page')
+        item = validate_row(rows[0], self.maximum, self.grants)
+        (selected,) = await self.ask(1, self.generation, 0)
+        if selected != item or item[1] != 0:
+            raise ValueError('different track')
+        record, track, revision, length, digest, title, fmt = item[:7]
         try:
             label(title)
             if (type(record) is not bytes or len(record) != 16 or
-                    not 1 <= revision <= 0xffffffff or length != len(expected)
+                    revision < 1 or length != len(expected)
                     or fmt != 1 or digest != hashlib.sha256(expected).digest()):
                 raise ValueError('only the bundled synthetic file is accepted')
             result = bytearray()
             while len(result) < length:
                 start = len(result)
-                at, part = await self.ask(2, record, revision, start, self.limit)
+                at, part = await self.ask(2, record, track, revision, start, self.limit)
                 if (at != start or type(part) is not bytes or
                         len(part) != min(length-start, self.limit)):
                     raise ValueError('chunk')

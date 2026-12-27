@@ -12,8 +12,11 @@ from dbus_next.service import ServiceInterface
 from OpenSSL import SSL
 
 import bluez
+from apple_pipe import Pipe
+from session import serve
 import reader
-from lxwire import BOOT, RX, TX, SERVICE, SAMPLE
+from lxwire import BOOT, RX, TX, SERVICE
+from tone import SAMPLE
 from tlsio import Identity
 
 
@@ -59,6 +62,24 @@ class SimulatedGatt:
         invoke(self.rx,'WriteValue',bytes(data),self.options)
 
 
+class FragmentTests(unittest.IsolatedAsyncioTestCase):
+    def test_att_and_device_ceiling(self):
+        boot=bytes.fromhex('4c5802000200')
+        for mtu, expected in ((23,20),(120,117),(247,244),(512,509),(517,512)):
+            self.assertEqual(reader.fragment(boot,mtu),expected)
+        self.assertEqual(reader.fragment(boot[:4]+b'\x00\x14',517),20)
+        for bad,mtu in [(boot,22),(boot,None),(boot[:5],23),(boot[:4]+b'\0\x13',23),
+                        (boot[:4]+b'\x02\x01',23),(b'LX\x01'+boot[3:],23)]:
+            with self.assertRaises(ValueError):
+                reader.fragment(bad,mtu)
+
+    async def test_bad_write_does_not_reach_transport(self):
+        link=reader.Link()
+        for n in [0,21]:
+            with self.assertRaises(ValueError):
+                await link.send(bytes(n))
+
+
 class Connections(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         tmp=tempfile.TemporaryDirectory()
@@ -98,6 +119,37 @@ class Connections(unittest.IsolatedAsyncioTestCase):
             if approve_app and approve_device and isinstance(result[0],Exception) and not isinstance(
                     result[0],(SSL.ZeroReturnError,ConnectionError)):
                 raise result[0]
+
+    async def test_recording_profile_over_queued_indications(self):
+        for mtu, first, remove in [(23, True, False), (185, False, False), (517, False, True)]:
+            link = reader.Link()
+            pipe = Pipe(lambda data: (link.value(None, data), True)[1])
+            link.fragment = reader.fragment(pipe.bootstrap('peer'), mtu)
+            self.assertTrue(pipe.subscribe('peer', mtu - 3))
+            central = SimpleNamespace(fragment=link.fragment, receive=link.receive)
+            async def write(data):
+                pipe.accept('peer', data)
+            central.send = write
+            async def consent(*args):
+                return True
+            job = asyncio.create_task(serve(self.board, pipe, 'Lab 9', time.monotonic() + 30,
+                lambda *_: None, consent, pipe.limit, recorder=True))
+            job.add_done_callback(lambda _: link.stop())
+            try:
+                answer = await asyncio.wait_for(reader.read(self.phone, central, consent,
+                    enroll=first, revoke=remove), 12)
+                if not remove:
+                    self.assertEqual(answer[0], 'Lab 9')
+                    self.assertEqual(self.phone.pinned(), self.board.digest)
+                    self.assertEqual(self.board.pinned(), self.phone.digest)
+            finally:
+                pipe.stop()
+                results = await asyncio.gather(job, return_exceptions=True)
+                if isinstance(results[0], Exception) and not isinstance(
+                        results[0], (SSL.ZeroReturnError, ConnectionError)):
+                    raise results[0]
+        self.assertIsNone(self.phone.pinned())
+        self.assertIsNone(self.board.pinned())
 
     async def test_one_file_reconnect_revoke(self):
         await self.session(True)

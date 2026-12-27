@@ -36,32 +36,61 @@ final class LxSample implements LxChannel {
     final q = decodeRequest(body, expectedSequence: _next);
     ++_next;
     Uint8List answer(int code, [List<Object> args = const []]) =>
-        encodeBody([1, q[1], q[2], code, ...args]);
+        encodeBody([LxWire.version, q[1], q[2], code, ...args]);
+    final medium = _hash.sublist(16);
+    final snapshot = <Object>[1, medium, 1, _bytes.length];
+    final row = <Object>[
+      _hash.sublist(0, 16),
+      0,
+      1,
+      _bytes.length,
+      _hash,
+      'Sample 01',
+      1,
+      medium,
+      0,
+      0,
+      500,
+      0
+    ];
     if (q[2] == 0 && !_opened) {
       _opened = true;
-      return answer(0, ['LX Sample', 1, 2048, 1]);
+      return answer(0, ['LX Sample', 1, 0, 1, LxWire.maxRead, ...snapshot, 0]);
     }
-    if (q[2] == 0) return answer(6);
-    if (q[2] == 1 && q.length == 4) {
-      if (q[3] != 0) return answer(5);
+    if (q[2] == 0 || !_opened) return answer(2);
+    if (q[2] == 1 || q[2] == 8) {
+      _selected = false;
+      if (q[3] != 1) return answer(4);
+      final pos = q[4] as int;
+      if (q[2] == 8) {
+        if (pos > 1 || (q[5] as int) < 1 || (q[5] as int) > LxWire.maxPage)
+          return answer(5);
+        return answer(0, [
+          1,
+          pos,
+          1,
+          <Object>[if (pos == 0) row]
+        ]);
+      }
+      if (pos != 0) return answer(5);
       _selected = true;
-      return answer(
-          0, [_hash.sublist(0, 16), 1, _bytes.length, _hash, 'Sample 01', 1]);
+      return answer(0, [row]);
     }
-    if (q[2] == 2 && q.length == 7) {
+    if (q[2] == 2) {
       final id = q[3] as Uint8List;
-      if (!_selected || q[4] != 1 || id.length != 16) return answer(4);
+      if (!_selected || q[4] != 0 || q[5] != 1 || id.length != 16)
+        return answer(4);
       for (var i = 0; i < 16; i++) {
         if (id[i] != _hash[i]) return answer(4);
       }
-      final at = q[5] as int, n = q[6] as int;
-      if (at >= _bytes.length || n < 1 || n > 2048) return answer(5);
+      final at = q[6] as int, n = q[7] as int;
+      if (at >= _bytes.length || n < 1 || n > LxWire.maxRead) return answer(5);
       return answer(
           0, [at, _bytes.sublist(at, (at + n).clamp(0, _bytes.length))]);
     }
-    if (q[2] == 3) {
+    if (q[2] == 3 || q[2] == 9 || q[2] == 19) {
       _selected = false;
-      return answer(0);
+      return answer(0, q[2] == 9 ? snapshot : []);
     }
     return answer(1);
   }

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="352" viewBox="0 0 1080 352" role="img" aria-labelledby="title description">
+<title id="title">Who does what?</title><desc id="description">The device and phone use BLE. Local Wi-Fi is optional for bulk data.</desc>
+<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#0D1A30"/><stop offset="1" stop-color="#1B3447"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
+<rect x="0" y="0" width="1080" height="352" rx="28" fill="url(#night)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1080" height="352" rx="28" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<rect x="34" y="34" width="318" height="284" rx="20" fill="#12233A" stroke="#41627B" stroke-width="1"/>
+<text x="58" y="84" font-weight="600" font-size="32" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">Device</text>
+<text x="58" y="119" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="start">C11   /   Python</text>
+<circle cx="65" cy="174" r="4" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<text x="80" y="181" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">Button and mic</text>
+<circle cx="65" cy="221" r="4" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<text x="80" y="228" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">Originals and copies</text>
+<circle cx="65" cy="268" r="4" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<text x="80" y="275" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">Enforce each grant</text>
+<rect x="728" y="34" width="318" height="284" rx="20" fill="#12233A" stroke="#41627B" stroke-width="1"/>
+<text x="752" y="84" font-weight="600" font-size="32" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">Phone</text>
+<text x="752" y="119" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#91BBFF" text-anchor="start">Dart</text>
+<circle cx="759" cy="174" r="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<text x="774" y="181" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">Choose the device</text>
+<circle cx="759" cy="221" r="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<text x="774" y="228" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">Check the download</text>
+<circle cx="759" cy="268" r="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<text x="774" y="275" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">Play and edit</text>
+<text x="540" y="98" font-weight="600" font-size="24" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="middle">BLE  /  TLS 1.3</text>
+<path d="M378 128h324m-10 -9l10 9 -10 9" stroke="#62E4BE" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M389 138l-11 -10 11 -10" stroke="#62E4BE" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="540" y="176" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="middle">Pair, list, read</text>
+<text x="540" y="235" font-weight="600" font-size="18" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="middle">Optional</text>
+<rect x="390" y="255" width="300" height="46" rx="20" fill="#203F5C" stroke="none" stroke-width="1"/>
+<text x="540" y="286" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#91BBFF" text-anchor="middle">One file over Wi-Fi</text>
+</svg>

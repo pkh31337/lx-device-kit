@@ -15,7 +15,9 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from OpenSSL import SSL
 
-from lxwire import MAX
+from lxwire import LIMITS
+
+MAX = LIMITS['message']
 
 
 def fingerprint(cert):
@@ -186,7 +188,7 @@ class Channel:
             except SSL.WantReadError:
                 await self._flush()
                 part = await self.io.receive()
-                if not part or len(part) > 512 or self.conn.bio_write(part) != len(part):
+                if not part or len(part) > LIMITS['fragment'] or self.conn.bio_write(part) != len(part):
                     raise ConnectionError('fragment')
             except SSL.WantWriteError:
                 await self._flush()

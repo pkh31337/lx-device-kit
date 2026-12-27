@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="368" viewBox="0 0 1080 368" role="img" aria-labelledby="title description">
+<title id="title">Try it with a Mac</title><desc id="description">Match the device and phone fingerprints on the Mac and phone.</desc>
+<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#0D1A30"/><stop offset="1" stop-color="#1B3447"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
+<rect x="0" y="0" width="1080" height="368" rx="28" fill="url(#night)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1080" height="368" rx="28" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<rect x="62" y="45" width="542" height="260" rx="19" fill="#060F1B" stroke="#B8CDDA" stroke-width="6"/>
+<rect x="26" y="308" width="613" height="16" rx="8" fill="#7E97AE" stroke="none" stroke-width="1"/>
+<rect x="254" y="309" width="155" height="7" rx="4" fill="#4C657E" stroke="none" stroke-width="1"/>
+<text x="94" y="92" font-weight="500" font-size="22" font-family="IBM Plex Mono,Menlo,monospace" fill="#C6D6E8" text-anchor="start">macos.py   --recorder   --pair</text>
+<text x="96" y="154" font-weight="600" font-size="21" font-family="IBM Plex Mono,Menlo,monospace" fill="#91BBFF" text-anchor="start">DEVICE</text>
+<rect x="200" y="137" width="60" height="15" rx="5" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="272" y="137" width="60" height="15" rx="5" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="344" y="137" width="60" height="15" rx="5" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="416" y="137" width="60" height="15" rx="5" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<text x="510" y="154" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#91BBFF" text-anchor="start">× 64</text>
+<path d="M606 145H772" stroke="#91BBFF" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="688" cy="145" r="16" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<text x="688" y="151" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">=</text>
+<text x="96" y="206" font-weight="600" font-size="21" font-family="IBM Plex Mono,Menlo,monospace" fill="#62E4BE" text-anchor="start">PHONE</text>
+<rect x="200" y="189" width="60" height="15" rx="5" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<rect x="272" y="189" width="60" height="15" rx="5" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<rect x="344" y="189" width="60" height="15" rx="5" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<rect x="416" y="189" width="60" height="15" rx="5" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<text x="510" y="206" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="start">× 64</text>
+<path d="M606 197H772" stroke="#62E4BE" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="688" cy="197" r="16" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<text x="688" y="203" font-weight="600" font-size="22" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">=</text>
+<text x="95" y="267" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">Type YES only if both match</text>
+<rect x="774" y="20" width="250" height="328" rx="29" fill="#071220" stroke="#B6CBD9" stroke-width="3"/>
+<rect x="864" y="34" width="72" height="6" rx="3" fill="#31455D" stroke="none" stroke-width="1"/>
+<text x="899" y="88" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="middle">Compare IDs</text>
+<rect x="793" y="136" width="46" height="15" rx="5" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="848" y="136" width="46" height="15" rx="5" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="903" y="136" width="46" height="15" rx="5" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="958" y="136" width="46" height="15" rx="5" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="793" y="188" width="46" height="15" rx="5" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<rect x="848" y="188" width="46" height="15" rx="5" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<rect x="903" y="188" width="46" height="15" rx="5" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<rect x="958" y="188" width="46" height="15" rx="5" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<rect x="807" y="263" width="183" height="45" rx="22" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<text x="898" y="293" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">Both match</text>
+</svg>

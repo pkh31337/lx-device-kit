@@ -1,284 +1,207 @@
 // SPDX-License-Identifier: Apache-2.0
-// USB-UART is the trusted local console on this development board. No network
-// command opens pairing, starts capture or approves a media request.
-#include "sdkconfig.h"
+// One trusted local console. The radio supplies authentication to the source.
 #include "starter.h"
 #include "kit_runtime.h"
-#ifdef LX_CUSTOM_PROVIDER
-#include "factory.h"
-lx_source lx_file_source(const char *name);
-#if !CONFIG_LX_FILES || CONFIG_LX_PDM || CONFIG_LX_LIVE
-#error "The custom file example requires the base or button profile."
-#endif
-#else
-#define LX_FACTORY_NAME CONFIG_LX_DEMO_NAME
-#endif
-#include <stdio.h>
+#include "nvs_flash.h"
+#include "esp_timer.h"
+#include <stdatomic.h>
 #include <string.h>
+#include <stdio.h>
+#include "lx_console.h"
 #include <stdlib.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "freertos/semphr.h"
-#include "driver/uart.h"
-#include "esp_timer.h"
-#include "bootloader_random.h"
-#include "nvs_flash.h"
-#include "nvs.h"
-#include "mbedtls/sha256.h"
-
-#if !CONFIG_LX_FILES && !CONFIG_LX_LIVE
-#error "Select a file or live example"
+#ifdef LX_CUSTOM_PROVIDER
+#include "factory.h"
+extern lx_source lx_file_source(const char *);
+#else
+static lx_tone tone;
 #endif
 
-static lx_identity board;
-static uint8_t device_pin[32], grant[32];
-static nvs_handle_t prefs;
-static SemaphoreHandle_t lock;
-static uint64_t window;
-static bool registered, allowed, denied, sampling;
-static enum {NONE,ENROLL,PLAY} pending;
-static char label[LX_NAME_BYTES+1]=LX_FACTORY_NAME;
-static void enter(void) { xSemaphoreTake(lock,portMAX_DELAY); }
-static void leave(void) { xSemaphoreGive(lock); }
+static lx_source src;
+static bool running,shown;
+static lx_panel_state seen;
+static atomic_uint live_until;
+static bool failed;
+
 uint64_t kit_millis(void) { return (uint64_t)esp_timer_get_time()/1000; }
 void wait_ms(unsigned ms) { vTaskDelay(pdMS_TO_TICKS(ms)+1); }
 
-static void show(const char *who,const uint8_t *pin) {
-    char hex[65];
-    for(unsigned i=0;i<32;i++) snprintf(hex+2*i,3,"%02x",pin[i]);
-    printf("LX %s %s\n",who,hex);
-}
-static void init_identity(void) {
-    // Never auto-erase an unrecognized store. Never replace an unreadable key.
-    ESP_ERROR_CHECK(nvs_flash_init());
-    ESP_ERROR_CHECK(nvs_open("lx_starter",NVS_READWRITE,&prefs));
-    size_t n=sizeof(grant);
-    esp_err_t err=nvs_get_blob(prefs,"client",grant,&n);
-    if(err!=ESP_ERR_NVS_NOT_FOUND) {
-        ESP_ERROR_CHECK(err);
-        if(n!=sizeof(grant)) abort();
-        registered=true;
-    }
-    n=sizeof(board);
-    err=nvs_get_blob(prefs,"leaf",&board,&n);
-    if(err==ESP_ERR_NVS_NOT_FOUND && !registered) {
-        if(lx_make_identity(&board)) abort();
-        ESP_ERROR_CHECK(nvs_set_blob(prefs,"leaf",&board,sizeof(board)));
-        ESP_ERROR_CHECK(nvs_commit(prefs));
-    } else {
-        ESP_ERROR_CHECK(err);
-        if(n!=sizeof(board) || !board.cert_size || board.cert_size>sizeof(board.cert)) abort();
-    }
-    if(mbedtls_sha256(board.cert,board.cert_size,device_pin,0)) abort();
-    n=sizeof(label);
-    err=nvs_get_str(prefs,"label",label,&n);
-    if(err!=ESP_ERR_NVS_NOT_FOUND) ESP_ERROR_CHECK(err);
-}
-
-static bool known(const uint8_t *phone) {
-    return registered && !memcmp(phone,grant,32);
-}
-static bool candidate(void *arg,const uint8_t *phone) {
-    (void)arg;
-    enter();
-    bool pairable=!registered && kit_millis()<window;
-    bool ok=!sampling && (known(phone) || pairable);
-    if(ok && pairable) {
-        show("board",device_pin);
-        show("phone",phone);
-        puts("LX compare BOTH fingerprints on the phone. Accept there first.");
-    }
-    leave();
-    return ok;
-}
-static bool approved(int type) {
-    // Entered with the mutex. No stale button press can approve a later request.
-    allowed=denied=false;
-    pending=type;
-    const uint64_t until=kit_millis()+50000;
-    while(!allowed && !denied && radio_active() && kit_millis()<until && (type!=ENROLL || kit_millis()<window)) {
-        leave();
-        wait_ms(50);
-        enter();
-    }
-    pending=NONE;
-    return allowed && !denied && radio_active() && kit_millis()<until && (type!=ENROLL || kit_millis()<window);
-}
-static bool approve(void *arg,const uint8_t *device,const uint8_t *phone) {
-    (void)arg;
-    enter();
-    bool ok=known(phone) && !sampling;
-    if(!registered && !sampling && kit_millis()<window && !memcmp(device,device_pin,32)) {
-        show("board",device);
-        show("phone",phone);
-        puts("LX if both match type yes now. Type no to decline.");
-        if(approved(ENROLL) && !registered && nvs_set_blob(prefs,"client",phone,32)==ESP_OK &&
-           nvs_commit(prefs)==ESP_OK) {
-            memcpy(grant,phone,32);
-            registered=ok=true;
-            puts("LX paired");
-        }
-        window=0;
-    }
-    leave();
-    return ok;
-}
-static bool active(void *arg,const uint8_t *phone) {
-    (void)arg;
-    enter();
-    bool ok=radio_active() && !sampling && known(phone);
-    leave();
-    return ok;
-}
-#ifndef LX_CUSTOM_PROVIDER
-static bool confirm_live(void) {
-    enter();
-    puts("LX live synthetic tone for 10 seconds. Type yes or no.");
-    bool ok=registered && approved(PLAY);
-    leave();
-    return ok;
-}
-
-#endif
-
-static lx_result revoke(void *arg) {
-    (void)arg;
-    enter();
-    pending=NONE;
-    denied=true;
-    window=0;
-    lx_result res=LX_OK;
-    if(registered && (nvs_erase_key(prefs,"client")!=ESP_OK || nvs_commit(prefs)!=ESP_OK)) res=LX_IO;
-    if(res==LX_OK) {
-        memset(grant,0,sizeof(grant));
-        registered=false;
-        puts("LX pairing removed");
-    }
-    leave();
-    return res;
-}
-void serve(int (*receive)(void *,uint8_t *,size_t), int (*send)(void *,const uint8_t *,size_t)) {
-#ifndef LX_CUSTOM_PROVIDER
-    uint8_t caps=0;
-#if CONFIG_LX_FILES
-    caps|=LX_CAP_FILES;
-#endif
 #if CONFIG_LX_LIVE
-    caps|=LX_CAP_LIVE;
+static bool allow_tone(void) {
+    uint32_t until=atomic_exchange(&live_until,0);
+    return until && (int32_t)(until-(uint32_t)kit_millis())>0;
+}
 #endif
-    lx_tone t={.millis=kit_millis,.wait_ms=wait_ms,.confirm_live=confirm_live,.indicator=local_light};
-#endif
-    enter();
-    if(sampling) { leave(); return; }
-#ifdef LX_CUSTOM_PROVIDER
-    lx_source source=lx_file_source(label);
-    if(source.caps!=LX_CAP_FILES) { leave(); return; }
-#else
-    lx_source source=lx_tone_source(&t,label,caps);
-#endif
-    local_add_file(&source);
-    leave();
-    source.revoke=revoke;
-    lx_io io={.rx=receive,.tx=send,.candidate=candidate,.approve=approve,.active=active};
-    uint64_t started=kit_millis();
-    int result=lx_serve(&board,&source,&io);
-    enter();
-    if(!registered) local_clear();
-    else local_expire();
-    printf("LX session result=%d elapsed_ms=%u\n",result,(unsigned)(kit_millis()-started));
-    leave();
+static void hex(char out[65],const uint8_t in[32]) {
+    for(int i=0;i<32;i++) snprintf(out+2*i,3,"%02x",in[i]);
 }
 
-static void command(const char *line,bool button) {
-    enter();
-    if(button) printf("LX GPIO6 pressed\n");
-    if(button) line=pending!=NONE?"yes":"pair";
-    if(!strcmp(line,"yes")) {
-        if(pending!=NONE) allowed=true;
-        else puts("LX no pending request");
-    } else if(!strcmp(line,"no")) {
-        denied=true; window=0;
-        radio_drop();
-        puts("LX cancelled");
-    } else if(!strcmp(line,"pair")) {
-        if(registered) puts("LX already paired. Use forget locally to switch.");
-        else if(radio_connected()) puts("LX disconnect first");
-        else {
-            window=kit_millis()+90000;
-            show("board",device_pin);
-            puts("LX pairing window open for 90 seconds");
-        }
-    } else if(!strcmp(line,"forget")) {
-        denied=true;
-        radio_drop();
-        leave();
-        if(revoke(NULL)!=LX_OK) puts("LX could not persist revocation");
-        enter();
-        if(!radio_serving()) local_clear();
-    } else if(!strcmp(line,"status")) {
-        show("board",device_pin);
-        printf("LX name=%s paired=%d window=%d connected=%d\n",label,registered,kit_millis()<window,radio_connected());
-    } else if(!strncmp(line,"name ",5)) {
-        const char *s=line+5;
-        if(!lx_valid_name(s) || radio_serving() || radio_connected())
-            puts("LX disconnect, then use 1-64 UTF-8 bytes");
-        else if(nvs_set_str(prefs,"label",s)==ESP_OK && nvs_commit(prefs)==ESP_OK) {
-            strcpy(label,s);
-            puts("LX name saved");
-        }
-    } else if(!strcmp(line,"meter") || !strcmp(line,"record")) {
-        bool keep=!strcmp(line,"record");
-        if(radio_connected() || radio_serving() || (keep && !registered)) {
-            puts("LX pair first, then disconnect before capture");
-        } else {
-            sampling=true;
-            leave();
-            local_capture(keep);
-            enter();
-            sampling=false;
-        }
-    } else if(!strcmp(line,"clear") && !radio_serving()) {
-        local_clear();
-    } else puts("LX status | name My Device | pair | yes | no | forget | meter | record | clear");
-    leave();
+static unsigned controllers(void) {
+    unsigned n=0;
+    for(unsigned i=0;i<LX_MAX_CONTROLLERS;i++) {
+        uint8_t pin[32];
+        uint32_t rights=0;
+        if(lx_link_slot(i,pin,&rights) && (rights&LX_CAP_RECORD_READ)) n++;
+    }
+    return n;
 }
+
+static bool start(void) {
+    shown=false;
+    live_until=0;
+    running=lx_link_begin(&src);
+    if(!running) {failed=true;puts("LX unavailable. Keep storage. Inspect locally.");}
+    return running;
+}
+static bool pause_link(void) {
+    running=false;
+    shown=false;
+    live_until=0;
+    if(lx_link_shutdown()) return true;
+    failed=true;
+    puts("LX shutdown failed. No further commands.");
+    return false;
+}
+
+static void help(void) {
+    puts("LX 2 | status | pair | pins | match | reject | controllers | forget <full phone pin> | pause | start");
+#if CONFIG_LX_LIVE
+    puts("LX tone = offer the synthetic live signal once, for 30 seconds");
+#endif
+#if CONFIG_LX_PDM
+    puts("LX meter | capture | clear (one authorized phone, hold the button, check the red light)");
+#endif
+#if CONFIG_LX_USB_EXERCISE
+    puts("LX RAM only. Use test identities. Grants expire on pause or reset.");
+#endif
+}
+
+static void operate(const char *line) {
+    if(failed) return;
+    if(!strcmp(line,"help")) { help();return; }
+    if(!running) {
+        if(!strcmp(line,"start")) (void)start();
+        else puts("LX paused");
+        return;
+    }
+    lx_panel_state p;
+    lx_link_panel(&p);
+    if(!strcmp(line,"status")) {
+        printf("LX 2 mode=%u caps=%lu controllers=%u serving=%u\n",
+            (unsigned)p.mode,(unsigned long)src.caps,controllers(),lx_link_serving());
+    } else if(!strcmp(line,"pair")) {
+        shown=false;
+        puts(!local_busy() && lx_link_open(src.caps)?"LX pair 120s":"LX busy");
+    } else if(!strcmp(line,"pins")) {
+        shown=false;
+        if(p.mode==LX_SHOW_PINS || p.mode==LX_CONFIRM) {
+            char a[65],b[65];
+            hex(a,p.device);hex(b,p.phone);
+            printf("LX device %s\nLX phone %s\nLX compare BOTH pins. Confirm on phone first.\n",a,b);
+            seen=p;shown=true;
+        } else puts("LX no new controller");
+    } else if(!strcmp(line,"match")) {
+        if(shown && p.mode==LX_CONFIRM && !memcmp(p.device,seen.device,32) &&
+           !memcmp(p.phone,seen.phone,32) && p.offered==src.caps) {
+            lx_link_decide(true);puts("LX confirmation sent");
+        } else puts("LX check pins and confirm on phone first");
+        shown=false;
+    } else if(!strcmp(line,"reject")) {
+        lx_link_reject();shown=false;live_until=0;
+        puts("LX closed");
+    } else if(!strcmp(line,"controllers") || !strncmp(line,"forget ",7)) {
+        bool list=line[0]=='c',found=false;
+        for(unsigned i=0;i<LX_MAX_CONTROLLERS;i++) {
+            uint8_t pin[32];uint32_t rights;
+            if(!lx_link_slot(i,pin,&rights)) continue;
+            char label[65];hex(label,pin);
+            if(list) printf("LX phone %s rights=%lu\n",label,(unsigned long)rights);
+            else if(!strcmp(line+7,label)) {
+                found=lx_link_forget(pin);
+                local_clear();live_until=0;
+            }
+        }
+        if(!list) puts(found?"LX removed":"LX unchanged");
+    } else if(!strcmp(line,"pause")) {
+        if(pause_link()) { local_clear();puts("LX paused"); }
+#if CONFIG_LX_LIVE
+    } else if(!strcmp(line,"tone")) {
+        if(p.mode!=LX_CONNECTED || !lx_link_permitted(LX_CAP_AUDIO_LIVE)) puts("LX connect first");
+        else { live_until=(uint32_t)kit_millis()+30000u;puts("LX tone ready"); }
+#endif
+#if CONFIG_LX_PDM
+    } else if(!strcmp(line,"meter") || !strcmp(line,"capture")) {
+        if(p.mode!=LX_IDLE || controllers()!=1 || lx_link_serving() || local_busy()) {
+            puts("LX use one paired phone, disconnect, clear any test file");
+            return;
+        }
+        if(pause_link()) {
+            local_capture(line[0]=='c');
+            if(!start()) local_clear();
+        }
+    } else if(!strcmp(line,"clear")) {
+        local_clear();
+#endif
+    } else puts("LX unknown command");
+}
+
 void lx_starter_setup(void) {
-    lock=xSemaphoreCreateMutex();
-    if(!lock) abort();
-    bootloader_random_enable();
-    init_identity();
-    bootloader_random_disable();
+    if(!lx_console_begin()) {
+        puts("LX no local console");failed=true;return;
+    }
+#ifndef LX_EPHEMERAL_EXAMPLE
+    if(nvs_flash_init()!=ESP_OK) { puts("LX NVS error. No erase.");failed=true;return; }
+#endif
     local_init();
-    ESP_ERROR_CHECK(uart_driver_install(UART_NUM_0,512,0,0,NULL,0));
-    radio_init();
-    command("status",false);
-    puts("LX enter pair, then connect in the app. Help = ?");
+#ifdef LX_CUSTOM_PROVIDER
+    src=lx_file_source(LX_FACTORY_NAME);
+    if(src.caps!=LX_CAP_RECORD_READ || src.authorize) {failed=true;return;}
+#else
+    uint32_t caps=LX_CAP_RECORD_READ;
+#if CONFIG_LX_LIVE
+    tone=(lx_tone){.millis=kit_millis,.wait_ms=wait_ms,.confirm_live=allow_tone,.indicator=local_light};
+    caps|=LX_CAP_AUDIO_LIVE;
+#endif
+    src=lx_tone_source(&tone,CONFIG_LX_DEMO_NAME,caps);
+#endif
+    local_add_file(&src);
+    if(start()) help();
 }
 
 void lx_starter_loop(void) {
-    static char line[80];
-    static size_t n;
+    static char line[96];
+    static size_t pos;
     static bool overflow;
-    enter();
-    if(!radio_serving()) local_expire();
-    leave();
-    radio_tick();
-    if(local_pressed()) command("",true);
-    uint8_t c;
-    if(uart_read_bytes(UART_NUM_0,&c,1,pdMS_TO_TICKS(30))!=1) return;
-    if(c=='\r' || c=='\n') {
-        if(n && !overflow) {
-            line[n]=0;
-            command(line,false);
+    static int last=-1;
+    if(failed) { wait_ms(100);return; }
+    if(running) {
+        lx_link_tick();
+        lx_panel_state p;
+        lx_link_panel(&p);
+        if(p.mode!=LX_SHOW_PINS && p.mode!=LX_CONFIRM) shown=false;
+        if(p.mode!=LX_CONNECTED) live_until=0;
+        if((int)p.mode!=last) {
+            last=p.mode;
+            if(p.mode==LX_SHOW_PINS || p.mode==LX_CONFIRM) puts("LX type pins, compare on both devices");
+            if(p.mode==LX_CONNECTED) puts("LX connected");
         }
-        n=0; overflow=false;
-    } else if(c==8 || c==127) {
-        if(n) {
-            --n;
-            while(n && (((unsigned char)line[n]&0xc0)==0x80)) --n;
-        }
-    } else if(n<sizeof(line)-1 && c>=32 && c!=127) line[n++]=(char)c;
-    else overflow=true;
+        local_expire();
+        if(local_busy() && controllers()!=1) local_clear();
+        if(!local_busy() && local_pressed() && p.mode==LX_IDLE) operate("pair");
+    }
+    char block[64];size_t n=lx_console_poll(block,sizeof block);
+    for(size_t i=0;i<n;i++) {
+        char c=block[i];
+        if(c=='\r' || c=='\n') {
+            line[pos]=0;
+            if(!overflow && pos) operate(line);
+            overflow=false;pos=0;
+        } else if(c<32 || c>126 || pos+1>=sizeof line) overflow=true;
+        else line[pos++]=c;
+    }
+    fflush(stdout);
+    wait_ms(10);
 }
 
 #ifndef LX_ARDUINO_HOST

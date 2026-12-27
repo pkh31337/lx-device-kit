@@ -148,7 +148,8 @@ Future<void> projectProbe(Directory project, Directory files) async {
 
 Future<void> main(List<String> args) async {
   final custom = args.length == 3 && args[1] == '--project';
-  exe = File(custom ? args.first : args.single).absolute.path;
+  final python = args.length == 2 && args[1] == '--python';
+  exe = File(custom || python ? args.first : args.single).absolute.path;
   final tmp = await Directory.systemTemp.createTemp('lx-interop-');
   store = await Directory.fromUri(tmp.uri.resolve('board/')).create();
   final files = Directory.fromUri(tmp.uri.resolve('stages/'));
@@ -162,6 +163,7 @@ Future<void> main(List<String> args) async {
       return;
     }
     await rejects(() => connect(unexpected, enroll: true, mode: 'closed'));
+    await rejects(() => connect(unexpected, enroll: true, mode: 'hidden'));
     await rejects(() => connect(unexpected, enroll: true, mode: 'refuse'));
     await rejects(
         () => connect(unexpected, enroll: true, mode: 'open', accept: false));
@@ -189,6 +191,35 @@ Future<void> main(List<String> args) async {
         }, mode: 'expire'));
     print(
         'ok  mutual TLS, enrollment, both refusals, mismatches and expiration');
+    if (python) {
+      await connect((c) async {
+        final state = await c.state();
+        final model = await c.describe();
+        final activity = await c.activity();
+        final catalog = await c.catalog();
+        expect(
+            state.grants == 5 && model.controllers == 1 && model.updates == 0,
+            'read-only descriptor');
+        expect(
+            !activity.recording && activity.available == 5 && !activity.trial,
+            'read-only activity');
+        expect(
+            catalog.recorder &&
+                catalog.newest == 1 &&
+                catalog.count == 1 &&
+                catalog.medium == c.profile.medium &&
+                catalog.recordings == item.size,
+            'recording volume');
+        final original = (await c.list()).single;
+        expect(
+            original.title == 'badge_000000001.opus' &&
+                original.key == item.key,
+            'one synthetic original');
+        await rejects(c.startLive, LxStatus.unsupported);
+      }, caps: 5, fragment: 182);
+      print(
+          'ok  read-only recorder, catalog, exact original and no live access');
+    }
     final download = LxDownload(files, item);
     for (final fraction in [10, 50, 90]) {
       int stop = 0;
@@ -266,12 +297,12 @@ Future<void> main(List<String> args) async {
     print('ok  revoke, re-enroll, ' +
         links.toString() +
         ' links, fragments from 1 to 512 bytes');
-    expect(encodeBody([1, 1, 0]).join(',') == '131,1,1,0', 'open bytes');
+    expect(encodeBody([2, 1, 0]).join(',') == '131,2,1,0', 'open bytes');
     for (final bytes in [
       [128, 0],
       [159, 255],
       [129, 24, 1],
-      [129, 129, 129, 1],
+      [129, 129, 129, 129, 1],
       [129, 67, 0],
       [129, 97, 255]
     ]) {

@@ -14,8 +14,13 @@
 #include "esp_random.h"
 #include "mbedtls/platform_util.h"
 #include "mbedtls/sha256.h"
+#include "bootloader_random.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
+static SemaphoreHandle_t gate;
 #endif
 
+#if CONFIG_LX_BUTTON
 #define BUTTON GPIO_NUM_6
 #define PIXEL GPIO_NUM_38
 static rmt_channel_handle_t led;
@@ -35,6 +40,10 @@ void local_light(bool on) {
 }
 
 void local_init(void) {
+#if CONFIG_LX_PDM
+    gate=xSemaphoreCreateMutex();
+    if(!gate) abort();
+#endif
 #if CONFIG_LX_BUTTON
     gpio_config_t in={.pin_bit_mask=1ULL<<BUTTON,.mode=GPIO_MODE_INPUT,.pull_up_en=GPIO_PULLUP_ENABLE};
     ESP_ERROR_CHECK(gpio_config(&in));
@@ -61,6 +70,12 @@ bool local_pressed(void) {
 #endif
 }
 
+#else
+void local_init(void) {}
+bool local_pressed(void) { return false; }
+void local_light(bool on) { printf("LX synthetic stream %s\n",on?"on":"off"); }
+#endif
+
 #if CONFIG_LX_PDM
 enum { BLOCK=320, BLOCKS=150, DATA_BYTES=BLOCK*BLOCKS*2, TOTAL=44+DATA_BYTES };
 static uint8_t *wav;
@@ -69,7 +84,7 @@ static uint64_t expires;
 static bool meter_ok;
 static bool one_shot;
 
-void local_clear(void) {
+static void wipe(void) {
     if(wav) {
         mbedtls_platform_zeroize(wav,TOTAL);
         free(wav);
@@ -78,6 +93,11 @@ void local_clear(void) {
         puts("LX volatile test file cleared");
     }
 }
+static void enter(void) { xSemaphoreTake(gate,portMAX_DELAY); }
+static void leave(void) { xSemaphoreGive(gate); }
+void local_clear(void) { enter();wipe();leave(); }
+bool local_busy(void) { enter();bool busy=wav!=NULL;leave();return busy; }
+void local_expire(void) { enter();if(wav && kit_millis()>=expires) wipe();leave(); }
 static void put32(uint8_t *p,unsigned n) {
     for(unsigned i=0;i<4;i++) p[i]=(uint8_t)(n>>(8*i));
 }
@@ -145,7 +165,12 @@ void local_capture(bool keep) {
     put32(wav+24,16000); put32(wav+28,32000);
     wav[32]=2; wav[34]=16;
     memcpy(wav+36,"data",4); put32(wav+40,DATA_BYTES);
+    // The radio and I2S channel have both stopped.
+    bootloader_random_enable();
     esp_fill_random(entry.id,sizeof(entry.id));
+    bootloader_random_disable();
+    entry.flags=LX_R_TIME_UNCERTAIN;
+    one_shot=false;
     entry.bytes=TOTAL;
     entry.revision=1;
     entry.format=LX_FORMAT_WAV;
@@ -155,35 +180,56 @@ void local_capture(bool keep) {
     puts("LX RAM WAV 3 s. Connect with the paired app within 5 minutes.");
 }
 
-static lx_result (*base_list)(void *,uint32_t,lx_record *);
-static lx_result (*base_read)(void *,const lx_record *,uint32_t,uint8_t *,uint32_t);
-static size_t count(void *ctx) { (void)ctx; return wav?2:1; }
-static lx_result list(void *ctx,uint32_t i,lx_record *out) {
-    if(i==0) return base_list(ctx,0,out);
-    if(i!=1 || !wav || kit_millis()>=expires) return LX_STALE;
-    *out=entry;
+static lx_result (*base_snapshot)(void *,lx_snapshot *);
+static lx_result (*base_list)(void *,uint64_t,lx_record *);
+static lx_result (*base_read)(void *,const lx_record *,uint64_t,uint8_t *,uint32_t);
+
+static lx_result snapshot(void *ctx,lx_snapshot *out) {
+    lx_result rc=base_snapshot(ctx,out);
+    if(rc) return rc;
+    enter();
+    if(wav && kit_millis()<expires) {
+        out->count=2;
+        out->max_object=TOTAL;
+        uint64_t stamp=0;
+        memcpy(&stamp,entry.id,8);
+        out->generation=(stamp&LX_MAX_INTEGER)|2;
+    }
+    leave();
     return LX_OK;
 }
-static lx_result read_file(void *ctx,const lx_record *file,uint32_t off,uint8_t *p,uint32_t n) {
+static lx_result list(void *ctx,uint64_t i,lx_record *out) {
+    if(!i) return base_list(ctx,0,out);
+    enter();
+    bool ok=i==1 && wav && kit_millis()<expires;
+    if(ok) *out=entry;
+    leave();
+    return ok?LX_OK:LX_STALE;
+}
+static lx_result read_file(void *ctx,const lx_record *file,uint64_t off,uint8_t *p,uint32_t n) {
     if(file->format!=LX_FORMAT_WAV) return base_read(ctx,file,off,p,n);
-    if(!wav || memcmp(entry.id,file->id,16) || kit_millis()>=expires) return LX_STALE;
-    if(off>TOTAL || n>TOTAL-off) return LX_BAD_RANGE;
-    one_shot=true;
-    memcpy(p,wav+off,n);
-    return LX_OK;
+    if(off>=TOTAL || !n || n>TOTAL-off) return LX_RANGE;
+    enter();
+    bool ok=wav && !memcmp(entry.id,file->id,16) && kit_millis()<expires;
+    if(ok) {
+        memcpy(p,wav+off,n);
+        one_shot=true;
+    }
+    leave();
+    return ok?LX_OK:LX_STALE;
 }
 static void close_file(void *ctx,const lx_record *file) {
     (void)ctx;
-    if(file->format==LX_FORMAT_WAV && one_shot) local_clear();
+    enter();
+    if(file->format==LX_FORMAT_WAV && one_shot) wipe();
+    leave();
 }
 void local_add_file(lx_source *s) {
-    if(wav && kit_millis()>=expires) local_clear();
-    one_shot=false;
-    base_list=s->list; base_read=s->read;
-    s->count=count; s->list=list; s->read=read_file; s->close=close_file;
+    base_snapshot=s->snapshot;base_list=s->list;base_read=s->read;
+    s->snapshot=snapshot;s->list=list;s->read=read_file;s->close=close_file;
 }
-void local_expire(void) { if(wav && kit_millis()>=expires) local_clear(); }
 #else
+bool local_busy(void) { return false; }
 void local_expire(void) {}
 void local_add_file(lx_source *s) { (void)s; }
 void local_clear(void) {}

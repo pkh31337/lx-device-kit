@@ -1,12 +1,32 @@
-# 변경 기록
+# 변경 내역
 
-## 0.1.0-dev.1 · 2026-12-24
+[한국어 첫 화면](README.md) · [English](#english)
 
-[Apache-2.0](LICENSE)으로 공개한 첫 소스 개발판입니다. 호환 단위는 [wire 1](protocol/profile.json)입니다.
+## 0.2.0-dev.2 · wire 2 개발자 프리뷰
 
-- 마이크와 SD 카드 없이 합성음 한 건을 확인하는 `base`, GPIO6 버튼, 실시간 합성음 전용, PDM 마이크와 3초 RAM WAV 예제를 제공합니다.
-- C11 제공자, Dart 수신기와 Python 독립 구현을 같은 [바이트 사례](protocol/cases.json)에 맞췄습니다. [CBOR와 연결 규칙](docs/PROTOCOL.md)은 wire 1 범위에서 고정합니다. 초기 시험 중 ECDSA 인증서 알고리즘 식별자를 엄격한 DER 판독기에서도 읽히도록 정리했습니다.
-- `kit.py new`로 만든 단일 파일 예제는 `test-project`로 검사하고 `interop --project`로 상호 TLS까지 대조합니다. 실제 보드가 없어도 이름, 파일 전체, 중단과 이어받기, 등록 회수를 시험할 수 있습니다.
-- 설치 폴더는 전용 보드용 예제 네 종류만 포함합니다. ESP-IDF 5.5.6에서 프로젝트 경로와 빌드 경로가 달라도 기준 보드와 사용자 예제의 이미지가 각각 같은지 두 곳에서 대조했습니다. 다른 도구 버전까지 동일하다고 가정하지 마세요.
-- 기존 제품의 펌웨어와 등록 정보는 이식 대상에서 제외합니다. 신규 서비스가 없는 앱은 wire 1 기기를 찾을 수 없습니다. 새 서비스를 지원하는 앱 개발 빌드가 필요합니다.
-- 실물 등록·해제와 복구, 실제 무선 지연, 힙과 소비전력, 승인 버튼과 마이크 배선 및 초보자 사용성은 [현장 체크리스트](docs/TESTING.md)에 남아 있습니다. 이번 공개 범위는 소스, 문서와 합성 시험 자료입니다. 설치본을 별도로 배포하거나 서명하지 않았습니다.
+처음 만드는 기기라면 이 버전의 예제에서 시작하세요. 기존 wire 1 구현은 별도 태그에 남아 있습니다. 두 버전은 서로 연결되지 않습니다. 이전 버전의 등록 정보를 새 예제에 복사하지 마세요. 기존 기기를 쓰고 있다면 원본과 등록을 보존하고 별도 시험 기기에서 먼저 확인하세요.
+
+- C 기기와 Dart 앱, 독립 Python 구현으로 파일을 읽습니다. 기본 읽기에 실시간 음성, 기기 상태, 설정, 편집 결과, 폰 사본, 대용량 전송과 서명 업데이트를 선택해 추가할 수 있습니다.
+- 승인한 기능만 사용할 수 있습니다. USB 전용 기기에는 무선 설치를 켜지 않아도 됩니다.
+- 폰 실습은 λx 1.23.0 기준입니다. 예전 실습의 별도 설치 화면은 이 버전에 포함하지 않습니다. [기준 보드 설치 순서](docs/FIELD.md)를 확인하세요.
+
+**확인한 범위**　컴퓨터에서 합성음과 통신 사례, 잘린 전송의 복구, 임시 저장공간을 검사합니다. 10만 행은 가상의 목록입니다. 무선 전송 속도와 실제 카드 용량은 기기마다 다릅니다.
+
+**남은 시험**　독립 제작 보드의 무선 연결, 최신 구성의 Android와 iPhone 반복 시험, 실제 전원 차단 복구와 처음 쓰는 사람의 실습은 모두 완료되지 않았습니다. 제품에 넣기 전 [시험표](docs/TESTING.md#field-sheet)에 직접 확인한 결과를 남기세요.
+
+공개 범위는 소스, 그림, 설명서와 합성 시험음입니다. 앱 설치 파일과 제품 펌웨어, 실제 등록 자료는 포함하지 않습니다.
+
+<a id="english"></a>
+## 0.2.0-dev.2 · wire 2 developer preview
+
+Start new projects from this version. Wire 1 remains on its original tag for reference. The two protocols cannot connect. Do not copy old pairing material into a new example. Preserve existing data and registrations while evaluating a separate test device.
+
+- Read a file with the C device, Dart client or independent Python implementation. Add live audio, status, controls, results, copies, Wi-Fi and signed delivery as needed.
+- Grants limit access. A USB-only device can leave wireless updates disabled.
+- The phone guide uses λx 1.23.0. The earlier browser installer is not part of this preview. See [flashing a reference board](docs/FIELD.en.md).
+
+**Coverage.** Host exercises use synthetic audio, protocol cases, interrupted transfers and disposable storage. The 100,000-row catalog is simulated. Measure your own storage capacity and radio performance.
+
+**Still to test.** Independent hardware, repeated Android and iPhone trials with the latest builds, physical power-loss recovery and unaided first-time setup remain open. Use the [field sheet](docs/TESTING.en.md#field-sheet) before making product claims.
+
+The release contains source, guides, illustrations and a synthetic clip. It excludes app installers, product firmware images and real enrollment data.

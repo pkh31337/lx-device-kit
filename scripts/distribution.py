@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Make a deterministic source archive. Never traverse a working tree to export files."""
+import hashlib
+import io
+import json
+import os
+import posixpath
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import zipfile
+import xml.etree.ElementTree as ET
+
+import fixture
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = 'SOURCE_FILES.txt'
+TONE = 'vectors/ten-seconds.opus'
+VERSION = '0.2.0-dev.2'
+MANDATORY = {MANIFEST, 'LICENSE', 'README.md', 'kit.py', 'SECURITY.md', 'AGENTS.md', 'CLAUDE.md',
+             'THIRD_PARTY.md', 'protocol/profile.json', 'protocol/lx.cddl', '.gitignore', TONE,
+             'scripts/distribution.py', 'scripts/trial.py', 'tests/trial_test.py',
+             'dart/pubspec.yaml', 'docs/PORTING.md', 'docs/TESTING.md'}
+NAMES = {'.gitignore', 'LICENSE', MANIFEST, 'dart/pubspec.lock', 'dart/pubspec.yaml',
+         'reference/python/requirements.txt', 'examples/esp32s3/main/Kconfig.projbuild'}
+SUFFIXES = {'.c', '.h', '.cpp', '.dart', '.py', '.md', '.svg', '.json', '.csv', '.cddl'}
+EXTRA = {'CMakeLists.txt', 'sdkconfig.button', 'sdkconfig.live', 'sdkconfig.defaults',
+         'sdkconfig.pdm', 'sdkconfig.usb', 'sdkconfig.arduino'}
+LIMIT = 1024 * 1024
+
+
+def require(valid, error):
+    if not valid:
+        raise ValueError(error)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def check_name(name):
+    if name in NAMES or name == TONE:
+        return
+    path = PurePosixPath(name)
+    require(not name.lower().startswith('out/') and
+            (path.suffix != '.json' or name in ('protocol/cases.json', 'protocol/profile.json')),
+            'Keep field observations outside the SDK archive')
+    require(re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_./-]{0,165}', name) and
+            str(path) == name and not path.is_absolute() and
+            all(not p.startswith('.') and not p.endswith('.') and
+                not re.fullmatch(r'(?i:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\..*)?', p)
+                for p in path.parts), 'Invalid relative source name')
+    require(path.suffix in SUFFIXES or path.name in EXTRA, 'Unexpected source type')
+
+
+def check_svg(text):
+    require('<!' not in text and '<?' not in text, 'Unsupported SVG declaration')
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as error:
+        raise ValueError('Invalid SVG drawing') from error
+    ns = '{http://www.w3.org/2000/svg}'
+    tags = {ns + k for k in 'svg title desc rect g text path circle defs linearGradient stop pattern'.split()}
+    attrs = set(('aria-label aria-labelledby id role class viewBox width height x x1 x2 y y1 y2 rx ry cx cy r d '
+                 'fill opacity stroke stroke-width stroke-linejoin stroke-linecap stroke-dasharray text-anchor '
+                 'font-family font-weight font-size patternUnits offset stop-color transform').split())
+    require(root.tag == ns + 'svg', 'Expected an SVG drawing')
+    for node in root.iter():
+        require(node.tag in tags and set(node.attrib) <= attrs, 'Unexpected SVG element or attribute')
+        for name, value in node.attrib.items():
+            if name in {'stroke', 'fill', 'stop-color'}:
+                require(re.fullmatch(r'#[0-9a-fA-F]{3,8}|none|white|url\(#[A-Za-z0-9_-]+\)', value), 'Unsafe paint')
+            else:
+                require(not re.search(r'(?i)url\s*\(|\\|://', value), 'External SVG reference')
+
+
+def get_file(root, name):
+    check_name(name)
+    current = root
+    for part in PurePosixPath(name).parts:
+        current /= part
+        require(not current.is_symlink(), 'Symbolic link in source tree')
+    info = current.stat()
+    require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and 0 < info.st_size <= LIMIT,
+            'Expected one regular, nonempty source file')
+    with current.open('rb') as f:
+        actual = os.fstat(f.fileno())
+        require(os.path.samestat(info, actual), 'File changed during inspection')
+        data = f.read(LIMIT + 1)
+        require(len(data) == info.st_size, 'Source size changed during inspection')
+    if name == TONE:
+        require(digest(data) == fixture.SHA, 'Unexpected audio')
+        require(fixture.inspect(data)['valid_samples'] == 160000, 'Example duration changed')
+        return data
+    text = data.decode('utf-8')
+    require(not re.search(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]', text),
+            'Binary or hidden text in ' + name)
+    for rule in (r'-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----', r'-----BEGIN CERTIFICATE-----\s+[A-Za-z0-9+/]{32}',
+                 r'(?i)(?:github_pat_|gh[pousr]_)[a-z0-9_]{20,}', r'AKIA[0-9A-Z]{16}',
+                 r'(?i)https?://[^/\s@]+:[^/\s@]+@', r'(?i)\b(?:[a-f0-9]{2}:){5}[a-f0-9]{2}\b',
+                 r'/(?:Users|home)/[\w.-]+/', r'(?i)\b[A-Z]:\\Users\\'):
+        require(not re.search(rule, text), 'Remove credentials or local identifiers in ' + name)
+    if name.endswith('.svg'):
+        check_svg(text)
+    return data
+
+
+def check_links(files):
+    """Check the simple inline links and explicit anchors used by the offline guides."""
+    for name, data in files.items():
+        if not name.endswith('.md'):
+            continue
+        for image, ref in re.findall(r'(!?)\[[^\]\n]*\]\(([^)\n]+)\)', data.decode()):
+            error = 'Check link in ' + name + ': ' + ref
+            if ref.startswith('https://'):
+                require(not image and '@' not in ref.split('/')[2], error)
+                continue
+            path, _, fragment = ref.partition('#')
+            require(not path.startswith('/') and ':' not in path and '\\' not in path, error)
+            dest = posixpath.normpath(posixpath.join(posixpath.dirname(name), path)) if path else name
+            if path.endswith('/'):
+                require(not image and not fragment and any(n.startswith(dest + '/') for n in files), error)
+            else:
+                require(dest in files and (not image or dest.endswith('.svg')), error)
+            if fragment:
+                require(dest.endswith('.md') and f'id="{fragment}"' in files[dest].decode(), error)
+
+
+def collect(root):
+    root = Path(root)
+    require(root.is_dir() and not root.is_symlink(), 'Expected a real source directory')
+    raw = get_file(root, MANIFEST)
+    names = raw.decode('ascii').splitlines()
+    require(names == sorted(names) and len(names) == len({n.lower() for n in names}) and
+            len(names) <= 500 and MANDATORY <= set(names), 'Incomplete, duplicated or unsorted source list')
+    files = {name: raw if name == MANIFEST else get_file(root, name) for name in names}
+    require(sum(map(len, files.values())) <= 8 * LIMIT, 'Source bundle too large')
+    profile = json.loads(files['protocol/profile.json'])
+    require(profile['wire'] == 2 and profile['version'] == VERSION and
+            profile['sample'] == dict(file=TONE, bytes=len(files[TONE]), sha256=digest(files[TONE]),
+                                      samples16k=160000, duration_ms=10000), 'Unexpected release profile')
+    require(('version: ' + VERSION) in files['dart/pubspec.yaml'].decode().splitlines(), 'SDK version mismatch')
+    require(b'Apache License' in files['LICENSE'] and b'Version 2.0' in files['LICENSE'], 'Missing license')
+    check_links(files)
+    return files
+
+
+def archive(files):
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_STORED) as package:
+        for name in sorted(files):
+            check_name(name)
+            item = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            item.create_system = 3
+            item.external_attr = (stat.S_IFREG | 0o644) << 16
+            package.writestr(item, files[name])
+    return buffer.getvalue()
+
+
+def emit(path, data):
+    path = Path(path)
+    require(path.suffix == '.zip' and path.parent.is_dir(), 'Choose a new .zip in an existing folder')
+    fd = os.open(path, os.O_WRONLY | os.O_EXCL | os.O_CREAT, 0o600)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+    except Exception:
+        path.unlink(missing_ok=True)
+        raise
+
+
+def run(output=None):
+    files = collect(ROOT)
+    data = archive(files)
+    print('Audited', len(files), 'listed source files · SHA-256', digest(data))
+    if output is not None:
+        if Path(output).resolve().is_relative_to(ROOT):
+            raise ValueError('Keep output outside the SDK directory')
+        emit(output, data)
+        print('Created local source ZIP. No upload.')

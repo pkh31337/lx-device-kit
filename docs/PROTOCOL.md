@@ -1,96 +1,80 @@
-# LX Device Kit wire 1
+# LX wire 2 · 연결과 명령
 
-Development profile 0.1.0-dev.1. Start with a **read-only, single file**. Use this text for order and limits, the [machine profile](../protocol/profile.json) for constants, [CDDL](../protocol/lx.cddl) for positive shapes and [byte fixtures](../protocol/cases.json) for exact exchanges. A conflict among these is a release blocker. The profile is independent of the MCU, file system, IDE and OS.
+[English](PROTOCOL.en.md) · [상수와 한도](../protocol/profile.json) · [CBOR 문법](../protocol/lx.cddl) · [고정된 예](../protocol/cases.json) · [개별 명령 검증](../scripts/contract.py)
 
-The client is a phone or lab reader. The server is the peripheral. The peripheral can offer files (bit 0), approved live audio (bit 1) or both. A live-only peripheral needs no storage. There is no generic product management command, device impersonation, remote microphone trigger, upload, deletion, photo, Wi-Fi credential exchange or firmware update in this profile.
+## 연결 한 번의 순서
 
-## 1. Discover the service
+1. BLE로 [서비스와 세 특성](../include/lx_ble.h)을 찾습니다. 이름이 같은 기기라도 서비스와 권한을 따로 확인합니다. 중복되거나 흩어진 특성을 조합하지 않습니다.
+2. bootstrap을 읽습니다. 처음 네 바이트는 `4c 58 02 00`입니다. 마지막 두 바이트는 기기가 받을 수 있는 조각 길이입니다. 빅엔디언으로 20~512 사이여야 합니다. RX 쓰기는 이 값과 ATT MTU에서 3을 뺀 값 중 작은 쪽을 따릅니다.
+3. TX indication을 구독하고 RX에 응답 있는 쓰기를 합니다. 조각은 양방향에서 순서가 보장된 바이트 스트림입니다. 조각 하나가 메시지 하나와 일치한다고 가정하지 않습니다. TLS 1.3의 상호 인증과 [양쪽 지문 확인](PAIRING.md)이 필요합니다.
+4. TLS 안에서 빅엔디언 2바이트로 본문 길이를 먼저 보냅니다. 길이는 접두어를 뺀 1~4,608바이트입니다. 이어서 가장 짧게 인코딩한 확정 길이 CBOR 배열 하나를 보냅니다. 순서 번호는 1에서 시작해 1씩 증가합니다. 번호 4,294,967,294 다음에는 새로 연결합니다. 요청 하나가 끝난 뒤 다음 요청을 보냅니다.
+5. 요청은 `[2, 번호, 명령, …]`, 성공 응답은 `[2, 같은 번호, 같은 명령, 0, …]`입니다. 오류는 `[2, 같은 번호, 같은 명령, 오류값]` 네 칸입니다. 버전·형식·순서·길이가 어긋나면 연결을 끝냅니다. 오류 상세와 키를 무선으로 보내지 않습니다.
 
-Use a private 128-bit GATT service and three characteristics. Advertise the service UUID. Keep device-specific information and user data out of advertising and the bootstrap. Treat the advertised name, signal strength, address and OS identifier as discovery hints. Check the properties, subscribe to TX **indications**, and wait for subscription success before sending the first ClientHello. Read bootstrap before sending. UUIDs below are in normal text order. [NimBLE constants](../core/include/lx_ble.h) use the opposite byte order in memory.
+## 실제 바이트로 읽어 보기
 
-|Role|UUID|Client action|
-|---|---|---|
-|Primary|`5f2cd356-611a-4e3b-b66c-d78a88c2b09d`|Discover|
-|Bootstrap|`5f2cd357-611a-4e3b-b66c-d78a88c2b09d`|Read 6 bytes|
-|RX on device|`5f2cd358-611a-4e3b-b66c-d78a88c2b09d`|Write request, await response|
-|TX on device|`5f2cd359-611a-4e3b-b66c-d78a88c2b09d`|Enable indications, CCCD `02 00` when managed manually|
+아래는 TLS가 보호하는 평문을 설명하기 위한 예입니다. 블루투스 특성에는 TLS가 만든 바이트를 씁니다.
 
-Bootstrap is exactly `4c 58 01 00 hi lo`. The first four bytes are fixed, then a big-endian maximum value length in 20…512. The sample offers `02 00` (512). Reject other lengths, prefixes or bounds. ATT MTU must be at least 23. Limit each value to the smallest of MTU − 3, the offer and the platform's safe limit. Use 20 when the real limit is unknown. Each value is a nonempty slice of a reliable ordered TLS stream. Do not prepend per-fragment indices, terminators or a plaintext record length. Accept arbitrary splits, including inside a TLS header. Reassemble across GATT values, TLS records and callbacks. Handle backpressure on both directions independently. Allow short reads and writes. Never discard a byte to keep a queue moving.
+| 요청 | CBOR 배열 | 길이와 본문을 합친 16진수 |
+| --- | --- | --- |
+| 열기 | `[2, 1, 0]` | `00 04 83 02 01 00` |
+| 세대 1의 처음 12건 요청 | `[2, 2, 8, 1, 0, 12]` | `00 07 86 02 02 08 01 00 0c` |
+| 같은 세대의 첫 항목 선택 | `[2, 3, 1, 1, 0]` | `00 06 85 02 03 01 01 00` |
+| 선택 해제 | `[2, 4, 3]` | `00 04 83 02 04 03` |
 
-The device awaits completion of each indication before starting another. A write response acknowledges transport only. A lost link, queue overflow, failed write, subscription loss, timeout or uncertain ordering ends the session. Clear queued bytes before allowing another connection, even if the controller reuses the handle. TLS, user input and media I/O run outside radio callbacks. [NimBLE](../examples/esp32s3/main/radio.c), [BlueZ](../reference/python/bluez.py) and [Dart stream](../dart/lib/src/byte_socket.dart) are examples.
+열기 결과는 이름, 지원 기능, 필수 기능, 현재 허용한 기능, 한 번에 읽을 최대 크기, 행 수, 매체 ID, 세대, 한 파일의 최대 크기, 설정 항목 비트입니다. 목록의 세대는 응답에서 읽어야 합니다. 1은 예시입니다.
 
-## 2. Establish and grant a session
+## 기능을 추가하는 순서
 
-1. Provision unique local key pairs and random serials with the platform CSPRNG. Never distribute device keys with the image. The reference uses one self-signed X.509 v3 leaf for each peer, EC P-256, ECDSA with SHA-256, CA false, digitalSignature, DER up to 1,536 bytes. Use an uncompressed EC point, identical issuer and subject and an absent ECDSA signature parameters field per [RFC 5758 section 3.2](https://www.rfc-editor.org/rfc/rfc5758.html#section-3.2). The C device's own fixed buffers fit 768 DER certificate bytes and 256 key bytes. The phone uses `lx-client.invalid`, the device `lx-device.invalid`. These names need no DNS or network.
-2. Use an established [TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html) implementation over the ordered stream. The device requests and requires a client certificate. Use fresh ephemeral key exchange, full public-key authentication, no early data, shared passwords, resumption-only path or downgrade. Verify peer proof of private key possession. Send only the leaf. Use SHA-256 over **the complete DER leaf** for the 32-byte pin. Never hash the PEM text or only the public key. The references use explicit private trust, separate from public web trust. Validate certificate shape, usage and validity where a trusted clock exists. See [clock and flash limitations](../SECURITY.md).
-3. Before granting access, the device admits only an exact known client pin or a candidate in a physical enrollment window on an unclaimed board. Show both pins via a trusted local interface. At this point a candidate has no data rights. The phone verifies the server against its pin on reconnect. For first use it compares **both** full 64-digit hex fingerprints locally with the user. Case and display grouping are cosmetic. A previously pinned peer that changed identity fails closed.
-4. After successful TLS and phone-side confirmation, the first encrypted application body must be `83 01 01 00` (OPEN). Now ask for current local consent at the device. Bind to this exact session and these pins. Rejection, time expiry or loss of connection cancels the operation. Persist the exact client grant before sending OPEN success. The client finalizes enrollment only on a valid OPEN success. It may keep a previously verified, unconfirmed pin for recovery across a lost reply. Never silently replace a grant.
-5. Recheck authorization on each operation. In particular, invalidate active connections on physical revocation. Never grant media access before OPEN. Compare identities without depending on product labels, addresses, OS bonding or an internet account.
+| 번호 | 역할 | 구현할 때 확인할 일 |
+| --- | --- | --- |
+| 0, 8, 1, 2, 3, 9 | 열기, 목록, 선택, 읽기, 닫기, 새 목록 | 매체가 바뀌면 다시 조회합니다. 같은 파일 ID·트랙·판본만 읽습니다. |
+| 4~6 | 실시간 요청·수신·종료 | 16 kHz, 20 ms, 한 번에 최대 8개 패킷입니다. [로컬 승인](PORTING.md)을 기기가 확인합니다. |
+| 7, 19 | 자기 등록 해제, 현재 작업 취소 | 다른 등록을 그대로 둡니다. 취소할 때는 임시 자원과 세션의 선택을 정리합니다. |
+| 10~13 | 상태, 설정 읽기와 변경, 시계 | [설정별 범위](STORAGE.md)를 확인합니다. 잔량 101은 알 수 없다는 뜻입니다. |
+| 14 | [분석 결과](STORAGE.md) | 같은 원본과 기준 판본을 대조하고, 편집 충돌은 사용자에게 돌려줍니다. |
+| 15 | [앱에서 받은 사본](STORAGE.md) | 기기가 만든 원본과 따로 저장합니다. 내용 확인이 끝난 것만 완성본으로 표시합니다. |
+| 16 | 원본 삭제 | 녹음·트랙·판본·전체 해시를 다시 확인하고 명시적으로 허용한 건만 지웁니다. |
+| 17 | [대용량 파일 전송](BULK.md) | 등록된 연결로 요청한 한 건에 한합니다. 접속 정보는 짧게 쓰고 폐기합니다. |
+| 18 | [제조사 갱신](RELEASE.md) | 신뢰할 발행자, 일치하는 하드웨어, 복귀 가능한 부팅 구성이 있어야 합니다. |
+| 20, 21 | 기기 설명과 지금 할 수 있는 일 | `state.read`가 있는 폰에서 조회합니다. `unsupported`이면 기존 상태 조회와 허용된 기능만 씁니다. |
+| 22 | 다른 폰 초대 | 별도 권한을 받아 해당 폰의 지문과 허용할 기능을 지정합니다. [등록 절차](PAIRING.md)를 함께 확인합니다. |
+| 23 | 시험 설치 확인 | 앱이 이전 정보를 안전하게 저장한 뒤 사전 승인한 이미지 지문을 보냅니다. 기기에서 시험 조건을 다시 확인합니다. |
+| 24 | 카드 현황 | 상태와 원본 읽기 권한이 모두 필요합니다. 캐시한 파일 수와 바이트 단위 크기, 현재 쓰는 번호, 마지막 번호와 카드 식별자를 반환합니다. |
+| 25 | 현지 시각 맞춤 | 시각 설정 권한이 필요합니다. UTC 밀리초와 UTC 동쪽으로 센 분에 840을 더한 값을 보냅니다. 한국은 1380입니다. 기존 파일 이름은 유지합니다. |
 
-The S3 fixture allows one registered phone. `pair` opens a local 90-second window. The second approval lasts at most 50 seconds and is also bounded by the window. `no` ends the pending request and current connection. `forget` removes that phone's grant. Revoke the local app entry too when changing owners. Live start always requires separate local consent.
+카드 현황은 선택 기능입니다. `layout=0`은 일반 목록, `1`은 녹음기 폴더 규칙을 따릅니다. 상태는 0 미확인, 1 카드 없음, 2 준비, 3 녹음, 4 다른 작업 중, 5 쓰기 실패입니다. 번호가 0이면 알 수 없습니다. 번호만으로 파일을 복사하거나 지우지 마세요. 목록의 매체·녹음 ID·트랙·판·크기·해시를 대조합니다. 녹음 중 현황 조회는 저장 매체를 다시 열지 않습니다. 이 명령을 지원하지 않는 기기는 일반 목록을 그대로 쓸 수 있습니다.
 
-## 3. Frame and decode
+기존 녹음기의 저장 모듈을 연결할 때 `LxFolderModule`로 분석·사본의 진행 중인 요청을 이어갈 수 있습니다. 기기와 매체가 바뀌면 기존 객체를 폐기합니다. 이 경로에서도 원본 삭제는 반드시 16번으로 요청합니다.
 
-Inside TLS, concatenate `uint16be(n) || n bytes of CBOR`, 1 ≤ n ≤ 2,304. Exactly one definite-length CBOR array per body. Use [RFC 8949](https://www.rfc-editor.org/rfc/rfc8949.html) shortest unsigned integers up to 32 bits, byte strings, strict UTF-8 text and definite arrays. No bool, negative, null, map, tag, float, indefinite length, padding, surplus fields or trailing data. Decode just the bounded grammar. Check all fields before any side effect.
+각 기능은 `caps`에 선언하고 상대가 반드시 알아야 할 비트만 `required`에 포함합니다. 실제 명령은 매 요청의 `granted`와 매체·녹음·전원 조건을 다시 확인합니다. 예를 들어 읽기가 가능해도 삭제는 별개의 권한입니다. 모르는 선택 기능은 사용하지 않습니다. 모르는 필수 기능은 거절합니다.
 
-Client requests are `[1, seq, op, ...args]`. Responses are `[1, seq, op, status, ...values]`. Wire version is 1. Sequence starts at 1 on each connection and increases by exactly one **including matched errors**. One request in flight, one response, no unsolicited messages. End before sequence 4,294,967,295. Transport failure or duplicate, skip, malformed body, invalid length, wrong version, unmatched reply or invalid response terminates the connection. Never reissue an uncertain command in that session. A vector with a null response means termination without an application reply. The fixtures omit both the length and TLS.
+## 앱에 제품 기능 알리기
 
-Example plaintext inside TLS for the test provider `Kit A`, starting at the first body. The two bytes at left are lengths in hex.
+`describe`와 `activity`는 인수가 없습니다. [정확한 필드 순서](../protocol/lx.cddl)와 [비트 값](../protocol/profile.json)을 따릅니다. 두 명령은 선택 기능입니다. 기기 이름이나 화면에 표시한 번호는 등록과 펌웨어 발행자를 확인하는 근거로 사용할 수 없습니다.
 
-```text
-→ 00 04   83010100
-← 00 10   8801010000654b697420410119080001
-→ 00 05   8401020100
-← 00 47   8a01020100502b30e9cc0f4baded36fb56dcd4fb8e09011951c758202b30e9cc0f4baded36fb56dcd4fb8e095d9379f602f972d27a7d05a7a8cb6b676953616d706c6520303101
-```
+1. 기기의 `lx_source.descriptor`에 모델, 기판 판본과 펌웨어 판본을 지정합니다. 폰에서 구분할 번호는 0~6바이트입니다. 생략하면 빈 바이트열을 보냅니다. 등록 수단은 패널·QR·USB·기존 폰의 초대·이전 등록 중 실제 가능한 것을 합칩니다. 등록 가능 대수는 1~255입니다. 깨우기 방법과 업데이트 방법도 알려 줍니다. 발행자별 업데이트 경로는 `firmware.update` 구현에 한해서만 선택합니다.
+2. 실제 지원하는 설정 키를 작은 번호부터 한 번씩 보냅니다. 범위는 최소·최대·간격으로 정의합니다. 예를 들어 밝기가 5씩 변하면 `[1,0,100,5]`입니다. 기기와 앱이 모두 73을 거절해야 합니다. 기본 범위보다 넓힐 수 없습니다. C에서 세 숫자를 모두 0으로 두면 기본 범위와 간격 1을 씁니다.
+   - 화면의 밝기처럼 쓸 수 있는 값이 불규칙하면 다섯 번째 칸에 오름차순의 선택값을 넣습니다. 부호 없는 16비트 정수를 낮은 바이트부터 연달아 쓴 바이트열입니다. 1~32개만 허용합니다. 중복이나 범위와 간격을 벗어난 값은 거절합니다.
+   - 예를 들어 이미 저장된 밝기 10을 읽을 수 있고 새로 지정할 값은 1, 15, 100이라면 `[7,1,100,1,h'01000f006400']`입니다. C에서 `descriptor.writable[7]`에 고정 배열과 개수를 지정합니다. Dart에서 `range.readable(10)`은 참이고 `range.accepts(10)`은 거짓입니다. Python에서는 `describe()['choices'][7]`에 이 세 값이 있습니다. 다섯 번째 칸을 생략하면 범위의 모든 단계를 쓸 수 있습니다.
+3. `lx_source.activity`는 상태 비트, 변화 번호, 현재 녹음 ID와 20밀리초 프레임 수, 깨어 있을 남은 초, 지금 가능한 기능과 시험 부팅 여부를 보냅니다. 녹음이 끝났거나 원본·실시간 권한이 모두 없으면 ID와 프레임 수를 0으로 내립니다. 변화 번호는 새로고침 힌트입니다. 매체와 파일의 동일성은 기존 목록·해시로 확인합니다.
+4. 앱은 `client.describe()`와 `client.activity()`를 호출합니다. 기기 기능과 폰 권한, 순간 상태, 사용자의 동의를 모두 확인합니다. 실시간 수신 중에는 21로 상태를 읽을 수 있습니다. 화면을 보는 동안만 필요한 만큼 조회합니다. 조회로 마이크를 시작하거나 켜진 시간을 연장하지 않습니다.
 
-## 4. Operations
+## 실제로 얼마나 담을 수 있나요?
 
-Table cells show the tail **after** the request or response prefix. All numeric arguments are unsigned. The success status is 0. An error reply has exactly four fields and no tail.
+| 기준 | 범위와 의미 |
+| --- | --- |
+| 명령 형식 | 건수·위치·길이는 0~2⁶³−1 범위입니다. 빈 목록도 허용합니다. 파일과 판본의 길이·번호는 양수입니다. |
+| 페이지와 읽기 | 요청당 최대 12행, 바이트 읽기 최대 4,096입니다. 한 페이지에 끝나지 않으면 `next`에서 이어갑니다. |
+| 시험용 플래시 | 한 건, 최대 256 KiB로 제한한 예제입니다. 앱에서 읽어들일 전체 크기의 제약과 분리합니다. |
+| 참조 저장소 | 원본은 10만 행 목록으로 시험합니다. 폰 사본은 한 건 200 MiB, 완성 200건과 미완료 200건, 녹음용 여유 64 MiB를 기본으로 둡니다. 실제 여유 공간도 확인합니다. |
+| 실시간 음성 | 한 패킷은 1~240바이트의 Opus입니다. 누락은 순번으로 셉니다. 녹음 전체와 실시간 스트림의 끝 길이는 프리 스킵과 마지막 유효 표본 기준으로 확인합니다. |
 
-|Op|Request tail|Success tail|Effect|
-|---|---|---|---|
-|0 OPEN|empty|`name, caps, maxRead, count`|One immutable enumeration snapshot for this connection|
-|1 INFO|`index`|`id, revision, size, sha256, title, format`|Select this object, zero-based|
-|2 READ|`id, revision, offset, limit`|`offset, bytes`|Read exactly one range from the selected object|
-|3 CLOSE|empty|empty|Release any selected object. Idempotent for the file capability|
-|4 LIVE_START|empty|`16000, 320`|Close any file, require fresh local consent and start at frame 0|
-|5 LIVE_PULL|empty|`first, last, packets`|Read an ordered batch, stop at last|
-|6 LIVE_STOP|empty|empty|Release the live source. Idempotent for the live capability|
-|7 REVOKE_SELF|empty|empty|Optional. Close any file and durably remove the **current** client grant. Reply and disconnect|
+기기에서 지원하는 파일 크기, 카드 포맷, 오프셋 형식, 앱의 가져오기 한도 중 가장 작은 조건이 실제 사용 한도가 됩니다. 큰 파일의 오프셋을 32비트로 줄이지 마세요. 파일 전체를 메모리에 올리지 않고 해시를 확인하세요.
 
-- `caps` is exactly 1 (read), 2 (live) or 3 (both). `maxRead` is 1…2,048. `count` is 0…32, always 0 without read. A UI derives available actions from these fields. Avoid version comparisons and device allowlists for feature detection.
-- `name` and `title` are 1…64 UTF-8 **bytes** with visible content. Reject C0/C1 controls, U+061C, U+200B…200F, U+2028…202E, U+2066…2069 and U+FEFF. Use [the common label check](../core/lx_device.c). Treat text as untrusted display data. Never build file paths or commands from it.
-- `id` is exactly 16 opaque bytes, unique in the device snapshot and stable across reconnects. `revision` is 1…4,294,967,295. Keep content, size, digest and format immutable for one (device identity, id, revision). On change increment revision or assign a new ID. Do not wrap into a prior revision. `size` is 1…16,777,216 bytes. `sha256` is 32 raw digest bytes over the complete container. `format` is 1 or 2. A title or list position is never an identity.
-- Valid INFO releases the previous selection. Enumerating all items then closing them is legal. Re-select with INFO before READ. `offset` is in bytes, 0…size−1. `limit` is 1…maxRead. Echo the requested offset and return a byte string of **exactly** min(limit, size − offset). Short replies, zero padding, an empty end marker or implicit cursor advancement are invalid. Treat a source read failure as a closed selection. Release any active selection or stream on every disconnect.
-- At most one stream or file selection is active. While streaming, only LIVE_PULL and LIVE_STOP are usable. `first` is the absolute zero-based frame number. It cannot go backwards. `packets` is an array of 0…8 byte strings of 1…240 bytes each. `first + count` must fit uint32. `last` is the integer 0 or 1. An empty batch with last 0 means wait. Back off and enforce a timeout. Drop active resources after last, error, stop or disconnect. Stop the microphone and indicator together on any exit. A forward gap represents missing 20 ms frames. Report gaps to the user. The sample Dart client rejects a single gap over 500 frames.
-- REVOKE_SELF does not touch other clients, the card, downloaded records or the device identity. Close the link after success. If the reply is lost, check local grant state through the physical interface before re-enrollment. Retain a local recovery route when this optional command is unsupported.
+## 오류를 만났을 때
 
-|Status|Meaning|Client action|
-|---|---|---|
-|1 unsupported|Missing capability or unrecognized operation with no arguments|Hide unavailable operations|
-|2 denied|Operation has no grant or live stream is inactive|Require current local approval|
-|3 busy|Conflicting operation|Finish or cancel the old work first|
-|4 stale|No matching selection or revision changed|Discard mismatched partial state and enumerate again|
-|5 range|Invalid index, offset or limit|Check bounds before retrying|
-|6 data|Invalid source metadata, repeated OPEN or invalid batch|Keep the old record intact and inspect producer|
-|7 io|Source or persistence failure|Retry only after checking state|
-|8 cancelled|Local cancellation|Stop without publishing the incomplete result|
-
-A structurally unknown request with arguments is fatal. For a known, correctly shaped request, out-of-range integers can be answered with an error even when the positive CDDL would reject them. A denied authentication or invalid initial OPEN can end the transport with no application error. CDDL validates positive shapes only. Test sequence, consent, state transitions, framing and invalid cases independently.
-
-## 5. Media and durable import
-
-**Format 1** is a deliberately small subset of [Ogg Opus](https://www.rfc-editor.org/rfc/rfc7845.html). Use one logical stream, one serial number, consecutive page numbers from zero, valid page CRCs, first page BOS, final page EOS. No chaining, continued packets, empty segments or lacing value 255. Each packet fits one segment. Page 0 contains only a 19-byte OpusHead v1 with one channel, zero gain and mapping family 0. Page 1 contains only a valid OpusTags packet with bounded vendor and comment lengths. Both header granules are zero. Other pages contain mono [Opus](https://www.rfc-editor.org/rfc/rfc6716.html) packets of exactly 20 ms and 1…240 bytes each.
-
-Use the 48 kHz Opus granule clock. Non-final audio granules equal 960 × cumulative packet count. Final granule is greater than that number minus 960 and at most that number. Require nondecreasing granules. Subtract pre-skip and trim the tail. The difference between final granule and pre-skip is positive and divisible by 3. For the 10-second file, `(480312 − 312) / 3 = 160000` samples at 16 kHz, despite 501 container packets. **Live** uses raw mono 20 ms Opus packets without a container or pre-skip. The test source plays 500 of them. Validate every decoded packet and the final decoded length.
-
-**Format 2** is canonical little-endian PCM WAV. Use the 44-byte RIFF WAVE header with a 16-byte fmt chunk, PCM 1, 1 channel, 16,000 Hz, 32,000 bytes/s, block align 2 and 16 bits/sample. One data chunk starts at byte 36 with payload from byte 44. RIFF size equals file size − 8. Data length equals file size − 44 and is even and positive. No optional chunks or trailing bytes. Use [media.dart](../dart/lib/src/media.dart) as the profile validator, followed by a real decoder.
-
-For interruption recovery keep a private temporary file and a durable offset. Flush data before advancing the checkpoint. On reconnection authenticate again, enumerate and verify the same device pin, object ID, revision, length, digest and format. Truncate any unacknowledged tail. Fail safely if a file vanished or changed. Validate complete SHA-256, structure, decoder output and destination durability before reporting success. Never overwrite an existing local entry on mismatch. A user stop during an in-flight request may close the transport. A one-shot source may delete its copy after the first read closes. Resume works only while the same revision is available.
-
-## 6. Interoperability and change control
-
-Run [the conformance steps](TESTING.md). The [C core](../core/lx_device.c) takes just one decrypted body and returns one body or 0 for fatal errors. [The TLS driver](../core/lx_secure.c) adds framing and first-OPEN admission. [The Python port](../reference/python/session.py) uses a different CBOR and TLS stack. Implementers should compare against both. An implementation on another chip needs no product source, private addresses, company identifier or application change.
-
-Keep experimental changes out of wire 1 until all constants, grammar, fixtures, tests and clients agree. Incompatible framing, new mandatory rights or a changed media contract require a distinct negotiated profile. Unknown flags or versions fail closed. Keep the original sample and the old fixtures available for regression. A passing local test does not grant certification or access to any other protocol.
+- `1 unsupported`는 기능, `2 denied`는 현재 권한을 확인합니다. 거절된 작업을 자동으로 다시 요청하지 않습니다.
+- `3 busy`, `11 recording`, `14 power`는 작업·녹음·전원 상태가 바뀐 뒤 다시 시도합니다.
+- `4 stale`, `9 conflict`는 매체·선택·편집 기준을 다시 확인합니다. 자동으로 덮어쓰지 않습니다.
+- `5 range`, `6 data`, `13 integrity`는 입력, 구조와 전체 내용을 검사합니다. 불완전한 자료를 원본으로 노출하지 않습니다.
+- `7 io`, `10 space`, `12 no_media`는 장치와 여유 공간을 확인합니다. `8 cancelled`에서는 취소 이후 새 완료 표시가 남지 않게 합니다.

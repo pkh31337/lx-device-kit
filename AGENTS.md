@@ -1,23 +1,34 @@
-# LX Device Kit implementation guide for coding agents
+# LX Device Kit을 이용한 작업 순서
 
-Scope is this directory and descendants. Commands start in the directory that contains `kit.py`. The kit must work as an independent tree. Use the same implementation path when this directory is embedded in a larger checkout.
+이 지침은 이 키트의 소스와 예제에 적용합니다. 첫 목표는 컴퓨터에서 합성음을 온전히 읽는 것입니다. 실제 기기 이름, 인증 정보, 녹음과 식별 가능한 로그는 예제로 쓰지 않습니다.
 
-## First read
+## 1. 대상을 정하기
 
-1. Read [README.md](README.md), [SECURITY.md](SECURITY.md), [the porting guide](docs/PORTING.md) and [the complete wire contract](docs/PROTOCOL.md). For a breadboard, also read [START.md](docs/START.md). Treat the user-selected board revision and its official pinout as authoritative for hardware.
-2. Parse [profile.json](protocol/profile.json), [lx.cddl](protocol/lx.cddl) and [cases.json](protocol/cases.json) before implementing messages. The profile lists UUIDs, direction, capability bits, limits, statuses, formats and sample digest. Fixtures use raw CBOR hex without lengths. A null reply means disconnect. Resolve a disagreement by reproducing it with a test and explaining it.
-3. Start with `python3 kit.py check`. Record tool versions and any missing optional dependencies. Never require ESP-IDF to run the basic C11 and Python checks.
+1. [시작 안내](README.md)를 읽고 Python 3.11 이상에서 `python3 kit.py doctor`와 `python3 kit.py check`를 실행합니다. 컴퓨터와 C11 컴파일러만으로 시작합니다.
+2. [이식 안내](docs/PORTING.md)에서 필요한 기능과 파일을 고릅니다. 새 C 기기는 `python3 kit.py new ../my-recorder --name "첫 녹음기"`로 만들고 `python3 kit.py test-project ../my-recorder`로 확인합니다. 실행할 소스는 먼저 검토합니다.
+3. [실습](docs/FIELD.md)에서 보드, 배선과 도구 버전을 확인합니다. `build`는 새 출력 폴더에 컴파일만 합니다. 기기를 바꾸는 작업은 대상 보드의 연결, 복구 방법과 사용자 지시를 먼저 확인합니다.
 
-## Work from a small, verifiable target
+여러 파일을 다루려면 [저장공간 실습](docs/PORTING.md#practice)으로 이어갑니다. 새 폴더에 `python3 kit.py new ../practice --recorder`를 실행한 뒤 `python3 kit.py test-project ../practice --sanitize`로 확인합니다. 이 폴더는 컴퓨터에서만 쓰세요. 실물 기기의 등록과 승인을 모의 코드로 대체하지 마세요.
 
-- Unless specified otherwise, create a **new** directory with `python3 kit.py new out/my-board --name "My Board"`. Read `device.json` and `source.c` there. Adapt the file provider first. Use `python3 kit.py test-project out/my-board` after each change. This runs C code, so inspect third-party sources first.
-- Reuse [lx_source](core/include/lx_device.h) for storage, [lx_secure](core/include/lx_secure.h) or a production TLS library for transport security, and [the reference radio](examples/esp32s3/main/radio.c) for ordering. For another language compare with [the Python port](reference/python/session.py). Avoid hard-coded model names, addresses, file titles, legacy services and product update paths.
-- Explicitly name the exact board revision, flash size, BLE stack, owner approval method, indicator, power source and requested capabilities. Unknown pin mappings stay unresolved. Continue with computer-only work. Use the included pin map only for the documented reference board.
-- Get file read working first. Grant no automatic capture, upload, delete, update, Wi-Fi or arbitrary file access. Verify full local approval of both certificate fingerprints. Never skip approval in a physical build. Use synthetic inputs only for fixtures. Keep keys, identities, recordings and measurements outside source and build artifacts.
-- Building a binary does not authorize flashing, pairing, recording, revoking a grant, erasing a device, uploading content or making a repository public. Require a specifically authorized target for those actions. Follow [Apache-2.0](LICENSE) for the kit and check [third-party terms](THIRD_PARTY.md) for any dependencies you distribute.
-- For changes to a generated project, also run `python3 kit.py interop --project out/my-board` when the TLS toolchain is available. This compares the name and content through a real host TLS session.
-- For protocol changes, update profile, grammar, fixtures, C, Dart, Python, manual and negative tests together. For compatible device work keep wire 1 fixed. Do not relax the checks to accept a failing implementation.
+## 2. 바꿀 곳 찾기
 
-## Deliver evidence
+- **규격**은 [profile.json](protocol/profile.json)의 명령·권한·한도와 [lx.cddl](protocol/lx.cddl)의 자료형을 함께 따릅니다. [cases.json](protocol/cases.json)은 공통 예시입니다. 차이가 있으면 [필드와 오류 규칙](docs/PROTOCOL.md) 및 각 구현을 대조하고, 재현 시험을 추가한 뒤 바로잡습니다.
+- **규격을 고칠 때**는 `python3 -B scripts/generate.py --write`로 C와 Dart 상수를 만듭니다. 생성된 파일만 따로 고치지 않습니다. C, Dart, 독립 Python의 동일 사례와 잘못된 입력을 함께 검증합니다.
+- **기기**는 [C 콜백](include/lx_device.h)과 [파일 한 건 예제](examples/portable/source.c)로 시작합니다. 보드별 입출력과 공통 저장·전송을 분리합니다. 기기가 실제 지원하는 기능만 알리고 매 요청에서 승인 범위를 확인합니다. 연결이 끝날 때 파일, 대기 중인 작업과 임시 네트워크를 닫습니다.
+- **앱**은 [Dart API](dart/lib/lx_device.dart), [첫 파일](dart/bin/first_record.dart), [등록](docs/PAIRING.md) 순으로 확인합니다. 미지원 기능을 감추고, 실패나 취소 뒤에 원본과 기존 등록을 보존합니다.
+- **상호운용**은 [Python 제공자와 수신기](reference/python/)로 대조합니다. 저장, 음성, Wi-Fi와 업데이트는 [기능별 시험](docs/TESTING.md)의 해당 행을 실행합니다.
 
-Run [TESTING.md](docs/TESTING.md) for touched layers. Include changed files, exact commands, target, capability mask, image digest if built, what passed, what failed and every missing real-device check. Separate host simulation, compilation, physical observations and release decisions. A virtual one-hour run, a fake adapter and a complete form do not certify hardware. Never fabricate field results.
+## 3. 완료 확인
+
+- `python3 kit.py check`가 20,935바이트와 160,000표본을 확인해야 합니다. Dart를 바꿨으면 `(cd dart && dart pub get && dart analyze)`와 `python3 kit.py check --dart`를 실행합니다.
+- 저장과 전송을 바꾼 경우 `python3 kit.py check --full --sanitize` 및 관련 상호운용 시험을 실행합니다. 보드 빌드, 모의 연결과 실제 기기 시험은 구분해 보고합니다. 실패한 단계와 시험하지 못한 항목도 남깁니다.
+- 배포에 필요한 새 파일은 [소스 목록](SOURCE_FILES.txt)에서 한 경로씩 검토합니다. `python3 kit.py audit` 후 별도 폴더에 푼 ZIP에서 예제를 다시 실행합니다. 이 과정은 로컬에서 끝납니다. 사용자 확인 없이 배포하거나 하드웨어의 보호 설정을 바꾸지 않습니다.
+
+<a id="english"></a>
+## Working with LX Device Kit
+
+1. Read [the English guide](README.en.md). Run `python3 kit.py doctor` and `python3 kit.py check` from the SDK root. Confirm 20,935 bytes and 160,000 valid samples.
+2. Start a new workspace with `python3 kit.py new ../my-recorder --name "Desk recorder"`. Inspect it before `python3 kit.py test-project ../my-recorder`. Keep the [storage exercise](docs/PORTING.en.md#practice) on the host.
+3. Read the [wire format](docs/PROTOCOL.en.md) alongside the profile, CDDL and cases. After changing the contract run `python3 -B scripts/generate.py --write` and retest C, Dart and Python. Keep grants and local consent checks on the device.
+4. For Dart run `(cd dart && dart pub get && dart analyze)` and `python3 kit.py check --dart`. For capture, storage or transfer changes run `python3 kit.py check --full --sanitize`. Follow the [test guide](docs/TESTING.en.md) for hardware and independent checks.
+5. Use synthetic material only. Never commit identities, addresses, private keys, field logs or recordings. Review each source path, run `python3 kit.py audit` and test a fresh export. Distinguish host tests, builds and physical observations. Obtain explicit authorization before flashing hardware, changing protections or publishing.

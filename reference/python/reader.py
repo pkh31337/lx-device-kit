@@ -12,16 +12,28 @@ import time
 from bleak import BleakClient, BleakScanner
 from bleak.exc import BleakError
 from OpenSSL import SSL
-from lxwire import SERVICE, BOOT, RX, TX, SAMPLE
+from lxwire import SERVICE, BOOT, RX, TX
+from tone import SAMPLE
 from session import Reader, pins
 from tlsio import Channel, Identity
 
 
+def fragment(hello, mtu=23):
+    if (len(hello)!=6 or hello[:4]!=b'LX\x02\x00' or type(mtu) is not int or mtu<23):
+        raise ValueError('wrong ATT or bootstrap')
+    offered=int.from_bytes(hello[4:], 'big')
+    if not 20<=offered<=512:
+        raise ValueError('wrong fragment limit')
+    return min(mtu-3, offered)
+
+
 class Link:
     def __init__(self):
-        self.queue=asyncio.Queue(maxsize=128)
+        # One wire 2 response plus TLS overhead can span more than 200 indications.
+        self.queue=asyncio.Queue(maxsize=416)
         self.closed=False
         self.inflight=0
+        self.fragment=20
 
     def stop(self, *_):
         self.closed=True
@@ -51,15 +63,15 @@ class Link:
         self.rx=required(RX,'write')
         self.tx=required(TX,'indicate')
         hello=bytes(await client.read_gatt_char(boot))
-        if (len(hello)!=6 or hello[:4]!=b'LX\x01\x00' or
-                not 20<=int.from_bytes(hello[4:],'big')<=512):
-            raise ValueError('wrong protocol')
+        self.fragment=fragment(hello, getattr(client, 'mtu_size', 23))
         self.client=client
         await client.start_notify(self.tx,self.value)
 
     async def send(self, data):
         if self.closed:
             raise ConnectionError('closed')
+        if not 0 < len(data) <= self.fragment:
+            raise ValueError('oversized ATT write')
         await self.client.write_gatt_char(self.rx,data,response=True)
 
     async def receive(self):
@@ -71,7 +83,7 @@ class Link:
 
 
 async def read(identity, link, approve, *, enroll, revoke=False, progress=None):
-    channel=Channel(identity,link,enrollment=enroll,limit=20)
+    channel=Channel(identity,link,enrollment=enroll,limit=link.fragment)
     try:
         await channel.handshake()
         if enroll:

@@ -7,6 +7,7 @@ typedef struct {
     uint64_t (*millis)(void);
     void (*wait_ms)(unsigned);
     bool (*confirm_live)(void);
+    bool (*authorized)(uint32_t *grants);
     void (*indicator)(bool);
     uint64_t started;
     uint32_t frame;

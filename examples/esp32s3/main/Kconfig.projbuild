@@ -1,18 +1,15 @@
-menu "LX starter"
+menu "LX Device Kit"
     config LX_DEMO_NAME
-        string "Name after authentication"
+        string "Name after enrollment"
         default "My Device"
-    config LX_FILES
-        bool "Read-only sample"
-        default y
     config LX_LIVE
-        bool "Locally authorized live tone (no microphone)"
-        default n
+        bool "Also offer a locally approved synthetic live signal"
     config LX_BUTTON
-        bool "Local button on GPIO6"
-        default n
+        bool "Momentary button on GPIO6, DevKitC v1.1 only"
     config LX_PDM
-        bool "Physical button and local PDM demonstration"
-        depends on LX_BUTTON && LX_FILES && SPIRAM
-        default n
+        bool "Local PDM capture with consent and visible indicator"
+        depends on LX_BUTTON && SPIRAM && !LX_LIVE
+    config LX_USB_EXERCISE
+        bool "RAM only, USB Serial/JTAG, no external pins, new identity at each start"
+        depends on !LX_BUTTON && !LX_PDM && ESP_CONSOLE_USB_SERIAL_JTAG
 endmenu

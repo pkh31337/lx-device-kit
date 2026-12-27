@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="504" viewBox="0 0 1080 504" role="img" aria-labelledby="title description">
+<title id="title">기기 등록부터 재생까지</title><desc id="description">기기 선택, 양쪽 확인, 권한 확인, 파일 재생을 설명하는 화면 그림입니다.</desc>
+<defs><linearGradient id="night" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#0D1A30"/><stop offset="1" stop-color="#1B3447"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#88BFDF" opacity="0.19"/></pattern></defs>
+<rect x="0" y="0" width="1080" height="504" rx="28" fill="url(#night)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1080" height="504" rx="28" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<text x="145" y="54" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#62E4BE" text-anchor="middle">01   검색</text>
+<rect x="34" y="85" width="223" height="363" rx="32" fill="#070E1C" stroke="#718EAB" stroke-width="3"/>
+<rect x="114" y="100" width="62" height="7" rx="4" fill="#364A64" stroke="none" stroke-width="1"/>
+<rect x="108" y="428" width="76" height="5" rx="2" fill="#8797AF" stroke="none" stroke-width="1"/>
+<text x="54" y="157" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">기기 추가</text>
+<rect x="52" y="182" width="187" height="70" rx="12" fill="#1A2E47" stroke="none" stroke-width="1"/>
+<circle cx="77" cy="217" r="9" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<text x="97" y="225" font-weight="600" font-size="21" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">LX · …</text>
+<text x="215" y="226" font-weight="600" font-size="28" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#91BBFF" text-anchor="start">›</text>
+<rect x="54" y="350" width="183" height="45" rx="22" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<text x="145" y="380" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">본체에서 승인하기</text>
+<text x="409" y="54" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#91BBFF" text-anchor="middle">02   지문 대조</text>
+<rect x="298" y="85" width="223" height="363" rx="32" fill="#070E1C" stroke="#718EAB" stroke-width="3"/>
+<rect x="378" y="100" width="62" height="7" rx="4" fill="#364A64" stroke="none" stroke-width="1"/>
+<rect x="372" y="428" width="76" height="5" rx="2" fill="#8797AF" stroke="none" stroke-width="1"/>
+<text x="318" y="157" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">등록 확인</text>
+<text x="318" y="203" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">기기 지문</text>
+<rect x="319" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="335" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="351" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="367" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="383" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="399" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="415" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="431" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<rect x="447" y="218" width="10" height="8" rx="4" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<circle cx="488" cy="220" r="16" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<path d="M481 220l5 5 10 -11" stroke="#101D31" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="318" y="267" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">폰 지문</text>
+<rect x="319" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
+<rect x="335" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
+<rect x="351" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
+<rect x="367" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
+<rect x="383" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
+<rect x="399" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
+<rect x="415" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
+<rect x="431" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
+<rect x="447" y="282" width="10" height="8" rx="4" fill="#C5B3FF" stroke="none" stroke-width="1"/>
+<circle cx="488" cy="284" r="16" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<path d="M481 284l5 5 10 -11" stroke="#101D31" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="318" y="350" width="183" height="45" rx="22" fill="#91BBFF" stroke="none" stroke-width="1"/>
+<text x="409" y="380" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">둘 다 일치합니다</text>
+<text x="673" y="54" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#FFCB87" text-anchor="middle">03   권한 확인</text>
+<rect x="562" y="85" width="223" height="363" rx="32" fill="#070E1C" stroke="#718EAB" stroke-width="3"/>
+<rect x="642" y="100" width="62" height="7" rx="4" fill="#364A64" stroke="none" stroke-width="1"/>
+<rect x="636" y="428" width="76" height="5" rx="2" fill="#8797AF" stroke="none" stroke-width="1"/>
+<text x="582" y="157" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">기기 연결</text>
+<circle cx="601" cy="219" r="16" fill="#62E4BE" stroke="none" stroke-width="1"/>
+<path d="M594 219l5 5 10 -11" stroke="#101D31" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="628" y="226" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">원본 읽기</text>
+<path d="M582 259h182" stroke="#304761" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="582" y="301" font-weight="600" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">세부 설정</text>
+<text x="743" y="302" font-weight="600" font-size="28" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">›</text>
+<rect x="582" y="350" width="183" height="45" rx="22" fill="#FFCB87" stroke="none" stroke-width="1"/>
+<text x="673" y="380" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">확인</text>
+<text x="937" y="54" font-weight="600" font-size="25" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C5B3FF" text-anchor="middle">04   재생</text>
+<rect x="826" y="85" width="223" height="363" rx="32" fill="#070E1C" stroke="#718EAB" stroke-width="3"/>
+<rect x="906" y="100" width="62" height="7" rx="4" fill="#364A64" stroke="none" stroke-width="1"/>
+<rect x="900" y="428" width="76" height="5" rx="2" fill="#8797AF" stroke="none" stroke-width="1"/>
+<text x="846" y="157" font-weight="600" font-size="23" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#F6F9FE" text-anchor="start">저장공간</text>
+<text x="845" y="207" font-weight="600" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C5B3FF" text-anchor="start">Sample 01</text>
+<path d="M851 261v12" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M858 247v40" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M865 237v60" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M872 232v70" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M879 232v70" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M886 238v58" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M893 246v42" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M900 255v24" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M907 258v18" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M914 254v26" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M921 254v26" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M928 257v20" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M935 259v16" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M942 256v22" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M949 255v24" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M956 259v16" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M963 256v22" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M970 247v40" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M977 239v56" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M984 233v68" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M991 233v68" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M998 238v58" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1005 248v38" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1012 260v14" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1019 247v40" stroke="#C5B3FF" fill="none" stroke-width="3.4299999999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="845" y="335" font-weight="600" font-size="18" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="start">00:10</text>
+<rect x="846" y="350" width="183" height="45" rx="22" fill="#C5B3FF" stroke="none" stroke-width="1"/>
+<text x="937" y="380" font-weight="700" font-size="19" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#101D31" text-anchor="middle">폰으로 가져오기</text>
+<text x="540" y="483" font-weight="500" font-size="20" font-family="Pretendard,IBM Plex Sans KR,Apple SD Gothic Neo,Noto Sans CJK KR,Arial,sans-serif" fill="#C6D6E8" text-anchor="middle">화면 예시입니다. 등록할 때는 두 지문을 각각 끝까지 확인하세요.</text>
+</svg>

@@ -9,6 +9,7 @@ import 'package:basic_utils/basic_utils.dart';
 import 'package:crypto/crypto.dart';
 
 import 'byte_socket.dart';
+import 'profile.dart';
 import 'client_certificate.dart';
 
 /// A unique client credential for one device. Store [secret] only in platform secure storage.
@@ -51,8 +52,9 @@ final class LxIdentity {
           keyPbe: 'PBE-SHA1-3DES',
           certPbe: 'PBE-SHA1-3DES');
       try {
-        if (!Platform.isIOS)
-          ctx.useCertificateChainBytes(bytes, password: password);
+        // Register both in the shared TLS runtime. A key alone can leave
+        // the client without a certificate when the device requests it.
+        ctx.useCertificateChainBytes(bytes, password: password);
         ctx.usePrivateKeyBytes(bytes, password: password);
       } finally {
         bytes.fillRange(0, bytes.length, 0);
@@ -85,7 +87,7 @@ final class LxTls implements LxChannel {
   @override
   final String device;
   bool _closed = false;
-  final _rx = Uint8List(2306);
+  final _rx = Uint8List(LxWire.maxMessage + 2);
   Uint8List? _tx;
   int _sent = 0, _got = 0;
   Completer<Uint8List>? _response;
@@ -200,7 +202,7 @@ final class LxTls implements LxChannel {
     if (_closed) throw const SocketException('closed');
     if (_response != null || _tx != null)
       throw StateError('one request at a time');
-    RangeError.checkValueInInterval(body.length, 1, 2304);
+    RangeError.checkValueInInterval(body.length, 1, LxWire.maxMessage);
     final response = Completer<Uint8List>();
     _response = response;
     _tx = Uint8List(body.length + 2)

@@ -224,11 +224,11 @@ def exports(link):
             SVC+'/char1':Input(link,RX,'write'), SVC+'/char2':Output(link), AD:Advertisement(link)}
 
 
-async def one_session(link, identity, name, deadline, show=pins, approve=prompt_yes):
+async def one_session(link, identity, name, deadline, show=pins, approve=prompt_yes, *, recorder=False):
     async def work():
         await link.ready.wait()
         if not link.ended.is_set():
-            await serve(identity,link,name,deadline,show,approve)
+            await serve(identity,link,name,deadline,show,approve,recorder=recorder)
     job=asyncio.create_task(work())
     closed=asyncio.create_task(link.ended.wait())
     try:
@@ -279,7 +279,7 @@ async def main(args):
         deadline=time.monotonic()+90
         if args.pair:
             print('Pairing window open for 90 s.',flush=True)
-        await asyncio.wait_for(one_session(link,identity,name,deadline), 180)
+        await asyncio.wait_for(one_session(link,identity,name,deadline,recorder=args.recorder), 180)
     finally:
         link.stop()
         if advertising:
@@ -300,6 +300,7 @@ if __name__=='__main__':
     ap.add_argument('--adapter',required=True)
     ap.add_argument('--home',required=True,type=Path)
     ap.add_argument('--name',default='My Linux Board')
+    ap.add_argument('--recorder',action='store_true',help='Report the same sample as a read-only original')
     mode=ap.add_mutually_exclusive_group()
     mode.add_argument('--pair',action='store_true')
     mode.add_argument('--forget',action='store_true')

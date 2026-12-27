@@ -1,20 +1,174 @@
 {
-  "version": "0.1.0-dev.1",
-  "wire": 1,
-  "stage": "experimental",
+  "version": "0.2.0-dev.2",
+  "wire": 2,
+  "stage": "developer-preview",
   "service": "5f2cd356-611a-4e3b-b66c-d78a88c2b09d",
   "characteristics": [
-    {"id": "5f2cd357-611a-4e3b-b66c-d78a88c2b09d", "access": "read", "name": "bootstrap", "example_hex": "4c5801000200"},
-    {"id": "5f2cd358-611a-4e3b-b66c-d78a88c2b09d", "access": "write-with-response", "name": "rx"},
-    {"id": "5f2cd359-611a-4e3b-b66c-d78a88c2b09d", "access": "indicate", "name": "tx"}
+    {
+      "id": "5f2cd357-611a-4e3b-b66c-d78a88c2b09d",
+      "access": "read",
+      "name": "bootstrap",
+      "example_hex": "4c5802000200"
+    },
+    {
+      "id": "5f2cd358-611a-4e3b-b66c-d78a88c2b09d",
+      "access": "write-with-response",
+      "name": "rx"
+    },
+    {
+      "id": "5f2cd359-611a-4e3b-b66c-d78a88c2b09d",
+      "access": "indicate",
+      "name": "tx"
+    }
   ],
   "transport": "TLS 1.3 with mutual certificate authentication and explicit local pinning",
   "payload": "uint16be length + definite canonical CBOR",
-  "required": "core@1",
-  "capabilities": {"record.read@1": 1, "audio.live@1": 2},
-  "formats": {"ogg-opus-mono-20ms": 1, "wav-mono-pcm16le-16khz": 2},
-  "commands": {"open": 0, "info": 1, "read": 2, "close": 3, "live_start": 4, "live_pull": 5, "live_stop": 6, "revoke_self": 7},
-  "status": {"ok": 0, "unsupported": 1, "denied": 2, "busy": 3, "stale": 4, "range": 5, "data": 6, "io": 7, "cancelled": 8},
-  "limits": {"message": 2304, "read": 2048, "files": 32, "object": 16777216, "label": 64, "packets": 8, "packet": 240, "fragment": 512},
-  "sample": {"file": "vectors/ten-seconds.opus", "bytes": 20935, "sha256": "2b30e9cc0f4baded36fb56dcd4fb8e095d9379f602f972d27a7d05a7a8cb6b67", "samples16k": 160000, "duration_ms": 10000}
+  "required": "core@2",
+  "capabilities": {
+    "record.read": 1,
+    "audio.live": 2,
+    "state.read": 4,
+    "settings.read": 8,
+    "settings.write": 16,
+    "clock.set": 32,
+    "analysis.read": 64,
+    "analysis.write": 128,
+    "copy.read": 256,
+    "copy.write": 512,
+    "record.delete": 1024,
+    "copy.delete": 2048,
+    "wifi.bulk": 4096,
+    "firmware.update": 8192,
+    "track.read": 16384,
+    "peer.invite": 32768
+  },
+  "formats": {
+    "ogg-opus-mono-20ms": 1,
+    "wav-mono-pcm16le-16khz": 2,
+    "opaque-track": 3
+  },
+  "commands": {
+    "open": 0,
+    "info": 1,
+    "read": 2,
+    "close": 3,
+    "live_start": 4,
+    "live_pull": 5,
+    "live_stop": 6,
+    "revoke_self": 7,
+    "page": 8,
+    "snapshot": 9,
+    "state": 10,
+    "setting_get": 11,
+    "setting_set": 12,
+    "clock_set": 13,
+    "analysis": 14,
+    "copy": 15,
+    "delete": 16,
+    "wifi": 17,
+    "update": 18,
+    "cancel": 19,
+    "describe": 20,
+    "activity": 21,
+    "invite": 22,
+    "trial_ack": 23,
+    "catalog": 24,
+    "local_clock": 25
+  },
+  "status": {
+    "ok": 0,
+    "unsupported": 1,
+    "denied": 2,
+    "busy": 3,
+    "stale": 4,
+    "range": 5,
+    "data": 6,
+    "io": 7,
+    "cancelled": 8,
+    "conflict": 9,
+    "space": 10,
+    "recording": 11,
+    "no_media": 12,
+    "integrity": 13,
+    "power": 14
+  },
+  "limits": {
+    "message": 4608,
+    "read": 4096,
+    "integer": 9223372036854775807,
+    "page": 12,
+    "label": 64,
+    "packets": 8,
+    "packet": 240,
+    "fragment": 512,
+    "sequence": 4294967294
+  },
+  "bulk_timing": {
+    "join_seconds": 60,
+    "quiet_seconds": 12,
+    "minimum_seconds": 600,
+    "maximum_seconds": 3600,
+    "bytes_per_second": 65536,
+    "phone_join_seconds": 55,
+    "phone_quiet_seconds": 15,
+    "reply_margin_seconds": 15
+  },
+  "sample": {
+    "file": "vectors/ten-seconds.opus",
+    "bytes": 20935,
+    "sha256": "2b30e9cc0f4baded36fb56dcd4fb8e095d9379f602f972d27a7d05a7a8cb6b67",
+    "samples16k": 160000,
+    "duration_ms": 10000
+  },
+  "settings": {
+    "led": 1,
+    "gain": 2,
+    "haptic": 3,
+    "agc": 4,
+    "standby": 5,
+    "awake_seconds": 6,
+    "display": 7,
+    "volume": 8,
+    "face": 9,
+    "idle_motion": 10
+  },
+  "clock": "Unix milliseconds, or zero if unknown",
+  "enrollment": {
+    "panel": 1,
+    "qr": 2,
+    "usb": 4,
+    "sponsor": 8,
+    "previous": 16
+  },
+  "wake": {
+    "local": 1,
+    "usb": 2,
+    "standby": 4,
+    "lease": 8
+  },
+  "update_paths": {
+    "none": 0,
+    "usb": 1,
+    "publisher": 2
+  },
+  "previous": {
+    "service": "5f2cd35a-611a-4e3b-b66c-d78a88c2b09d",
+    "control": "5f2cd35b-611a-4e3b-b66c-d78a88c2b09d",
+    "max_ms": 120000
+  },
+  "catalog": {
+    "layouts": {
+      "generic": 0,
+      "recorder": 1
+    },
+    "states": {
+      "unknown": 0,
+      "missing": 1,
+      "ready": 2,
+      "recording": 3,
+      "busy": 4,
+      "fault": 5
+    },
+    "numbers": "hints only, zero if unavailable"
+  }
 }

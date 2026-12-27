@@ -1,119 +1,175 @@
-# 내 기기 만들기
+# 처음 이식하는 기기와 앱
 
-먼저 **읽기 전용 파일 한 건**을 앱에서 열어 보세요. 기기의 이름을 바꾸거나 다른 칩을 써도 파일을 읽는 순서와 시험은 같습니다. 구현하려는 쪽을 고르세요.
+[English](PORTING.en.md) · [첫 실습](../README.md) · [전송 순서와 한도](PROTOCOL.md) · [실물 기준](FIELD.md) · [검사 절차](TESTING.md)
 
-|목적|시작 코드|직접 정할 것|
-|---|---|---|
-|USB 실습 예제 사용|[첫 연결](START.md)|전용 보드 확인, 설치할 예제|
-|이름과 파일을 바꿔 첫 펌웨어 만들기|[C11 파일 예제](../examples/portable/source.c)|기기 이름, 합성 파일 한 개|
-|RTOS 또는 다른 MCU에 이식|[C 헤더](../core/include/lx_device.h)와 [보안 입출력](../core/include/lx_secure.h)|저장소 어댑터, GATT, 키 저장과 물리 승인|
-|Arduino API와 함께 사용|[setup과 loop](../examples/arduino/starter.cpp)|ESP-IDF에 코어를 구성요소로 연결|
-|Linux나 다른 언어로 독립 구현|[Python 서버와 클라이언트](../reference/python/)|BlueZ 어댑터, 로컬 터미널, 인증서 보관 위치|
-|폰 쪽 수신기 개발|[Dart 공개 인터페이스](../dart/lib/lx_device.dart)|검색·연결·전송·해제 수명, 키 저장, 사용자 동의, 재생|
+**시작 목표는 한 건을 올바르게 읽고 닫는 것입니다.** C로 된 기기 구현, Dart로 된 앱 구현과 Python 송수신 예제 중 필요한 쪽을 골라 쓰세요. ESP32-S3 예제는 BLE와 터미널을 연결하는 한 가지 구현입니다. 다른 칩은 같은 [통신 규격](../protocol/profile.json)을 구현하면 됩니다.
 
-## 1. 컴퓨터에서 작게 시작
+## 1. 내 기기에서 구현할 기능 정하기
 
-SDK 최상위에서 시작합니다. `out`은 로컬 실습 공간입니다. 다음 명령은 새 폴더만 만들고 어떤 USB 장치에도 쓰지 않습니다.
+| 첫 단계 | 기기에서 할 일 | 앱에서 확인할 일 |
+| --- | --- | --- |
+| 보드 없이 파일 한 건 | [C 예제](../examples/portable/source.c)의 이름을 정합니다. | Python이 목록을 읽고 10초 음원의 모든 바이트를 대조합니다. |
+| 기존 녹음기 | 읽기만 허용해 카드의 마감된 녹음을 제공합니다. | 등록 전에는 파일이 보이지 않습니다. 끊긴 뒤 같은 파일을 이어받습니다. |
+| 실시간 수신 | 사용자가 기기에서 시작한 녹음을 구독하게 합니다. | 중간부터 받았거나 빠진 구간을 표시합니다. 기기의 원본은 따로 검증합니다. |
+| 전체 기능 | 필요한 아래 행을 하나씩 추가합니다. | 실제 허용한 기능에만 버튼을 표시합니다. 요청할 때 다시 검사합니다. |
 
-```sh
-python3 kit.py check
-python3 kit.py new out/my-board --name "내 첫 보드"
-python3 kit.py test-project out/my-board
-```
+보드에서 사용하지 않는 기능은 `caps`에서 빼세요. 각 연결에서 승인한 기능만 `grants`에 포함합니다. 등록이 끝난 후 펌웨어가 새 기능을 추가해도 이미 허용한 권한을 자동으로 늘리지 않습니다.
 
-기본 출력의 마지막에는 `custom source: 20935 bytes, 47 reads, no radio`가 있습니다. 기존 폴더에는 덮어쓰지 않습니다. 이미 만들었다면 `new`를 건너뜁니다.
-
-- `device.json`에는 `{"wire":1,"name":"내 첫 보드"}` 두 필드만 둡니다. 이름은 공백만으로 구성할 수 없고 제어문자를 제외한 UTF-8 1~64바이트입니다. 템플릿은 이를 C 문자열용 바이트로 변환합니다. 보드에서 `name`으로 바꾼 값은 NVS에 남아 새 기본 이름보다 우선합니다.
-- `sample.opus`는 단일 모노 Ogg Opus입니다. 이 템플릿은 플래시에 넣을 **256 KiB 이하**의 파일만 받습니다. [wire의 객체 한도](PROTOCOL.md)는 별개입니다. `python3 kit.py sample out/my-board/sample.opus`로 형식·크기·샘플 수·해시를 봅니다. `--libopus`에 신뢰하는 로컬 라이브러리 파일을 지정하면 디코딩도 검사합니다. 개인 녹음은 사용하지 마세요.
-- `source.c`가 제작자의 코드입니다. 첫 수정은 `Sample 01`을 다른 짧은 제목으로 바꾸는 정도면 충분합니다. 다시 `test-project`를 실행합니다. 실제 파일, 판본, 읽기 범위를 대조합니다. `--sanitizers`는 지원하는 Clang 또는 GCC에서 사용합니다.
-- 생성되는 `factory.h`와 `sample.inc`를 직접 고치지 않습니다. 파일 원본이나 `device.json`을 고치고 다시 빌드합니다. 다른 사람이 보낸 C 코드, 라이브러리나 빌드 스크립트는 검토한 뒤 실행하세요.
-
-### 직접 만든 코드를 앱 수신기와 대조
-
-[연결 시험](TESTING.md)의 도구가 준비됐다면 `python3 kit.py interop --project out/my-board`를 실행합니다. 의존성 캐시가 있으면 `--offline`을 붙입니다. 신뢰하는 프로젝트의 `source.c`만 사용하세요. 기본 시험 후 사용자 코드와 Dart가 세 번 연결합니다. 첫 연결에서 실제 이름·목록을 확인하고 두 번째 연결에서 중단합니다. 세 번째 연결에서 나머지를 받아 모든 바이트와 유효 표본 수를 대조하고 권한을 회수합니다. `custom C provider ↔ Dart`가 보이면 이 과정이 끝난 것입니다. 승인 동작은 컴퓨터 모의 시험 전용입니다.
-
-### 필수 콜백 세 개와 정리 한 개
-
-[예제](../examples/portable/source.c)는 `lx_file_source(const char *name)`에서 `lx_source`를 값으로 반환합니다. 참조가 끝날 때까지 이름과 `ctx`의 수명을 유지합니다.
-
-|호출|구현 방법|오류일 때|
-|---|---|---|
-|`count(ctx)`|현재 연결에서 바뀌지 않는 스냅샷의 항목 수, 0~32|열 수 없으면 열기 자체를 중단하고 다시 연결|
-|`list(ctx, index, out)`|0부터 시작하는 항목을 열고 `lx_record`를 완전히 채움|범위를 벗어나면 `LX_BAD_RANGE`, 목록이 바뀌면 `LX_STALE`|
-|`read(ctx, record, offset, out, length)`|ID와 판본을 대조하고 지정 범위의 바이트를 **정확한 개수**만큼 채움|판본 변경은 `LX_STALE`, 읽기 실패는 `LX_IO`. 일부만 채운 뒤 성공을 반환하지 않음|
-|`close(ctx, record)`|파일, 버퍼와 잠금 해제|여러 정리 경로가 겹쳐도 안전하게 구현|
-
-기본 예제는 합성 파일 해시 앞 16바이트를 ID로, 1을 판본으로 씁니다. 실제 저장소는 파일마다 지속되는 고유 ID를 두고 편집할 때 판본을 올리세요. 목록 순번과 파일명은 ID가 될 수 없습니다. 단일 파일 템플릿의 시험은 해당 파일 그대로를 기대합니다. 항목 수나 파일 출처를 확장하면 같은 검사를 자신의 고정된 합성 자료로 추가하세요.
-
-<a id="s3"></a>
-## 2. 전용 ESP32-S3에서 실행
-
-[ESP-IDF 5.5.6](https://docs.espressif.com/projects/esp-idf/en/v5.5.6/esp32s3/get-started/index.html)과 대상 도구를 설치한 다음 저장소 경로에 맞게 `export.sh`를 실행합니다. `idf.py --version`과 `python --version`을 확인합니다. SDK 경로에 빌드 도구에서 해석할 수 없는 특수문자가 없도록 합니다.
+## 2. C에서 첫 파일 바꾸기
 
 ```sh
-python kit.py build --profile base
-python kit.py build --profile base --project out/my-board
+python3 kit.py new ../my-recorder --name "첫 녹음기"
+python3 kit.py test-project ../my-recorder --sanitize
 ```
 
-첫째 결과는 `out/esp/base/image`, 둘째는 `out/esp/custom-base/image`입니다. `manifest.json`에 정확한 대상, 플래시 위치, 바이트 수와 SHA-256이 있습니다. 기본 파일은 0x0 부트로더, 0x8000 파티션 표, 0x10000 앱 세 개입니다. 빈 보드나 같은 예제인지 반드시 확인합니다. 직접 만든 예제는 [명령행 설치](START.md#usb)의 `--image` 경로를 둘째 경로로 바꾸세요.
+- `device.json`에는 `{"wire": 2, "name": "첫 녹음기"}`가 들어갑니다. 이름은 빈칸뿐인 값이나 제어 문자를 제외한 UTF-8 1~64바이트입니다. 이름을 바꿔 시험을 반복해 보세요.
+- `sample.opus`가 기기에 내장될 모노 Ogg Opus입니다. `new`의 `--sample`로 직접 만든 짧은 합성음을 지정할 수 있습니다. 이 예제에는 256 KiB 한도가 있습니다.
+- `source.c`는 빌드 과정에서 생성되는 `sample.inc`를 사용합니다. [lx_source](../include/lx_device.h)의 읽기 콜백 네 개와 이름을 돌려줍니다. 사용자 코드를 컴파일하고 실행하므로 신뢰하는 폴더에서만 시험하세요.
+- `test-project`가 확인하는 대상은 읽기 전용 파일 **한 건**입니다. 여러 파일의 구현은 [목록과 중단 시험](../scripts/session.py)을 사용하세요. 시험용 고정 승인은 로컬 파이프에만 있으며 실제 보드에서는 [링크 코드](../esp/lx_pair.c)가 인증을 맡습니다.
 
-|선택|기능|추가 조건|
-|---|---|---|
-|`base`|파일 한 건, USB에서 승인|`--project` 사용 가능|
-|`button`|파일과 GPIO6 순간 버튼|`--project` 사용 가능|
-|`live`|실시간 전용 10초 합성음|기본 음원만 허용. 재생할 때마다 현장 승인|
-|`pdm`|내장 파일과 3초 RAM WAV|버튼, PDM 마이크, 현장 동의와 신호 확인 후 사용|
+| 함수 | 필요한 결과 | 실패할 때 |
+| --- | --- | --- |
+| `view` → `snapshot` | 16바이트 매체 ID, 목록 세대, 보이는 건수, 한 파일의 최대 크기 | 카드가 없으면 `LX_NO_MEDIA`, 녹음 우선이면 `LX_RECORDING` |
+| `list` | 순번에 해당하는 정확한 파일 ID, 트랙, 판본, 길이, SHA-256, 형식과 제목 | 마지막을 벗어나면 `LX_RANGE`, 목록이 바뀌면 `LX_STALE` |
+| `read_file` → `read` | 선택한 판본의 지정 위치에서 요청 바이트를 모두 읽음 | 매체·판본·파일이 달라지면 읽기를 중단하고 목록을 다시 얻습니다. |
+| `close_file` → `close` | 선택 해제와 파일 핸들 반환 | 연결이 끊겨도 같은 정리가 가능해야 합니다. |
 
-기본 파일만 바꿀 때는 `--sample out/my-board/sample.opus`를 사용합니다. `--project`와 조합할 수 없습니다. 설정을 바꿨다면 새 `--out` 폴더에서 빌드하세요. 생성된 이미지나 `sdkconfig`를 다른 기판에 재사용하지 않습니다.
+고정 합성음은 내용에서 매체 ID를 정합니다. 실제 카드는 고유한 매체 ID를 저장하고 교체를 구분하세요. 각 녹음과 녹음 시작 시점에도 고유한 ID가 필요합니다. 중복 판정에는 기기, 매체, 녹음 ID, 트랙, 판본, 길이와 전체 해시가 들어갑니다. 제목·순번·시각은 화면 표시용입니다.
 
-### Arduino 사용
+<a id="practice"></a>
 
-[Arduino-ESP32 3.3.7 소스](https://github.com/espressif/arduino-esp32/tree/3.3.7)를 `arduino`라는 디렉터리에 준비합니다. [ESP-IDF 구성요소 방식](https://docs.espressif.com/projects/arduino-esp32/en/latest/esp-idf_component.html)입니다. `setup`과 `loop`에서 같은 C 코어를 사용합니다. 이 예제는 Arduino IDE 보드 메뉴와 별개입니다.
+### 컴퓨터에서 저장공간까지 연결하기
+
+마이크와 SD 카드 없이도 여러 건을 읽고, 폰의 사본과 녹음 결과를 따로 관리할 수 있습니다. 새 폴더를 고르고 SDK에서 아래 두 명령을 실행하세요. macOS는 C 컴파일러를 사용합니다. Linux에서는 OpenSSL 개발 헤더와 `libcrypto`도 준비하세요. 직접 검토한 소스만 컴파일하고 실행하세요.
 
 ```sh
-python kit.py build --profile base --arduino "$ARDUINO_SRC"
+python3 kit.py new ../practice --name "책상 위 녹음기" --recorder
+python3 kit.py test-project ../practice --sanitize
 ```
 
-`ARDUINO_SRC`는 위 소스 폴더의 절대 경로입니다. 결과는 `out/esp/arduino-base/image`입니다. 코어 자동 시작과 선택 라이브러리 다운로드를 끕니다. NVS 초기화에 실패하면 작업을 중단합니다. 커스텀 스케치에서 키 저장소를 자동으로 지우지 마세요. 기본 설치 묶음은 ESP-IDF 예제 네 개만 사용합니다.
+첫 명령은 프로젝트를 만듭니다. 두 번째 명령은 프로젝트 밖의 임시 공간에 매번 새 카드를 만듭니다. 같은 합성음이라도 번호, 녹음 ID와 시작 시간이 다른 13건입니다. 두 번째 페이지의 한 건을 지웠을 때 나머지 12건이 남아야 합니다. 카드가 있던 임시 폴더는 시험이 끝나면 사라집니다.
 
-## 3. 다른 칩에 이식
+| 터미널의 표시 | 기기와 폰에서 일어나는 일 | 확인할 결과 |
+| --- | --- | --- |
+| `read` | 양쪽 모두 읽기만 허용 | 목록 두 페이지와 마지막 녹음이 일치합니다. |
+| `device` 또는 `phone` | 한쪽에서만 관리 허용 | 사본을 쓰거나 원본을 지울 수 없습니다. |
+| `withdraw` | 연결 직후 기기에서 관리 권한 철회 | 쓰기를 거절합니다. 목록을 새로 읽어 원본을 확인합니다. |
+| `both` | 양쪽에서 관리 허용 | 사본 이어 쓰기, 결과 확인, 잘못된 삭제 요청 거절, 선택한 원본 한 건 삭제를 확인합니다. |
 
-1. [profile.json](../protocol/profile.json)과 [PROTOCOL.md](PROTOCOL.md)를 먼저 읽습니다. `core/lx_device.c`는 C11, 표준 헤더만 씁니다. `lx_init`으로 연결마다 별도 세션을 만들고, 인증·승인이 끝난 뒤 **복호화된 CBOR 본문**만 `lx_handle`에 넘깁니다. 반환 길이 0은 즉시 종료입니다. 모든 종료 경로에서 `lx_end`를 호출합니다.
-2. [파일 예제](../examples/portable/source.c)에서 저장소 부분만 옮깁니다. 장치 ID, 시리얼 번호, 회원 정보가 필요 없습니다. 기본 `caps = LX_CAP_FILES`로 시작합니다.
-3. TLS 1.3이 준비된 플랫폼은 [Mbed TLS 어댑터](../core/lx_secure.c)를 참고합니다. `lx_make_identity`는 기기마다 처음 한 번만 호출하고 저장 실패 시 등록을 열지 않습니다. `lx_serve`는 길이, 승인, 세션 종료와 메모리 정리를 담당합니다. `rx/tx`는 제한 시간과 순서를 지키는 바이트 스트림입니다. `candidate`에서 신원을 걸러 내고 `approve`에서 현장 대조 후 접근 권한을 확정합니다. `active`에서 회수와 중단을 확인합니다.
-4. [GATT 예제](../examples/esp32s3/main/radio.c)처럼 RX write with response와 TX indicate를 직렬화합니다. 무선 콜백에서는 전달과 통지만 하고 TLS·저장·사용자 대기는 작업 스레드에 둡니다. 읽기 제한 2,048과 패킷 조각 20은 서로 다릅니다. 큐가 넘칠 때는 연결을 끝냅니다.
-5. 파일만 되는 보드의 시험을 통과한 뒤에만 실시간 기능을 검토합니다. 실시간 전용이면 `LX_CAP_LIVE`와 `start, pull, stop` 세 개로 시작해도 됩니다. [합성음 제공자](../examples/tone/tone.c)에서 승인, 표시, 최대 8패킷 묶음, 절대 프레임 번호와 정리 방식을 확인하세요.
-6. 배터리, 실제 마이크, 메모리 카드, 외장 PSRAM과 제품별 핀은 이식 대상에 맞게 별도 검토합니다. 작은 MCU에서 TLS와 승인 UX를 감당할 수 없으면 전용 게이트웨이를 별도 기기로 설계하고, 인증 절차를 그대로 유지합니다.
+마지막 줄에 기기 이름과 `13 originals, 2 pages`가 보이면 성공입니다. 처음에 쓴 이름을 `device.json`에서 바꾼 뒤 두 번째 명령을 다시 실행해 보세요. 출력 이름이 바뀌어도 각 시험에서 권한을 확인하는 과정은 같습니다.
 
-## 4. Python으로 첫 독립 기기 만들기
+**어디를 수정할까요?** [예제의 source.c](../examples/recorder/source.c)는 카드 연결과 잠금, 기기 상태, 목록 요약을 담당합니다. 먼저 `identity`의 모델명과 판 이름을 바꿔 보세요. 목록을 읽고 사본과 결과를 보관하는 코드는 [공통 녹음기](../lx_recorder.c)에서 가져옵니다. 파일 수는 [로컬 실행기](../tests/recorder_host.c)가 정한 실습 조건입니다. 이 숫자가 저장 한도는 아닙니다.
 
-[교차 시험](TESTING.md#cross)으로 패키지와 호스트 연결부터 확인하세요. Linux에서는 주변기기 광고와 GATT 서버 역할을 지원하는 전용 BlueZ 어댑터를 준비합니다. 아래 `hci1`은 예시입니다. 공유 중인 어댑터와 기존 등록을 변경하지 마세요. 로컬 개인 폴더는 키를 담으므로 소스 밖에 둡니다.
+**실물로 옮길 때**는 [등록 절차](PAIRING.md)를 먼저 구현하세요. 실습은 로컬 프로세스 사이에서 승인과 저장공간을 흉내 냅니다. 예제의 가짜 매체 용량, 단일 스레드용 잠금과 모의 등록을 제품에 사용하지 마세요. `test-project`만 이 프로젝트를 받습니다. 실제 장치에는 아래의 하드웨어별 연결부가 필요합니다. 초기에는 읽기만 열고 양쪽 승인을 철회하는 시험을 마친 다음 쓰기를 추가하세요.
+
+## 3. 보드에 연결하기
+
+1. GPIO, 전원, 카드, 버튼과 표시등은 보드별로 구현합니다. [기준 보드](FIELD.md)를 쓸 때만 해당 핀 표를 사용하세요. 승인된 실장인지 확인되지 않으면 마이크·무선·충전기 같은 주변 장치를 활성화하지 않습니다.
+2. [서비스와 특성](../include/lx_ble.h)에 맞춰 순서가 유지되는 읽기·쓰기·indication을 구현합니다. 무선 콜백에서는 짧은 큐 작업만 합니다. [ESP 예제](../esp/lx_radio.c)와 [등록 처리](../esp/lx_pair.c)를 참고하세요.
+3. [등록](PAIRING.md)과 [보호된 스트림](../include/lx_secure.h)을 연결합니다. 한 연결에 `lx_serve` 하나만 실행합니다. 기기별로 만든 인증 정보와 승인 목록을 안전하게 영속화하고, 저장에 실패하면 서비스를 잠급니다.
+4. 다른 TLS 라이브러리를 쓴다면 같은 상호 인증·등록·프레이밍을 검증한 뒤 한 연결마다 `lx_init`을 호출합니다. 인증이 성립한 요청 본문만 `lx_handle`에 넘기고 0을 반환하면 연결을 종료합니다. 모든 종료 경로에서 `lx_end`를 호출합니다. [통신 예시](PROTOCOL.md)의 원시 요청을 BLE에 직접 쓰지 마세요.
+5. `authorize`는 **지금 연결한 상대**의 현재 권한만 돌려줘야 합니다. `cancel`은 중단 지점을 저장하고 대용량 전송을 끝냅니다. `revoke`는 이 상대의 등록만 해제합니다. 다른 사용자의 등록과 원본은 그대로 두세요.
+
+## 4. 기능별로 연결할 코드
+
+아래 비트는 [profile.json](../protocol/profile.json)에서 생성됩니다. 기능이 있다고 선언하기 전에 읽기, 거절, 중간 취소, 재연결을 한 묶음으로 시험하세요.
+
+| 기능 | 기기에서 구현하는 경로 | 앱의 Dart API |
+| --- | --- | --- |
+| `record.read` | `snapshot/list/read/close`. [고정 크기 인덱스](../include/lx_catalog.h) 또는 기존 데이터베이스 | `LxClient.page`, `pages`, `LxDownload.receive` |
+| `track.read` | 권한이 있을 때만 보조 트랙을 목록에 포함. 기본 녹음은 트랙 0 | `LxFile.track`, `format`. 형식 3은 해시를 검증한 바이트로만 취급 |
+| `audio.live` | `start/pull/stop`과 [로컬 큐](../include/lx_live.h) | `startLive`, `liveCapture`, `pull`, `stopLive` |
+| `state.read` | `state`에서 녹음·전원·용량 상태를 일관되게 읽기 | `state`, `profile.grants` |
+| `settings.read`, `settings.write`, `clock.set` | `setting`에서 지원 키와 범위를 확인. `clock`은 UTC 밀리초 | `setting`과 [클라이언트](../dart/lib/src/client.dart)의 시각 설정 |
+| `analysis.read`, `analysis.write` | `extension`, 명령 14. 원본 해시와 이전 판본을 대조한 다음 결과 기록 | [LxAnalysis](../dart/lib/src/analysis.dart) |
+| `copy.read`, `copy.write`, `copy.delete` | `extension`, 명령 15. 올리던 사본과 확정한 사본을 분리 | [LxCopies](../dart/lib/src/copies.dart) |
+| `record.delete` | `remove`에서 대상과 권한을 다시 확인하고 지운 사실을 먼저 남김 | `delete` 호출 전 사용자가 고른 파일 확인 |
+| `wifi.bulk` | `wifi`, [일회성 전송](BULK.md)과 별도 네트워크 드라이버 | [LxNetwork·LxBulk](../dart/lib/src/bulk.dart) |
+| `firmware.update` | `install`과 [서명·부팅 확인·복구](RELEASE.md) | [LxReleases](../dart/lib/src/release.dart) |
+
+**파일 저장까지 구현한다면** [녹음과 복구 절차](CAPTURE.md), [저장 명령 표](STORAGE.md)를 먼저 읽으세요. `lx_take_begin_linked`를 쓰면 사용자가 기기에서 시작한 한 녹음의 실시간 패킷과 카드 원본이 같은 녹음 번호를 사용합니다. 수신이 느려져도 카드 녹음을 중단하지 않습니다. 실시간으로 받은 파일과 원본은 별도로 보관합니다.
+
+**기존 저장소에 연결한다면** 읽기부터 구현하세요. 읽기 전용 어댑터는 앱이 쓴 사본과 기기가 만든 원본을 구분해야 합니다. 형식이나 권한을 확신할 수 없는 카드에 메타데이터를 새로 만들지 마세요. 세대가 달라지면 목록을 갱신하고, 카드가 빠지면 파일을 닫습니다.
+
+### 기본 녹음기 화면을 지원하는 읽기 전용 기기
+
+1. `record.read`와 `state.read`를 제공하고 앱과 기기에서 각각 승인합니다. 쓰기·삭제·실시간 수신은 구현과 검증을 마친 경우에만 추가하세요. 녹음 시각을 모르면 0을 보냅니다.
+2. [기기 설명과 현재 활동](../include/lx_device.h)의 `descriptor`, `activity`에 모델, 실제 펌웨어, 등록 방법과 지금 사용할 수 있는 기능을 적습니다. `activity.available`에는 승인 범위 안의 기능만 돌아갑니다. 승인된 키가 기기의 신원을 확인합니다.
+3. `catalog`의 `LX_RECORDER`는 공통 원본 파일명과 번호 규칙을 지킬 때만 선택합니다. 매체 ID와 건수는 같은 목록에서 얻어야 합니다. [공통 폴더](../include/lx_folder.h)의 `lx_folder_snapshot`이 성공하면 `original_bytes`와 `newest`도 함께 준비됩니다. 다른 기기 파일이나 임시 파일을 더하지 마세요. 저장 중에는 이미 확인한 정보만 보여 주세요.
+4. 새 ESP 제품에서 이전 무선 등록이 없다면 `LX_UNIT_NO_PREVIOUS`를 정의해 `esp/lx_unit.c`를 빌드합니다. `lx_unit_usb`에 실제로 허용한 권한을 지정하고 실패하면 등록을 중단합니다. 승인 화면에서 확인한 두 지문과 허용 기능이 여전히 같을 때만 `lx_unit_accept`를 호출하세요. [USB 절차](PAIRING.md)에서 쓰는 키와 기록은 계속 유지합니다.
+
+## 5. Dart 또는 Flutter에서 읽기
+
+목록을 화면에 보관할 때는 그 시점의 `client.directoryToken`도 메모리에 두세요. 새로 읽기, 취소, 권한 회수, 실시간 녹음 전환이나 삭제 뒤 `identical(old, client.directoryToken)`이 거짓이면 목록을 다시 읽습니다. 토큰은 한 연결 안에서만 씁니다. 다시 연결한 뒤 원본을 선택할 때는 기기와 카드, 녹음 판본 및 내용이 포함된 `LxFile.key`를 대조하세요. 이름과 크기만으로 이전 화면의 삭제 결정을 재사용하지 마세요.
+
+네이티브 Dart VM을 사용합니다. 먼저 [오프라인 예제](../dart/bin/first_record.dart)로 목록을 읽고 임시 파일에 저장한 뒤 표본 수를 검증합니다.
 
 ```sh
-python reference/python/bluez.py --adapter hci1 --home "$HOME/.lx-lab-server" --pair --name "내 리눅스 보드"
+cd dart
+dart pub get
+dart run bin/first_record.dart
+cd ..
 ```
 
-첫 연결에서 로컬 터미널과 폰의 지문 두 개를 비교하고 폰에서 먼저 승인합니다. 터미널에서 승인 요청이 뜨면 `YES`를 입력합니다. 단일 연결의 합성 파일 한 건만 제공합니다. 한 세션이 끝나면 서버가 종료됩니다. 등록 후 다시 실행할 때는 `--pair`를 뺍니다. 소유자가 `--forget`을 선택하면 해당 로컬 권한 한 개만 회수합니다.
+자체 앱의 `pubspec.yaml`에는 SDK의 `dart` 폴더를 `lx_device`의 로컬 경로로 지정합니다. 다음은 이미 구독한 BLE 연결을 여는 함수입니다. `indications`에는 TX 조각만 들어가고 `send`는 RX에 쓴 결과가 확인될 때 완료해야 합니다. `identity`는 이 기기를 위해 만든 폰 인증 정보입니다.
 
-다른 컴퓨터에서 **합성 파일 예제만** 검사하려면 [Bleak 클라이언트](../reference/python/reader.py)를 사용합니다. 실습 장치에 이미 폰이 등록된 경우 다른 소유자로 덮어쓸 수 없습니다. 기존 기록이 없는 별도 실습 장치로 진행하세요.
+```dart
+import 'dart:typed_data';
+import 'package:lx_device/lx_device.dart';
 
-```sh
-python reference/python/reader.py --home "$HOME/.lx-lab-reader" --pair
+Future<LxClient> connect({
+  required Stream<List<int>> indications,
+  required Future<void> Function(Uint8List) send,
+  required List<int> bootstrap,
+  required int mtu,
+  required LxIdentity identity,
+  String? knownFingerprint,
+  ComparePins? confirmNewPair,
+}) async {
+  final channel = await LxTls.connect(
+    input: indications,
+    send: send,
+    fragment: LxGatt.fragment(bootstrap, mtu: mtu),
+    identity: identity,
+    pinned: knownFingerprint,
+    compare: confirmNewPair,
+  );
+  return LxClient.open(channel);
+}
 ```
 
-목록에서 실습 보드를 고릅니다. 표시된 두 지문이 맞을 때만 `YES`를 입력하고 보드에서 승인합니다. 성공하면 20,935바이트 전부를 비교합니다. 다시 연결할 때 `--pair`를 빼세요. `--revoke`는 확인 뒤 양쪽 권한을 해제하고 `--forget`은 컴퓨터 쪽만 해제합니다. [BlueZ GATT 인터페이스](https://github.com/bluez/bluez/blob/master/doc/org.bluez.GattCharacteristic.rst)의 indication 확인과 [Bleak 클라이언트](https://bleak.readthedocs.io/en/latest/api/client.html)의 write response가 필요합니다. 운영체제별 무선 동작은 실측 대상입니다.
+- 처음에는 `confirmNewPair`만 넘깁니다. 두 지문을 구분해 끝까지 표시하고 사용자가 비교한 결과를 반환합니다. 기기의 승인과 `open` 성공 후 등록을 확정합니다. 다시 연결할 때는 이전 `identity`와 `knownFingerprint`를 씁니다.
+- `client.profile.files`와 `count`를 확인한 뒤 필요한 페이지만 가져옵니다. 재생할 수 있는 음성은 형식 1과 2입니다. 진행량은 `LxDownload.receive`의 `progress`에서 갱신하고, 완료 판정은 반환값과 검증 결과를 사용합니다.
+- 인증서가 바뀌면 자동 등록하지 않습니다. 모든 종료 경로에서 `await client.close()`로 닫고 BLE 구독·네트워크·임시 자원도 해제합니다. 저장을 확인한 사용자의 자료는 별도로 보존합니다.
+- [Python 수신기와 Linux 제공자](FIELD.md#pc)는 Dart와 독립적으로 첫 연결을 대조하는 예제입니다. 실제 앱의 전체 기능을 구현할 때는 각 행의 명령과 거절 조건을 따로 검증하세요.
 
-## 5. Dart에서 연결하는 순서
+<a id="download"></a>
+### 목록에서 고른 녹음 한 건 받기
 
-1. 로컬 경로 패키지 `dart`를 사용하고 `package:lx_device/lx_device.dart`를 가져옵니다. `LxGatt.service`로 검색하고 세 특성의 속성, bootstrap, TX 구독을 확인합니다. `LxGatt.fragment`에 실제 MTU를 지정합니다.
-2. 신규 등록은 기기마다 `LxIdentity.generate()`로 한 번 생성합니다. `identity.secret`은 플랫폼 보안 저장소에서만 보관합니다. 재등록은 `LxIdentity.restore`로 같은 키를 사용합니다.
-3. `LxTls.connect`에 순서가 보장되는 입력 스트림, 완료를 기다리는 `send`, `fragment`, `identity`를 넘깁니다. 처음에는 두 지문을 보여 주는 `compare`를, 다음부터는 보관한 `pinned`를 사용합니다. 두 옵션 중 하나만 넘깁니다.
-4. `LxClient.open`을 기다리고 승인 뒤에만 등록을 확정합니다. `profile.files`이면 `list`로 나열하고 [다운로드 구현](../dart/lib/src/download.dart)을 사용합니다. `profile.live`이면 `startLive`와 `pull`을 호출합니다. 지원하지 않는 메뉴를 노출하지 않습니다.
-5. 중단·앱 종료·연결 오류에서 동시 요청을 피하고 활성 세션과 구독을 정리합니다. 완료된 파일은 해시와 재생 길이를 검증하고 로컬 저장이 끝난 뒤 성공을 표시합니다. [실제로 실행되는 예제](../dart/tool/interop.dart)를 참조하세요.
+첫 예제는 블루투스만 씁니다. 아래 함수에 연결, 사용자가 고른 목록 항목과 앱 전용 임시 폴더를 넘깁니다. 기기와 앱이 모두 Wi-Fi 전송을 지원하고 사용자가 허용한 경우에만 `network`를 함께 넘깁니다.
 
-<a id="agent"></a>
-## 에이전트에 보내는 작업 예시
+```dart
+import 'dart:io';
+import 'package:lx_device/lx_device.dart';
 
-> 이 폴더의 AGENTS.md를 읽고 wire 1의 파일 전용 기기를 만들어 주세요. 먼저 kit.py check를 실행하고 새 폴더에 이름이 ‘내 첫 보드’인 프로젝트를 만드세요. Sample 01을 짧은 한국어 제목으로 바꾸고 test-project로 모든 바이트를 대조하세요. 보드는 ESP32-S3-DevKitC-1-N16R8 v1.1입니다. 가능하면 base 펌웨어를 컴파일하고 대상, 산출물 해시, 실행한 시험, 미확인 실물 절차를 남겨 주세요. 실제 쓰기, 등록 해제, 외부 배포는 진행하지 마세요.
+Future<LxDownload> receiveOriginal(
+  LxClient client, LxFile listed, Directory scratch, {LxNetwork? network}
+) async {
+  if (listed.format != 1 && listed.format != 2) {
+    throw const FormatException('Expected Ogg Opus or WAV');
+  }
+  final download = LxDownload(scratch, listed);
+  await download.receive(client, bulk: network == null ? null : LxBulk(network));
+  return download;
+}
+```
 
-다른 기판이라면 정확한 기판 차수, MCU와 플래시·RAM, BLE 스택, 전원, 저장 방식, 현장 승인과 표시 장치, 선택한 기능을 알려 주세요. 자료가 없는 핀은 추정하지 않고 호스트 시험까지 진행합니다. [인수 기준](TESTING.md)을 재사용하면 팀마다 성공의 의미가 바뀌지 않습니다.
+1. `LxDownload`가 원본을 선택하고 목록의 판본과 대조합니다. 이어 받을 때도 이 절차를 거칩니다. 수신이 끝나면 파일의 SHA-256과 음성 형식을 검사합니다. 성공한 뒤 `download.file`을 앱에 보관하고, 저장이 끝난 뒤에만 `download.discard()`를 호출하세요.
+2. 사용자가 Wi-Fi 연결을 취소하면 기기가 카드를 닫을 수 있습니다. 다시 받기로 했을 때 `await client.refresh()` 후 목록에서 **같은 `key`**를 찾습니다. 이름이나 목록 순번만 보고 이어 받지 마세요.
+3. 직접 바이트를 처리할 때는 `await client.info(listed.index)`로 파일을 선택합니다. 반환한 항목의 `key`와 `listed.key`가 같을 때만 `LxBulk.receive`로 넘깁니다. `finally`에서 `await client.closeFile()`로 닫습니다. 이 경로에서는 호출자가 전체 길이와 SHA-256을 직접 대조합니다.
+
+**Wi-Fi 창이 뜨지 않고 `stale`이 뜨면** 마지막으로 목록을 읽은 뒤 파일을 선택했는지 확인하세요. 목록을 다시 읽거나 전송을 취소하면 선택이 풀립니다. `client.isSelected(file)`로 이 연결의 선택 상태를 확인할 수 있습니다. 매체나 판본이 실제로 달라진 경우에는 중단하고 사용자에게 다시 고르도록 안내합니다.
+
+## 선택 기능인 서명 업데이트
+
+두 실행 영역을 모두 교체할 수 있고 부트로더가 시험판 실패 시 복귀할 수 있을 때만 [서명 업데이트](RELEASE.md)를 연결합니다. 순정판을 지켜야 하는 기기는 USB 경로를 유지하세요. [메모리에서 동작하는 예제](../tests/installer.c)는 ESP32 없이도 승인, 중단과 부팅 확인을 시험합니다. 등록 및 녹음 영역은 설치 영역과 분리합니다. 앱과 기기 양쪽에서 발행자와 대상 기판을 독립적으로 확인하고, 해당 기기의 물리적 승인과 폰의 권한이 모두 있어야 합니다.
