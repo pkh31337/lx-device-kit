@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "record_names.h"
 #include <stdio.h>
+#include <string.h>
 
 static int lower(int c)
 {
@@ -89,4 +90,32 @@ int card_name_time(const char *name, uint16_t *date, uint16_t *time)
     *date = (uint16_t)(((2000 + v[0] - 1980) << 9) | (v[1] << 5) | v[2]);
     *time = (uint16_t)((v[3] << 11) | (v[4] << 5) | (v[5] / 2));
     return (after ? CARD_TIME_AFTER : CARD_TIME_START) | ((v[5] & 1) ? CARD_TIME_ODD : 0);
+}
+
+int card_month_valid(const char *month) {
+    if (!month || strlen(month)!=7 || strcmp(month+4,"00_")) return 0;
+    if (!strcmp(month,"000000_")) return 1;
+    for (int i=0;i<4;i++) if (month[i]<'0'||month[i]>'9') return 0;
+    int m=(month[2]-'0')*10+month[3]-'0';
+    return m>=1 && m<=12;
+}
+
+int card_month(const char *name, char month[8]) {
+    if (!name || strlen(name)>=CARD_NAME_ROOM || card_file_number(name)<1) return 0;
+    uint16_t d=0,t=0;
+    strcpy(month,"000000_");
+    if ((card_name_time(name,&d,&t)&~CARD_TIME_ODD)==CARD_TIME_START) {
+        const int year=1980+(d>>9), m=(d>>5)&15;
+        static const unsigned days[]={0,31,28,31,30,31,30,31,31,30,31,30,31};
+        if (m>=1 && m<=12 && (d&31)<=days[m]+(m==2 && year%4==0))
+            memcpy(month,name,4);
+    }
+    return 1;
+}
+
+int card_relative(const char *name, char out[CARD_REL_ROOM]) {
+    char month[8];
+    if (!card_month(name,month)) return 0;
+    int n=snprintf(out,CARD_REL_ROOM,CARD_RECORDINGS "/%s/%s",month,name);
+    return n>0 && n<CARD_REL_ROOM;
 }

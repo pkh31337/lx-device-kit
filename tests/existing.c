@@ -36,9 +36,10 @@ int main(int argc,char **argv) {
     assert(!lx_folder_list(&f,0,&before));
     lx_folder_invalidate(&f);
     assert(!f.original_bytes && !f.newest && !f.view.generation);
-    char key[160]="LX/records/";
+    char key[160];
     as_start(&h);as_update(&h,name,strlen(name));as_end(&h,hash);
-    for(int i=0;i<32;++i) snprintf(key+11+2*i,3,"%02x",hash[i]);
+    int base=snprintf(key,sizeof key,"LX/r2/%02x/",hash[0]);
+    for(int i=0;i<32;++i) snprintf(key+base+2*i,3,"%02x",hash[i]);
     strcat(key,".b");
     assert(!unlink(key) && !unlink("LX/storage.a"));
     assert(lx_folder_existing(&f,".",cancel,room));

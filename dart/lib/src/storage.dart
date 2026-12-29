@@ -124,8 +124,9 @@ final class LxFolderModule {
   static int permission(List<int> data) {
     if (data.isEmpty || data.length > LxWire.maxRead) return 0;
     return switch (data.first) {
-      1 || 2 || 7 || 9 || 10 || 11 || 12 || 14 => LxWire.capAnalysisRead,
-      3 || 4 || 5 || 6 || 8 => LxWire.capAnalysisWrite,
+      18 when data.length == 109 => LxWire.capAnalysisRead,
+      1 || 2 || 7 || 9 || 10 || 11 || 12 || 14 || 16 => LxWire.capAnalysisRead,
+      3 || 4 || 5 || 6 || 8 || 17 => LxWire.capAnalysisWrite,
       13 when data.length == 122 && data[1] == 0 => LxWire.capAnalysisRead,
       13 when data.length == 122 && (data[1] == 1 || data[1] == 2) =>
         LxWire.capAnalysisWrite,

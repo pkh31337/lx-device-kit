@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Local synthetic data only. A pipe replaces the protected control link.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -343,9 +344,27 @@ Future<void> testAnalysis(LxClient client, LxFile file) async {
   final info = await api.info();
   check(info.maxBundle == 8 << 20 &&
       info.maxRequest == 4096 &&
-      info.capabilities == 1);
+      (info.capabilities & 55) == 55);
   final first = await api.head(file);
   check(!first.exists && first.describes(file));
+  final page = Uint8List.fromList(List.generate(3800, (i) => i % 251));
+  if (info.capabilities & 8 != 0) {
+    final proof = await api.captureProof(first);
+    check(proof.length == 180 && proof[5] == 1 && proof[6] == 0);
+  }
+  check((await api.historyPage(first, 0)).isEmpty);
+  await api.historyPage(first, 0, append: page);
+  await api.historyPage(first, 0, append: page);
+  check(base64Encode(await api.historyPage(first, 0)) == base64Encode(page));
+  check((await api.historyPage(first, 1)).isEmpty);
+  for (final index in [0, 2]) {
+    try {
+      await api.historyPage(first, index, append: Uint8List(1));
+      throw StateError('Changed or noncontiguous page accepted');
+    } on LxStorageError catch (e) {
+      check(e.code == 9);
+    }
+  }
   final source = await api.source(file);
   check(source != null && source.frames == 500 && source.whole);
   check((await api.documents(file)).isEmpty);

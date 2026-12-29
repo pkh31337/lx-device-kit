@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "lx_take.h"
 #include "analysis_store.h"
+#include "record_names.h"
+#include <time.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <string.h>
@@ -63,11 +65,33 @@ static bool setup(lx_take *t,const char *root,lx_take_hooks hooks)
     return true;
 }
 
-static void paths(lx_take *t,const char *root)
+static bool paths(lx_take *t,const char *root,bool flat,bool create)
 {
-    snprintf(t->name,sizeof t->name,"badge_%09lu.opus",(unsigned long)t->number);
-    snprintf(t->final,sizeof t->final,"%s/%s",root,t->name);
-    snprintf(t->part,sizeof t->part,"%s/%s.part",root,t->name);
+    char prefix[16]="";
+    if (t->hooks.start_utc) {
+        time_t when=(time_t)t->hooks.start_utc;
+        struct tm clock;
+        if (!gmtime_r(&when,&clock) || clock.tm_year<100 || clock.tm_year>199 ||
+            strftime(prefix,sizeof prefix,"%y%m%d_%H%M%S_",&clock)!=14) return false;
+    }
+    snprintf(t->name,sizeof t->name,"%sbadge_%09lu.opus",prefix,(unsigned long)t->number);
+    if(flat) snprintf(t->final,sizeof t->final,"%s/%s",root,t->name);
+    else {
+        char relative[CARD_REL_ROOM],file[256];
+        if(!card_relative(t->name,relative)) return false;
+        snprintf(t->final,sizeof t->final,"%s/%s",root,relative);
+        if(create && (analysis_audio_path(t->name,file,true) || strcmp(file,t->final))) return false;
+    }
+    if (!create) {
+        char file[256];
+        if (analysis_audio_path(t->name,file,false)) return false;
+        if (present(file)!=0 && strcmp(file,t->final)) return false;
+    }
+    size_t n=strlen(t->final);
+    if (n+6>sizeof t->part) return false;
+    memcpy(t->part,t->final,n);
+    memcpy(t->part+n,".part",6);
+    return true;
 }
 
 static bool sync_file(FILE *f)
@@ -75,16 +99,17 @@ static bool sync_file(FILE *f)
     return !ferror(f) && fflush(f)==0 && fsync(fileno(f))==0;
 }
 
-// Make a private 64-byte journal durable before creating the first audio
+// Make a private journal durable before creating the first audio
 // byte. No pathname from the card is interpreted as a path.
 static bool mark(lx_take *t)
 {
-    uint8_t data[64]={0};
-    memcpy(data,"LXTAKE02",8);
+    uint8_t data[68]={0};
+    memcpy(data,"LXTAKE03",8);
     put32(data+8,t->number);
     put32(data+12,t->serial);
     memcpy(data+16,t->capture,16);
-    as_hash(data,32,data+32);
+    put32(data+32,t->hooks.start_utc);
+    as_hash(data,36,data+36);
     FILE *f=exclusive(t->journal);
     if (!f) return false;
     bool ok=fwrite(data,1,sizeof data,f)==sizeof data && sync_file(f);
@@ -135,7 +160,7 @@ static lx_take_status begin(lx_take *t,const char *root,lx_take_hooks hooks,lx_p
         if (stopped(t)) return LX_TAKE_STOPPED;
         as_random(&t->number,4);
         t->number=1+t->number%999999999u;
-        paths(t,root);
+        if (!paths(t,root,false,true)) continue;
         if (present(t->part)!=0 || present(t->final)!=0) continue;
         int e=analysis_capture_available(t->name);
         if (!e) break;
@@ -208,15 +233,19 @@ lx_take_status lx_take_end(lx_take *t,bool lost)
     return whole?LX_TAKE_OK:LX_TAKE_PARTIAL;
 }
 
-static bool read_journal(lx_take *t)
+static bool read_journal(lx_take *t, bool *flat)
 {
-    uint8_t raw[64],check[32];
+    uint8_t raw[68],check[32];
     FILE *f=fopen(t->journal,"rb");
     if (!f) return false;
-    bool ok=fread(raw,1,sizeof raw,f)==sizeof raw && fgetc(f)==EOF && !ferror(f);
-    if (fclose(f) || !ok || memcmp(raw,"LXTAKE02",8)) return false;
-    as_hash(raw,32,check);
-    if (memcmp(raw+32,check,32)) return false;
+    size_t n=fread(raw,1,sizeof raw,f);
+    bool ok=fgetc(f)==EOF && !ferror(f);
+    if (fclose(f) || !ok) return false;
+    *flat=n==64 && !memcmp(raw,"LXTAKE02",8);
+    if (!*flat && (n!=68 || memcmp(raw,"LXTAKE03",8))) return false;
+    as_hash(raw,n-32,check);
+    if (memcmp(raw+n-32,check,32)) return false;
+    t->hooks.start_utc=*flat?0:get32(raw+32);
     t->number=get32(raw+8);
     t->serial=get32(raw+12);
     memcpy(t->capture,raw+16,16);
@@ -300,9 +329,10 @@ lx_take_status lx_take_recover(lx_take *t,const char *root,lx_take_hooks hooks)
     if (!setup(t,root,hooks)) return LX_TAKE_BAD;
     int pending=present(t->journal);
     if (!pending) return LX_TAKE_OK;
-    if (pending<0 || !read_journal(t)) return LX_TAKE_UNKNOWN;
+    bool flat;
+    if (pending<0 || !read_journal(t,&flat)) return LX_TAKE_UNKNOWN;
     if (stopped(t)) return LX_TAKE_STOPPED;
-    paths(t,root);
+    if (!paths(t,root,flat,false)) return LX_TAKE_UNKNOWN;
     if (analysis_capture_matches(t->name,t->capture)) return LX_TAKE_UNKNOWN;
     t->owned=true;
     int deleted=analysis_prepare_recovery(t->name);

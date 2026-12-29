@@ -56,7 +56,7 @@ def check(folder,output,tone=0,decode=True):
         if not line.startswith('file '):
             continue
         _,name,amount,packets,length,digest=line.split()
-        path=folder/name
+        path=next((folder/'Recordings').glob('*/'+name))
         if path.stat().st_size!=int(length) or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
             raise AssertionError('Card digest or size')
         if decode:
@@ -84,7 +84,7 @@ def run(folder,sanitize=False,long=False,decode=False):
             output = record(name, lanes, 0, mode)
             if check(folder/name,output,decode=decode) != 12 * 320:
                 raise AssertionError('Live view must not change the recording')
-            raw = next((folder/name).glob('*.opus')).read_bytes()
+            raw = next((folder/name).rglob('*.opus')).read_bytes()
             complete = [raw[at:at+n] for at,n in inspect(raw)['packets']]
             received = [(int(row[1]),bytes.fromhex(row[2])) for row in
                         map(str.split,output.splitlines()) if row and row[0]=='packet']

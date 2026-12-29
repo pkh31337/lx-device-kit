@@ -12,6 +12,12 @@
 
 static const char name[]="261225_120001_badge_000123.opus";
 static const uint8_t capture[16]={7,4,1};
+static uint8_t snapshot[LX_CAPTURE_PROOF_SIZE];
+static int test_snapshot(const uint8_t source[68], uint8_t out[LX_CAPTURE_PROOF_SIZE]) {
+    if (memcmp(snapshot+8,source,68)) return AS_MISSING;
+    memcpy(out,snapshot,sizeof snapshot);
+    return 0;
+}
 static lx_folder folder;
 static uint32_t grants;
 static bool recording,media=true,connected=true;
@@ -79,6 +85,13 @@ int main(int argc,char **argv){
         assert(!ferror(sample) && !fclose(f));
         uint8_t h[32];as_end(&sha,h);
         assert(!analysis_capture_finish(name,len,h,0,500,500,true));
+        uint8_t original[68], frames[32];
+        uint32_t size;
+        assert(!analysis_existing_volume(original));
+        assert(!analysis_existing_record(name,original+16,original+36,&size,frames));
+        for(int i=0;i<4;i++) original[32+i]=(uint8_t)(size>>(8*i));
+        assert(!analysis_capture_build(original,1,1700000000,NULL,NULL,snapshot));
+        analysis_capture_provider(test_snapshot);
     }
     fclose(sample);
     lx_source source={.name="Sample recorder",.caps=grants,.authorize=allow,.state=state};

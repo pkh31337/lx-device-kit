@@ -54,3 +54,35 @@ The single-file flash exercise has a 256 KiB limit. The reference catalog is exe
 - **4 stale, 9 conflict**. Reload the medium, selection or base revision. Preserve both versions until resolved.
 - **5 range, 6 data, 13 integrity**. Recheck lengths, structure and the entire file. Keep incomplete data out of the catalog.
 - **7 io, 10 space, 12 no_media**. Inspect storage and free space. **8 cancelled** must leave no late success state.
+
+## Per-record activity (optional)
+
+Check the last little-endian word of the 28-byte analysis info response. Mask 2 means read and mask 4 means append. A 24-byte reply or unset bits leave existing audio and results unchanged. Check analysis read or write permission on each request. A phone may publish events only after the owner enables storage for that device. Other phones with read access can see them.
+
+Pass the original LxHead and a zero-based page index to LxAnalysis.historyPage. Read until the first empty reply. Supply append only at that index. After a disconnect, read back the page before retrying. An identical retry succeeds without duplicating data. A conflicting page or a skipped index returns status 9. Deleting the recording also removes its activity.
+
+Analysis subcommands 16 (read) and 17 (append) share a 129-byte header. Fields in order are opcode (1), zero-padded filename (40), medium ID (16), record ID (16), audio bytes (4), original SHA-256 (32), document ID (16, all zero for primary), and index (4). Numbers are little endian. A document holds up to 8,192 pages. Append adds 1 to 3,800 bytes of UTF-8 JSON and returns an empty success reply.
+
+- An event page is `{"v":1,"items":[...]}`. Deduplicate by random 16-byte event ID in lowercase hex. Keep actual writing in the current analysis bundle. Never include text, prompts, contacts or credentials in activity.
+- Optional receipt pages use v, stamp, part, of and data. The stamp key is the digest of the ordered event array. Join data in zero-based part order only after all of the indicated parts arrive. The result is JSON with ids and a base64 response. An incomplete receipt proves nothing.
+- Two phones may receive different replies for the same event batch. Include the same `receipt` on every part of a reply. Use the lowercase 64-character SHA-256 of the exact UTF-8 JSON bytes before splitting. Group parts by both `stamp` and `receipt`, then check the digest after joining. Read older pages without `receipt` in a separate group.
+- A storage provider need only check the binding, permissions and durable write, then return each page byte for byte. Leave both bits clear on a device without durable storage.
+
+### Optional capture clock and device signature
+
+Support a clock, a signer or both. With neither, keep the existing response. Bit 8 in the last four bytes of the 28-byte analysis INFO advertises a reader. It makes no claim about any individual recording.
+
+1. At recording start, capture UTC seconds and the clock status. A stopped clock or lost power means invalid (2), seconds zero. Never substitute the time of connection.
+2. After closing the recording, take the first 68 bytes of its final head (medium ID 16, recording ID 16, file size 4 little endian, audio SHA-256 32). Call `analysis_capture_build` from the trusted recording writer only. Pass NULL for both key ID and signer if unsigned. A signer receives the 32-byte digest. Do not hash it twice. Keep the recording on failure and discard the failed output.
+3. On success, persist all 180 bytes once with that recording and remove them with the original. Register the reader via `analysis_capture_provider` after each `analysis_init` or `lx_folder_init`. Return AS_MISSING for older files. Never sign a read request.
+4. With analysis read permission, send subcommand 18 (one byte), zero-padded filename (40), then the 68 bytes above. The SDK exposes `captureProof(head)`. An empty response means no snapshot. Reject any mismatch, even if the filename matches.
+
+| Offset | Value |
+|---|---|
+| 0 to 7 | ASCII LXCP, version 1, clock (0 absent, 1 valid, 2 invalid), signature (0 none, 1 P-256), reserved zero |
+| 8 to 75 | First 68 bytes of the original head |
+| 76 to 83 | Start time as little-endian Unix UTC seconds in 2000 through 2099, zero unless valid |
+| 84 to 115 | SHA-256 of DER SubjectPublicKeyInfo using an uncompressed P-256 public key, zero if unsigned |
+| 116 to 179 | ECDSA on SHA-256 of bytes 0 through 115. Two 32-byte big-endian integers r then s, all zero if unsigned |
+
+Use a separately trusted public key to verify the recording and its clock reading. The signature does not cover later writing or establish the time of any later activity.

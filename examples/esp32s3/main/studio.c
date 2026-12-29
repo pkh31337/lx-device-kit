@@ -37,7 +37,7 @@ const char *studio_store(void) {
 static atomic_bool busy, stop;
 static uint64_t change=1;
 static lx_descriptor descriptor={.model="LX Voice",.board="S3 SD",
-    .firmware="0.6.0",.enrollment=LX_ENROLL_USB,.controllers=1};
+    .firmware="0.7.0",.enrollment=LX_ENROLL_USB,.controllers=1};
 static void lock(void) { xSemaphoreTake(mutex,portMAX_DELAY); }
 static void unlock(void) { xSemaphoreGive(mutex); }
 static lx_result snapshot(void *p,lx_snapshot *out) {

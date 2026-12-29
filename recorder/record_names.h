@@ -9,6 +9,15 @@ extern "C" {
 
 #define CARD_NAME_ROOM    40     // "261129_142530~_badge_" + nine digits + ".opus" + end
 
+// Directory names sort by local start month. Unknown or estimated dates
+// never acquire a precise month just because the card has a FAT timestamp.
+#define CARD_RECORDINGS "Recordings"
+#define CARD_PREFIX_ROOM 19  // "Recordings/261200_/"
+#define CARD_REL_ROOM (CARD_NAME_ROOM + CARD_PREFIX_ROOM)
+int card_month(const char *name, char month[8]);
+int card_month_valid(const char *month);
+int card_relative(const char *name, char out[CARD_REL_ROOM]);
+
 // What the time of a list entry (second form) is.
 enum {
     CARD_TIME_NONE = 0,          // not known

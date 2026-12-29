@@ -32,7 +32,13 @@ enum {
     AS_REFERENCES = 12,
     AS_LEASE = 13,
     AS_PREVIOUS = 14,
-    AS_DELETE_VERIFIED = 15
+    AS_DELETE_VERIFIED = 15,
+    AS_HISTORY_READ = 16,
+    AS_HISTORY_APPEND = 17,
+    AS_CAPTURE_PROOF = 18,
+    // Read-only directory search. A hit must still pass AS_SOURCE.
+    AS_CAPTURE_HINT = 19,
+    AS_CAPTURE_FIND = 20
 };
 enum {
     AS_OK = 0,
@@ -61,7 +67,24 @@ typedef struct {
     bool (*source_removed)(const char *name);
 } analysis_hooks_t;
 
+// Resolve a leaf supplied by the protocol. Two copies of the same leaf are
+// ambiguous and must not be read or removed by guessing a directory.
+int analysis_audio_path(const char *name, char out[256], bool create);
 void analysis_init(const char *root, const analysis_hooks_t *hooks);
+// Optional immutable capture metadata. Install AFTER each analysis_init.
+// Reader must only retrieve the original snapshot, never sign on demand or
+// use the current clock. Return AS_MISSING if absent. See docs/PROTOCOL.md.
+#define LX_CAPTURE_PROOF_SIZE 180
+typedef int (*analysis_capture_reader)(const uint8_t source[68], uint8_t proof[LX_CAPTURE_PROOF_SIZE]);
+void analysis_capture_provider(analysis_capture_reader reader);
+// For a board writer only, after closing and identifying the recording.
+// Clock: 0 absent, 1 valid UTC start, 2 present but invalid (seconds must be 0).
+// Signers receive a SHA-256 digest, return fixed-width big-endian P-256 r || s.
+// Save the snapshot alongside the original only on AS_OK.
+typedef bool (*analysis_capture_signer)(const uint8_t digest[32], uint8_t signature[64]);
+int analysis_capture_build(const uint8_t source[68], uint8_t clock, uint32_t start_utc,
+                           const uint8_t key_id[32], analysis_capture_signer signer,
+                           uint8_t proof[LX_CAPTURE_PROOF_SIZE]);
 // Non-mutating lookups for a card shared read-only. Requires the writer's
 // sealed metadata. Does not initialize a volume or repair a damaged mirror.
 int analysis_existing_volume(uint8_t id[16]);
@@ -84,6 +107,14 @@ void analysis_fragment_reset(void);
 int analysis_capture_start(const char *name, const uint8_t *capture);
 // Writer-only checks. A candidate filename must have no previous references,
 // including tombstones. Recovery may touch only a previously begun take.
+// Optional reverse catalog. Only the serialized local writer may fill it.
+// A match is a candidate. Always re-check the source before using it.
+// Call only while idle, once per root entry. False ends the slice series.
+// Passing false also cancels the cursor. Always call analysis_pause before unmount.
+bool analysis_catalog_idle(bool writable);
+int analysis_catalog_add(const char *name);
+int analysis_catalog_find(const uint8_t volume[16], const uint8_t capture[16],
+                          char name[ANALYSIS_NAME_SIZE]);
 int analysis_capture_available(const char *name);
 int analysis_capture_matches(const char *name,const uint8_t capture[16]);
 int analysis_capture_abandon(const char *name);          // the recording was discarded unfinished

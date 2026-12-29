@@ -59,6 +59,20 @@ Expect **13 originals, 2 pages**. A request returns at most 12 rows. Look for fo
 
 To attach an SD card, first test on a spare card with synthetic recordings. Your board code owns power, mounting, locking, free-space checks and the write task. The kit supplies the [folder interface](../include/lx_folder.h), [writer](CAPTURE.md) and [storage commands](STORAGE.md). Start read-only. Do not format an unfamiliar card, create metadata on it or infer write permission from a successful mount. Release open handles on removal and invalidate the snapshot before mounting another volume.
 
+### Find originals on a computer
+
+For a recording started on December 29, 2026 at 09:30, look for a path like this.
+
+```text
+Recordings/261200_/261229_093000_badge_000156.opus
+```
+
+The month folder uses 00 for the day. Sort by name to see months and known start times in order. Files at the card root remain readable. Leave them in place. Two copies of the same name in different locations are ambiguous.
+
+- A board using the shared `lx_take` writer can supply a trusted UTC start time in seconds as `start_utc`. Use zero without a clock. These recordings go into `Recordings/000000_/`. The numeric suffix need not be sequential.
+- Use the capture ID in the catalog and the recorded frame ranges to match a live session. Matching a time or name alone is unsafe. Check the length and SHA-256 of the downloaded original.
+- Only a local writer with permission to change the card may call `analysis_catalog_idle(true)` once per idle interval to index old files. Stop when it returns false. Call `analysis_pause()` before recording or unmounting. Read-only adapters can omit this step.
+
 ## 3. Add one capability
 
 Declare what is implemented in `caps`. Set `required` only for features the peer must understand. Recheck the current grant and the local state on each request. A firmware upgrade must never increase a saved phone's access on its own.

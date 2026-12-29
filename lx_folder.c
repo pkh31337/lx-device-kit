@@ -101,7 +101,9 @@ void lx_folder_close(lx_folder *s) {
 }
 static void close_dir(lx_folder *s) {
     if(s->dir) closedir(s->dir);
-    s->dir=NULL;
+    if(s->months) closedir(s->months);
+    s->dir=s->months=NULL;
+    s->month[0]=0;
     s->next=0;
 }
 void lx_folder_invalidate(lx_folder *s) {
@@ -119,21 +121,49 @@ static bool stop_now(lx_folder *s) { return s->stop && s->stop(); }
 static bool eligible(const char *name) {
     return name && strlen(name)<CARD_NAME_ROOM && card_file_number(name)>0;
 }
+static int disk_stat(const char *path,struct stat *st) {
+#ifdef ESP_PLATFORM
+    return stat(path,st);
+#else
+    return lstat(path,st);
+#endif
+}
+// Exactly two levels are recognized. No arbitrary subtrees or host symlinks.
 static lx_result next_entry(lx_folder *s,char name[CARD_NAME_ROOM],uint64_t *bytes) {
     name[0]=0;
     for(;;) {
+        if(stop_now(s)) return LX_CANCELLED;
+        char path[196];
+        struct stat st;
+        if(!s->dir) {
+            if(!s->months) {
+                snprintf(path,sizeof path,"%s/" CARD_RECORDINGS,s->root);
+                if(disk_stat(path,&st)) return errno==ENOENT?LX_OK:LX_IO;
+                if(!S_ISDIR(st.st_mode) || !(s->months=opendir(path))) return LX_IO;
+            }
+            errno=0;
+            struct dirent *child=readdir(s->months);
+            if(!child) return errno?LX_IO:LX_OK;
+            if(!card_month_valid(child->d_name)) continue;
+            memcpy(s->month,child->d_name,8);
+            snprintf(path,sizeof path,"%s/" CARD_RECORDINGS "/%s",s->root,s->month);
+            if(disk_stat(path,&st) || !S_ISDIR(st.st_mode) || !(s->dir=opendir(path))) return LX_IO;
+        }
         errno=0;
         struct dirent *e=readdir(s->dir);
-        if(!e) return errno?LX_IO:LX_OK;
+        if(!e) {
+            if(errno) return LX_IO;
+            closedir(s->dir);
+            s->dir=NULL;
+            continue;
+        }
         if(!eligible(e->d_name)) continue;
-        char path[164];
-        snprintf(path,sizeof path,"%s/%.*s",s->root,CARD_NAME_ROOM-1,e->d_name);
-        struct stat st;
-#ifdef ESP_PLATFORM
-        if(stat(path,&st)) return LX_IO;  // FAT has no symbolic links.
-#else
-        if(lstat(path,&st)) return LX_IO;
-#endif
+        if(s->months) {
+            char month[8];
+            if(!card_month(e->d_name,month) || strcmp(month,s->month)) continue;
+            snprintf(path,sizeof path,"%s/" CARD_RECORDINGS "/%s/%.*s",s->root,month,CARD_NAME_ROOM-1,e->d_name);
+        } else snprintf(path,sizeof path,"%s/%.*s",s->root,CARD_NAME_ROOM-1,e->d_name);
+        if(disk_stat(path,&st)) return LX_IO;
         if(!S_ISREG(st.st_mode) || st.st_size==0) continue;
         if(st.st_size<0 || (uint64_t)st.st_size>s->view.max_object) return LX_RANGE;
         if(bytes) *bytes=(uint64_t)st.st_size;
@@ -196,12 +226,15 @@ static lx_result resolve(lx_folder *s,const char *name,lx_record *row) {
     uint8_t q[41]={AS_HEAD},head[ANALYSIS_HEAD_SIZE],source[32],status=0;
     strcpy((char *)q+1,name);
     lx_result e;
-    if(s->existing_only) {
-        uint32_t bytes=0;
-        e=map(analysis_existing_volume(head));
-        if(!e) e=map(analysis_existing_record(name,head+16,head+36,&bytes,source));
-        if(!e) put32(head+32,bytes);
-    } else e=ask(q,sizeof q,head,sizeof head,NULL);
+    // The sealed pair suffices for a recorder row. Do not inspect every
+    // transcript, open document bundles or repair mirrors during enumeration.
+    uint32_t bytes=0;
+    e=map(analysis_existing_volume(head));
+    if(e) return e;
+    int metadata=analysis_existing_record(name,head+16,head+36,&bytes,source);
+    if(!metadata) put32(head+32,bytes);
+    else if(s->existing_only || metadata!=AS_MISSING) return map(metadata);
+    else e=ask(q,sizeof q,head,sizeof head,NULL);
     if(e) return e;
     if(memcmp(s->view.medium,head,16)) return LX_STALE;
     *row=(lx_record){.revision=1,.format=LX_FORMAT_OGG,.bytes=get32(head+32),.utc_ms=s->names_are_utc?entry_time(name):0};
@@ -210,7 +243,7 @@ static lx_result resolve(lx_folder *s,const char *name,lx_record *row) {
     memcpy(row->sha256,head+36,32);
     strcpy(row->title,name);
     q[0]=AS_SOURCE;
-    if(!s->existing_only) e=ask(q,sizeof q,source,32,&status);
+    if(metadata) e=ask(q,sizeof q,source,32,&status);
     if(e && status!=AS_MISSING) return e;
     if(!e) {
         memcpy(row->capture,source,16);
@@ -245,8 +278,8 @@ lx_result lx_folder_read(lx_folder *s,const lx_record *r,uint64_t offset,uint8_t
         lx_result e=resolve(s,r->title,&current);
         if(e) return e;
         if(memcmp(current.id,r->id,16)||memcmp(current.sha256,r->sha256,32)||current.bytes!=r->bytes) return LX_STALE;
-        char path[188];
-        snprintf(path,sizeof path,"%s/%s",s->root,current.title);
+        char path[256];
+        if(analysis_audio_path(current.title,path,false)) return LX_STALE;
         s->file=fopen(path,"rb");
         if(!s->file) return LX_IO;
         memcpy(s->id,r->id,16);

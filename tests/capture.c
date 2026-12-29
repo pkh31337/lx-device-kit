@@ -19,7 +19,7 @@ static bool interrupted;
 static bool stop(void) { return interrupted; }
 static int fault=-1;
 static bool allow(lx_take_step step) { return (int)step!=fault; }
-static lx_take_hooks hooks={available,stop,allow};
+static lx_take_hooks hooks={.available=available,.stop=stop,.allow=allow};
 static OpusEncoder *encoder;
 static int encode(void *ctx,const int16_t *pcm,uint8_t *out,size_t room)
 {
@@ -165,7 +165,9 @@ static void roll(void)
     assert(files==3 && total==7*LX_SAMPLES+217);
     unsigned tails[]={1,2,103,104,105,215,216,217,319,320};
     for (size_t i=0;i<sizeof tails/sizeof tails[0];i++) {
+        hooks.start_utc=i%2 ? 1798761600u : 1798675200u;
         begin(1);
+        assert(strstr(t.final,i%2 ? "/Recordings/270100_/270101_" : "/Recordings/261200_/261231_"));
         size_t n=tails[i]*stride;
         assert(lx_take_write(&t,samples,n,map.channels)==n);
         success(++files);
@@ -181,6 +183,7 @@ static void safety(void)
     assert(lx_take_begin(&t,root,hooks,map,opus,100)==LX_TAKE_FULL);
     space=1ULL<<32;
     for (int i=0;i<=LX_FINISHED;i++) {
+        hooks.start_utc=i%2 ? 1798761600u : 0;
         if (i==LX_BEFORE_AUDIO) {
             fault=i;
             assert(lx_take_begin(&t,root,hooks,map,opus,100)==LX_TAKE_IO);
@@ -192,6 +195,7 @@ static void safety(void)
         }
         fault=-1;
         lx_take_pause(&t);
+        hooks.start_utc=0; // recover using the journal, even after a clock reset
         assert(lx_take_begin(&t,root,hooks,map,opus,100)==LX_TAKE_BUSY);
         lx_take_status expected=i==LX_BEFORE_AUDIO?LX_TAKE_EMPTY:LX_TAKE_RECOVERED;
         interrupted=true;

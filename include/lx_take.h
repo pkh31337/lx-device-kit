@@ -21,6 +21,8 @@ typedef struct {
     bool (*stop)(void);
     // Optional fault and observability hook. Returning false simulates failure.
     bool (*allow)(lx_take_step);
+    // Optional trusted UTC start, sampled once by the board. Zero = unknown.
+    uint32_t start_utc;
 } lx_take_hooks;
 typedef struct {
     lx_capture audio;

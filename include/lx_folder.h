@@ -17,7 +17,8 @@ typedef struct {
     // view.generation is nonzero. 'newest' is a display hint only.
     uint64_t original_bytes;
     uint32_t newest;
-    DIR *dir;
+    DIR *dir, *months;
+    char month[8];
     FILE *file;
     uint64_t next, offset;
     uint8_t id[16], hash[32];

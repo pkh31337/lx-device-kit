@@ -2,6 +2,12 @@
 
 [한국어 첫 화면](README.md) · [English](#english)
 
+## 0.7.0 · 녹음이 많아도 원본을 먼저 찾기
+
+카드에 녹음하는 예제는 새 녹음을 [월별 폴더](docs/PORTING.md)에 저장합니다. 예전 녹음은 옮기지 않아도 됩니다. PC에 백업할 때는 하위 폴더를 포함해 카드 전체를 복사하세요.
+
+기기는 녹음마다 고유한 번호를 남깁니다. 같은 소리를 폰이 실시간으로 받았다면, 이 번호로 카드에서 원본 후보를 먼저 찾습니다. 기기와 폰의 녹음 구간이 다르거나 같은 번호가 여러 건이면 파일을 자동으로 합치지 않습니다. 예전 카드에서 번호를 찾는 목록을 만들려면 쓰기를 허용한 뒤 기기가 한가할 때 진행하세요.
+
 ## 0.6.0 · 실시간으로 받은 소리와 녹음 원본 대조
 
 [녹음 확인 방법](docs/LIVE.md#duplicate)과 프로젝트 검사 명령을 추가했습니다. Dart에서 같은 녹음의 식별자를 대조할 수 있습니다. 블루투스 명령, 기기 등록과 파일 형식은 그대로입니다. 폰에서 한 장으로 보려면 앱 업데이트가 필요합니다.
@@ -72,6 +78,12 @@
 C 기기, Dart 앱과 독립 Python 예제에서 파일을 읽습니다. 기기가 지원하고 양쪽에서 승인한 범위 안에서 실시간 음성, 상태, 설정, 편집 결과, 사본, Wi-Fi와 서명 업데이트를 추가할 수 있습니다. 소스와 실습 자료, 합성 시험음만 배포합니다. 기존 제품의 설치 파일이나 등록 정보는 포함하지 않습니다.
 
 <a id="english"></a>
+## 0.7.0 · Find the original in a large collection
+
+The card recorder now groups new files in [monthly folders](docs/PORTING.en.md). Leave older files where they are. When backing up the card on a computer, copy all folders, including their contents.
+
+When a phone receives live audio, the recorder can use the capture ID to look for the original on the card. A matching ID alone is insufficient. Duplicate IDs and conflicting recording ranges block automatic matching. Devices with write access can index older recordings a little at a time while idle.
+
 ## 0.6.0 · Match the live file with its original
 
 [Check a recording](docs/LIVE.en.md#duplicate) with a local tone or a generated project. Dart now exposes a capture key. No change to Bluetooth commands, registration or file format. Grouping on the phone requires an app update.

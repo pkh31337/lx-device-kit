@@ -72,7 +72,7 @@ The photos load from the sellers’ listings. The downloadable guide includes or
 You can follow this path without typing commands. **Installation can replace software and make existing data inaccessible. Use a spare board.**
 
 1. Check the label on a spare **ESP32-S3-DevKitC-1 v1.1 N16R8**. Unplug other boards and products. The installer replaces the program. Leave the microphone disconnected for now.
-2. Open the [USB installer](https://pkh31337.github.io/lx-device-kit/#en) in desktop Chrome or Edge. For offline use, [download the installer](https://github.com/pkh31337/lx-device-kit/releases/download/v0.6.0/LX-Device-Kit-USB.html) first and open it in the same browser. Use a computer for this step.
+2. Open the [USB installer](https://pkh31337.github.io/lx-device-kit/#en) in desktop Chrome or Edge. For offline use, [download the installer](https://github.com/pkh31337/lx-device-kit/releases/download/v0.7.0/LX-Device-Kit-USB.html) first and open it in the same browser. Use a computer for this step.
 
 ![Locate the antenna and the UART connector](art/pins-en.svg)
 
@@ -243,7 +243,7 @@ If you used the browser above, there is no need to reinstall. A **build** create
 
 ![Find the kit folder, check the build result and identify the new COM port](art/native-en.svg)
 
-**First use**　Follow [Espressif’s Windows installer guide](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html). Choose **ESP-IDF 5.5.6** and **ESP32-S3**. Extract the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.6.0/lx-device-kit-0.6.0.zip) into a fresh folder so you can see `C:\lx\kit.py`. Keep paths short and free of spaces. You can skip WSL 2, Ubuntu and a host C compiler.
+**First use**　Follow [Espressif’s Windows installer guide](https://docs.espressif.com/projects/esp-idf/en/release-v5.5/esp32s3/get-started/windows-setup.html). Choose **ESP-IDF 5.5.6** and **ESP32-S3**. Extract the [source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.7.0/lx-device-kit-0.7.0.zip) into a fresh folder so you can see `C:\lx\kit.py`. Keep paths short and free of spaces. You can skip WSL 2, Ubuntu and a host C compiler.
 
 **Build without a board**　Open **ESP-IDF 5.5.6 PowerShell** from the Start menu. Run one line at a time.
 
@@ -269,7 +269,7 @@ The first line rebuilds and verifies a fresh image. Only type `INSTALL COM7` wit
 
 **Optional WSL 2 route**　[Set up Ubuntu](START.en.md#wsl) and follow the Ubuntu instructions below.
 
-In **Releases** on GitHub, download `lx-device-kit-0.6.0.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
+In **Releases** on GitHub, download `lx-device-kit-0.7.0.zip`. Extract it into a folder called `lx-kit` inside your home folder. Opening `lx-kit` should immediately show `kit.py` and `examples`. The commands below use `$HOME` for the home folder. Keep spaces out of the path.
 
 Open a terminal, the window for typing commands on your computer. Run the lines in order, in the same window. Stop at any error before continuing. Skip tools you already have.
 

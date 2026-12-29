@@ -249,6 +249,51 @@ final class LxAnalysis {
     );
   }
 
+  /// Optional LXCP envelope. Empty if not present. Check INFO bit 8.
+  /// Binding is checked here. Verify the signature with an independent key.
+  Future<Uint8List> captureProof(LxHead h) async {
+    _guard(h);
+    final source = [...bytesOf(h.medium, 16), ...bytesOf(h.id, 16),
+      ...le32(h.audioBytes), ...bytesOf(h.audioHash, 32)];
+    final reply = await _call([18, ..._name(h.file), ...source], max: 180);
+    if (reply.isEmpty) return reply;
+    requireData(reply.length == 180 &&
+        hexOf(reply.take(5)) == '4c58435001' &&
+        hexOf(reply.getRange(8, 76)) == hexOf(source));
+    final clock = reply[5], algorithm = reply[6], seconds = read32(reply, 76);
+    bool zero(int a, int b) => reply.getRange(a, b).every((v) => v == 0);
+    requireData(reply[7] == 0 && clock <= 2 && algorithm <= 1 &&
+        read32(reply, 80) == 0 &&
+        (clock == 1 ? seconds >= 946684800 && seconds < 4102444800 : seconds == 0) &&
+        (algorithm == 0 ? clock != 0 && zero(84, 180) :
+            !zero(84, 116) && !zero(116, 148) && !zero(148, 180)));
+    return reply;
+  }
+
+  /// Read one immutable activity page (empty at the end) or append at
+  /// the first free index. Check info capabilities 2 and 4 respectively.
+  Future<Uint8List> historyPage(LxHead h, int index,
+      {Uint8List? append}) async {
+    _guard(h);
+    requireData(index >= 0 &&
+        index <= 8192 &&
+        (append == null ||
+            index < 8192 && append.isNotEmpty && append.length <= 3800));
+    final reply = await _call([
+      append == null ? 16 : 17,
+      ..._name(h.file),
+      ...bytesOf(h.medium, 16),
+      ...bytesOf(h.id, 16),
+      ...le32(h.audioBytes),
+      ...bytesOf(h.audioHash, 32),
+      ...bytesOf(h.document, 16, zero: true),
+      ...le32(index),
+      ...?append,
+    ], write: append != null, max: 3800);
+    requireData(append == null || reply.isEmpty);
+    return reply;
+  }
+
   Future<LxHead> previous(LxHead h) async {
     _guard(h);
     if (!h.exists) throw const LxStorageError(3);

@@ -32,9 +32,9 @@ Help me build a push-button recorder with an ESP32-S3-DevKitC-1 v1.1 N16R8
 and an INMP441. I want live transcription and interpretation in λx.
 Run the computer steps now, even if I have no board. Guide me one step at a time.
 
-https://github.com/pkh31337/lx-device-kit/blob/v0.6.0/AGENTS.md#english
-https://github.com/pkh31337/lx-device-kit/blob/v0.6.0/docs/ESP32.en.md
-https://github.com/pkh31337/lx-device-kit/tree/v0.6.0
+https://github.com/pkh31337/lx-device-kit/blob/v0.7.0/AGENTS.md#english
+https://github.com/pkh31337/lx-device-kit/blob/v0.7.0/docs/ESP32.en.md
+https://github.com/pkh31337/lx-device-kit/tree/v0.7.0
 
 Ask which board I have. Default to the ESP32-S3 path below. Use docs/ARDUINO.en.md for Uno R3,
 or docs/RASPBERRY_PI.en.md for Pi 4B. Follow just one path.
@@ -53,7 +53,7 @@ If I only want to pair a computer, skip building and use docs/START.en.md
 #pc for Windows or #mac for Mac. For a phone alone, show README.en.md#app and stop.
 Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
-1. Clone only tag v0.6.0 from the public repo at the last link into a new
+1. Clone only tag v0.7.0 from the public repo at the last link into a new
    lx-kit folder. Use another fresh workspace if it exists. Verify the tag
    and commit. Read AGENTS.md and the selected board guide locally.
 2. Check my OS and tools. Save the path to Python 3.11+ for the kit before
@@ -87,7 +87,7 @@ Leave installs, USB writes, Bluetooth sharing, mic access and approvals to me.
 
 <a id="downloads"></a>
 
-[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.6.0/lx-device-kit-0.6.0.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.6.0/LX-Device-Kit-Guide.html)
+[Build the ESP32-S3 recorder](docs/ESP32.en.md)　·　[Source ZIP](https://github.com/pkh31337/lx-device-kit/releases/download/v0.7.0/lx-device-kit-0.7.0.zip)　·　[Offline handbook](https://github.com/pkh31337/lx-device-kit/releases/download/v0.7.0/LX-Device-Kit-Guide.html)
 
 <a id="app"></a>
 ## 1. Record on your phone and follow the live transcript
@@ -275,4 +275,4 @@ These screens use demo conversations. Live interpretation needs the phone microp
 
 [Port to your board](docs/PORTING.en.md) · [Audio capture](docs/CAPTURE.md) · [Protocol](docs/PROTOCOL.en.md) · [Tests](docs/TESTING.en.md) · [Coding assistants](AGENTS.md#english) · [Dependencies](THIRD_PARTY.md) · [Report an issue](SECURITY.md)
 
-**LX Device Kit 0.6.0**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)
+**LX Device Kit 0.7.0**　[Version policy and changes](CHANGELOG.md#english) · [Apache-2.0](LICENSE)
