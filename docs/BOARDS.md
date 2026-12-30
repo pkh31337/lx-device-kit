@@ -78,7 +78,7 @@ Pi가 컴퓨터 역할까지 합니다. Pi OS와 전원이 준비되어 있다�
 ## Claude Code나 Codex에 부탁하기
 
 ```text
-https://github.com/pkh31337/lx-device-kit/tree/v0.7.0
+https://github.com/pkh31337/lx-device-kit/tree/v0.8.0
 AGENTS.md를 먼저 읽고, docs/BOARDS.md가 있으면 그 안내를 따라 줘.
 내 보드 한 종류만 골라 줘. UNO는 docs/ARDUINO.md, Pi는 docs/RASPBERRY_PI.md, ESP32는 docs/ESP32.md를 써 줘. 설치 후 docs/LIVE.md에서 내 보드로 연속 녹음과 통역까지 안내해 줘.
 설치와 실물 조작 전에 내게 알려 줘. 부품과 핀을 표로 보여 주고, 연결은 내가 할게.

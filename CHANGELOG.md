@@ -2,6 +2,18 @@
 
 [한국어 첫 화면](README.md) · [English](#english)
 
+## 0.8.0 · 글이 있는 녹음 찾기와 원본 보호
+
+새 폰에 녹음기 한 대를 연결했습니다. 카드에는 녹음이 5천 건이고 그중 257건에 회의록이 있습니다. 이제 녹음기가 [글이 있는 녹음을 나눠서 찾습니다](docs/RECORDER.md#results). 처음부터 끝까지 확인하면 폰이 해당 녹음의 요약과 문서를 요청합니다. 이 기능을 쓰려면 폰과 녹음기가 모두 지원해야 합니다.
+
+카드 맨 위와 월별 폴더에 이름이 같은 녹음이 있으면 자동으로 하나를 고르지 않습니다. 같은 이름의 임시 파일만 남았을 때도 이전 목록에서 누른 삭제 요청으로 그 파일을 지울 수 없습니다. 전원이 꺼져 복구가 필요한 파일은 카드에 남겨 둡니다.
+
+저장을 마친 직후 전원이 꺼졌다면 복구할 때 녹음 길이와 저장된 해시값(SHA-256)을 대조합니다. 끝이 잘렸거나 내용이 다르면 파일을 그대로 둡니다. 저장 도중 끊겼을 때는 이전처럼 정상적으로 읽히는 구간까지 복구합니다.
+
+파일 이름에 들어간 날짜와 번호 앞의 0을 그대로 구분합니다. ESP-IDF와 외부 RAM을 쓰는 보드에서는 [폴더를 다시 읽는 시간](docs/PORTING.md)을 줄이는 기능도 선택할 수 있습니다.
+
+기존 카드와 등록 정보는 그대로 두세요. 녹음 중이거나 카드가 바뀌면 조회를 멈춥니다. 결과 목록을 끝까지 읽지 못하면 파일을 몇 건씩 직접 확인합니다.
+
 ## 0.7.0 · 녹음이 많아도 원본을 먼저 찾기
 
 카드에 녹음하는 예제는 새 녹음을 [월별 폴더](docs/PORTING.md)에 저장합니다. 예전 녹음은 옮기지 않아도 됩니다. PC에 백업할 때는 하위 폴더를 포함해 카드 전체를 복사하세요.
@@ -78,6 +90,18 @@
 C 기기, Dart 앱과 독립 Python 예제에서 파일을 읽습니다. 기기가 지원하고 양쪽에서 승인한 범위 안에서 실시간 음성, 상태, 설정, 편집 결과, 사본, Wi-Fi와 서명 업데이트를 추가할 수 있습니다. 소스와 실습 자료, 합성 시험음만 배포합니다. 기존 제품의 설치 파일이나 등록 정보는 포함하지 않습니다.
 
 <a id="english"></a>
+## 0.8.0 · Find meeting notes on a large card and protect the original
+
+Suppose you pair a new phone with a recorder that holds 5,000 recordings. Only 257 have meeting notes. The recorder can now [search in batches](docs/STORAGE.md#results). Once the search completes, the phone can request the relevant summaries and documents. Both the phone and recorder must support this optional feature.
+
+If the same recording name exists at the top of the card and in a monthly folder, the recorder refuses to choose between them. A delete request from an outdated list cannot remove the only remaining temporary recording. A power loss can leave this file as the only copy of the sound.
+
+If power failed just after the recording closed, recovery checks the frame count and any saved SHA-256 hash. It leaves truncated or changed files untouched. For a recording interrupted before it closed, the recorder can still recover complete audio pages.
+
+Filenames keep their date and all digits in the recording number. Boards with ESP-IDF and external RAM can [cache directory reads](docs/PORTING.en.md) to speed up repeated access.
+
+Keep existing cards and pairings. Stop the search when a recording starts or the card changes. If a search cannot finish, check individual files in small batches.
+
 ## 0.7.0 · Find the original in a large collection
 
 The card recorder now groups new files in [monthly folders](docs/PORTING.en.md). Leave older files where they are. When backing up the card on a computer, copy all folders, including their contents.

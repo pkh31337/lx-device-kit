@@ -43,6 +43,8 @@ The descriptor advertises implemented settings in ascending key order. Constrain
 
 ## Distinguish a page from a limit
 
+To [find written results](STORAGE.md#results), send subcommand 21 or 22 inside analysis command 14. Sending a top-level command 22 would request an invitation instead.
+
 Counts, offsets and lengths can reach 2⁶³−1. Empty lists are valid. Individual files and revisions require positive lengths and numbers. Read up to 12 rows per page, then follow the next offset. A read is at most 4,096 bytes. Stream and validate rather than holding an entire recording in RAM.
 
 The single-file flash exercise has a 256 KiB limit. The reference catalog is exercised with 100,000 synthetic rows. The copy store defaults to 200 MiB per copy, 200 completed and 200 partial copies, with 64 MiB reserved for recording. A filesystem, device or client may impose a tighter limit. Live packets contain 1 to 240 bytes of Opus. Use sequence numbers to detect gaps and account for pre-skip and the final sample count.

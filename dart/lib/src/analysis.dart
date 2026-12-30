@@ -62,6 +62,62 @@ typedef LxLease = ({String owner, String fingerprint, int remainingMs});
 
 enum LxLeaseAction { inspect, claim, release }
 
+/// Discovery hints for one listing. Two numbers 8192 apart share a bit.
+/// An enabled bit tells the reader to fetch the real head and documents.
+/// Never authorize a write, deletion, or an identity match from these bits.
+final class LxResultHints {
+  LxResultHints._(this.medium, this._bits);
+  final String medium;
+  final Uint8List _bits;
+  static const capability = 64;
+  static const pageCapability = 128;
+
+  /// A nonzero continuation never contains negative evidence. Discard the
+  /// entire lookup on cancellation or malformed replies. A changed medium
+  /// must stop the caller's inventory, not trigger fallback on a new card.
+  static Future<LxResultHints?> lookup(String volume,
+      {required bool paged,
+      required Future<Uint8List> Function(List<int> request) ask,
+      required Never Function() changed,
+      bool Function()? current}) async {
+    final medium = bytesOf(volume, 16);
+    final seen = <String>{};
+    var token = Uint8List(16);
+    for (var page = 0; page < 2048; page++) {
+      if (current?.call() == false) return null;
+      final data =
+          await ask(paged ? [22, ...medium, ...token] : [21, ...medium]);
+      if (current?.call() == false) return null;
+      if (data.length < 16) return null;
+      if (hexOf(data.take(16)) != volume) changed();
+      if (!paged) return decode(volume, data);
+      if (data.length != 32 && data.length != 1056) return null;
+      token = data.sublist(16, 32);
+      if (token.every((b) => b == 0)) {
+        return data.length == 1056
+            ? LxResultHints._(volume, data.sublist(32))
+            : null;
+      }
+      if (data.length != 32 || !seen.add(hexOf(token))) return null;
+    }
+    return null;
+  }
+
+  static LxResultHints? decode(String volume, Uint8List data) {
+    if (data.length != 1040 || hexOf(data.take(16)) != volume) return null;
+    return LxResultHints._(volume, data.sublist(16));
+  }
+
+  bool mayIncludeNumber(int number) =>
+      number <= 0 || (_bits[(number >> 3) & 1023] & (1 << (number & 7))) != 0;
+
+  bool mayInclude(LxFile file) {
+    if (file.medium != medium || file.track != 0) return true;
+    final match = RegExp(r'badge_([0-9]{6,9})\.opus$').firstMatch(file.title);
+    return match == null || mayIncludeNumber(int.parse(match[1]!));
+  }
+}
+
 /// Results are separate from original recordings and opaque phone archives.
 /// The application supplies the result bundle and validates its inner schema.
 final class LxAnalysis {
@@ -71,6 +127,7 @@ final class LxAnalysis {
   final LxClient client;
   final String device, medium;
   static const maxBundle = 8 * 1024 * 1024;
+  int? _capabilities;
 
   Future<Uint8List> _call(List<int> command,
       {bool write = false,
@@ -133,11 +190,34 @@ final class LxAnalysis {
     final p = await _call([1]);
     requireData(p.length == 28 && read32(p, 16) > 0 && read32(p, 20) >= 256);
     sameVolume(client, device, hexOf(p.getRange(0, 16)));
+    _capabilities = read32(p, 24);
     return (
       maxBundle: read32(p, 16),
       maxRequest: read32(p, 20),
       capabilities: read32(p, 24)
     );
+  }
+
+  /// If the module cannot finish the scan, use ordinary discovery.
+  /// Stop between requests when the recorder becomes busy.
+  Future<LxResultHints?> resultHints({bool Function()? current}) async {
+    sameVolume(client, device, medium);
+    final caps = _capabilities ?? (await info()).capabilities;
+    if ((caps & LxResultHints.capability) == 0) return null;
+    final folder = LxFolderModule(client);
+    try {
+      return await LxResultHints.lookup(medium,
+          paged: (caps & LxResultHints.pageCapability) != 0,
+          ask: folder.exchange,
+          current: () {
+            sameVolume(client, device, medium);
+            return current?.call() ?? true;
+          },
+          changed: () => throw const LxFailure(LxStatus.stale));
+    } on LxStorageError catch (e) {
+      if (const {3, 6, 7, 9, 10, 11}.contains(e.code)) return null;
+      rethrow;
+    }
   }
 
   Future<LxHead> _head(String name, String doc) async => _parse(name, doc,
@@ -253,8 +333,12 @@ final class LxAnalysis {
   /// Binding is checked here. Verify the signature with an independent key.
   Future<Uint8List> captureProof(LxHead h) async {
     _guard(h);
-    final source = [...bytesOf(h.medium, 16), ...bytesOf(h.id, 16),
-      ...le32(h.audioBytes), ...bytesOf(h.audioHash, 32)];
+    final source = [
+      ...bytesOf(h.medium, 16),
+      ...bytesOf(h.id, 16),
+      ...le32(h.audioBytes),
+      ...bytesOf(h.audioHash, 32)
+    ];
     final reply = await _call([18, ..._name(h.file), ...source], max: 180);
     if (reply.isEmpty) return reply;
     requireData(reply.length == 180 &&
@@ -262,11 +346,16 @@ final class LxAnalysis {
         hexOf(reply.getRange(8, 76)) == hexOf(source));
     final clock = reply[5], algorithm = reply[6], seconds = read32(reply, 76);
     bool zero(int a, int b) => reply.getRange(a, b).every((v) => v == 0);
-    requireData(reply[7] == 0 && clock <= 2 && algorithm <= 1 &&
+    requireData(reply[7] == 0 &&
+        clock <= 2 &&
+        algorithm <= 1 &&
         read32(reply, 80) == 0 &&
-        (clock == 1 ? seconds >= 946684800 && seconds < 4102444800 : seconds == 0) &&
-        (algorithm == 0 ? clock != 0 && zero(84, 180) :
-            !zero(84, 116) && !zero(116, 148) && !zero(148, 180)));
+        (clock == 1
+            ? seconds >= 946684800 && seconds < 4102444800
+            : seconds == 0) &&
+        (algorithm == 0
+            ? clock != 0 && zero(84, 180)
+            : !zero(84, 116) && !zero(116, 148) && !zero(148, 180)));
     return reply;
   }
 

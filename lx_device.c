@@ -144,6 +144,8 @@ uint32_t lx_permission(const lx_request *q) {
             if(q->size!=122 || q->blob[1]>2) return UINT32_MAX;
             return q->blob[1]?LX_CAP_ANALYSIS_WRITE:LX_CAP_ANALYSIS_READ;
         case 18: return q->size==109 ? LX_CAP_ANALYSIS_READ : UINT32_MAX;
+        case 22: return q->size==33 ? LX_CAP_RECORD_READ|LX_CAP_ANALYSIS_READ : UINT32_MAX;
+        case 21: return q->size==17 ? LX_CAP_RECORD_READ|LX_CAP_ANALYSIS_READ : UINT32_MAX;
         case 1: case 2: case 7: case 9: case 10: case 11: case 12: case 14: case 16:
             return LX_CAP_ANALYSIS_READ;
         case 3: case 4: case 5: case 6: case 8: case 17: return LX_CAP_ANALYSIS_WRITE;

@@ -31,6 +31,14 @@ def build(exe, sanitize=False):
         subprocess.run([os.environ.get('CC','cc'),*flags,*option,'-Iesp','tests/unit.c',
                         'esp/lx_unit.c','lx_handoff.c','-o',unit],cwd=ROOT,check=True)
         subprocess.run([unit],check=True)
+    cache=exe.with_name('fat_cache')
+    # The mock supplies the platform types. No IDF installation needed.
+    with tempfile.TemporaryDirectory() as headers:
+        for name in ('ff.h', 'diskio.h', 'esp_heap_caps.h'):
+            (Path(headers)/name).touch()
+        subprocess.run([os.environ.get('CC','cc'),*flags,'-I'+headers,'tests/fat_cache.c','-o',cache],
+                       cwd=ROOT,check=True)
+        subprocess.run([cache],check=True)
     fixture=exe.with_name('existing')
     subprocess.run([os.environ.get('CC','cc'),*flags,'tests/existing.c','lx_folder.c','lx_device.c','lx_wire.c',
         'recorder/analysis_store.c','recorder/deposit_store.c','recorder/record_names.c','-o',fixture,*libs],
@@ -107,6 +115,16 @@ def test(exe,root):
         out=io.BytesIO()
         assert r.download(index,row,out)==len(raw) and out.getvalue()==raw
         medium=r.medium
+        assert v(module(r,b'\x01')[24:]) & 64
+        assert module(r,b'\x15'+medium)==medium+bytes(1024)
+        assert not module(r,b'\x15'+bytes(16),code=12)
+        status(1,r.call,14,b'\x15')
+        assert v(module(r,b'\1')[24:]) & 128
+        first=b'\x16'+medium+bytes(16)
+        assert module(r,first)==medium+bytes(1040)
+        status(1,r.call,14,first[:-1])
+        assert not module(r,b'\x16'+bytes(32),code=12)
+        assert not module(r,b'\x16'+medium+bytes([1])*16,code=9)
         body=module(r,begin)
         assert body==u(0)+u(len(raw))+bytes([0])
         assert module(r,b'b'+copy_id+u(0)+raw[:1700])==u(1700)
@@ -151,6 +169,13 @@ def test(exe,root):
             committed=module(r,b'\x06'+tx)
             assert committed[68:84]==tx and v(committed[84:])==1
             assert module(r,b'\x07'+name+row[0]+tx+u(0)+u(4087))==data
+        bit=int(row[5].split('badge_')[1].split('.')[0])%8192
+        assert module(r,b'\x15'+medium)==medium+(1<<bit).to_bytes(1024,'little')
+        # The 32nd publication stops the first page, even in one directory.
+        more=module(r,first)
+        assert len(more)==32 and more[:16]==medium and any(more[16:])
+        assert module(r,b'\x16'+more)==medium+bytes(16)+(1<<bit).to_bytes(1024,'little')
+        assert not module(r,b'\x16'+more,code=9)
         entries=module(r,b'\x09'+name)
         assert len(entries)==4480
         assert {entries[k:k+16] for k in range(0,len(entries),140)}=={bytes([10+j])*16 for j in range(32)}

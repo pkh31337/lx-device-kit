@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 cmake_minimum_required(VERSION 3.16)
 set(IDF_TARGET esp32s3)
-set(PROJECT_VER "0.7.0")
+set(PROJECT_VER "0.8.0")
 set(COMPONENTS main)
 set(ENV{LX_ARDUINO} "${LX_ARDUINO}")
 if(LX_ARDUINO)

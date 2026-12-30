@@ -16,7 +16,7 @@ import fixture
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'SOURCE_FILES.txt'
 TONE = 'vectors/ten-seconds.opus'
-VERSION = '0.7.0'
+VERSION = '0.8.0'
 # Only these reviewed demo captures may enter a release.
 SCREENSHOTS = {
     'docs/bench/voice-assembly.jpg': '25e9833e209062dbfb7ca8960145ead1e4b3366958bff6926163c01dd7b9400b',
@@ -90,7 +90,7 @@ MANDATORY = BOARD_GUIDES | set(SCREENSHOTS) | {MANIFEST, 'LICENSE', 'README.md',
              'THIRD_PARTY.md', 'protocol/profile.json', 'protocol/lx.cddl', '.gitignore', TONE,
              'scripts/distribution.py', 'scripts/trial.py', 'tests/trial_test.py',
              'dart/pubspec.yaml', 'docs/PORTING.md', 'docs/TESTING.md', 'docs/AI.md', 'docs/AI.en.md'}
-NAMES = {'examples/UnoMic/UnoMic.ino', '.gitignore', 'LICENSE', MANIFEST, 'dart/pubspec.lock', 'dart/pubspec.yaml',
+NAMES = {'esp/lx_fat_cache.cmake', 'examples/UnoMic/UnoMic.ino', '.gitignore', 'LICENSE', MANIFEST, 'dart/pubspec.lock', 'dart/pubspec.yaml',
          'reference/python/requirements.txt', 'reference/python/windows.txt',
          'web/installer.html', 'web/install.js', 'web/package-lock.txt', 'web/bundle.mjs',
          'web/test.mjs', 'Start-PC.cmd', 'examples/esp32s3/main/Kconfig.projbuild'}

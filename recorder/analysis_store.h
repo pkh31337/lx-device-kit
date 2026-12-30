@@ -38,7 +38,15 @@ enum {
     AS_CAPTURE_PROOF = 18,
     // Read-only directory search. A hit must still pass AS_SOURCE.
     AS_CAPTURE_HINT = 19,
-    AS_CAPTURE_FIND = 20
+    AS_CAPTURE_FIND = 20,
+    // Optional discovery only. [21, volume:16] -> volume:16 and 8192
+    // candidate bits (file number modulo 8192, least significant bit first).
+    // Always inspect the actual head before reading, writing or deleting.
+    AS_RESULT_HINTS = 21,
+    // INFO bit 128. [22, volume:16, token:16]. Start with zero. While
+    // incomplete the reply is volume:16, next:16. Zero next is final
+    // and is followed by the same 1024-byte bitmap as AS_RESULT_HINTS.
+    AS_RESULT_PAGE = 22
 };
 enum {
     AS_OK = 0,
@@ -70,6 +78,9 @@ typedef struct {
 // Resolve a leaf supplied by the protocol. Two copies of the same leaf are
 // ambiguous and must not be read or removed by guessing a directory.
 int analysis_audio_path(const char *name, char out[256], bool create);
+// Resolve either a complete file or its .part. AS_MISSING means neither
+// exists. A journal must agree with the returned directory before replay.
+int analysis_recovery_path(const char *name, char out[256]);
 void analysis_init(const char *root, const analysis_hooks_t *hooks);
 // Optional immutable capture metadata. Install AFTER each analysis_init.
 // Reader must only retrieve the original snapshot, never sign on demand or
@@ -98,6 +109,15 @@ int analysis_delete(const char *name);
 // Before recovering a partial recording, finish any interrupted verified deletion.
 // 0 permits recovery; AS_DELETED means deletion won; other errors leave the source intact.
 int analysis_prepare_recovery(const char *name);
+// An interrupted publication can already have a durable frame count and an
+// exact reference. Validate these in the same pass that checks the Ogg pages.
+typedef struct {
+    bool finished;
+    uint32_t frames, bytes;
+    uint8_t hash[32];
+} analysis_recovery_t;
+int analysis_prepare_take_recovery(const char *name, const uint8_t capture[16],
+                                   analysis_recovery_t *expected);
 // A bounded fragment assembler for commands that must also work at ATT MTU 23.
 int analysis_fragment(const uint8_t *frame, size_t size, uint16_t *request_id, const uint8_t **body,
                       size_t *body_size);
@@ -117,9 +137,15 @@ int analysis_catalog_find(const uint8_t volume[16], const uint8_t capture[16],
                           char name[ANALYSIS_NAME_SIZE]);
 int analysis_capture_available(const char *name);
 int analysis_capture_matches(const char *name,const uint8_t capture[16]);
+// Check journal ownership and absence of any finish or reference before
+// removing a work file that contains no playable samples.
+int analysis_capture_unfinished(const char *name,const uint8_t capture[16]);
 int analysis_capture_abandon(const char *name);          // the recording was discarded unfinished
 int analysis_capture_finish(const char *name, uint32_t bytes, const uint8_t *hash,
                             uint32_t first, uint32_t until, uint32_t frames, bool whole);
+// Only after checking the journal, pending deletion and complete Ogg pages.
+// Never promotes a recovered prefix to a complete take.
+int analysis_capture_recovered(const char *name, const uint8_t capture[16], uint32_t frames);
 
 #ifdef __cplusplus
 }

@@ -68,11 +68,13 @@ size_t card_make_name(char *out, size_t room, uint32_t number, int kind,
                       int year, int month, int day, int hour, int minute, int second)
 {
     int n;
+    const int width = (kind & CARD_NUMBER_9) ? 9 : 6;
+    kind &= ~CARD_NUMBER_9;
     if (kind == CARD_TIME_START || kind == CARD_TIME_AFTER) {
-        n = snprintf(out, room, "%02d%02d%02d_%02d%02d%02d%s_badge_%06u.opus", year % 100, month, day, hour, minute, second,
-                     kind == CARD_TIME_AFTER ? "~" : "", (unsigned)number);
+        n = snprintf(out, room, "%02d%02d%02d_%02d%02d%02d%s_badge_%0*u.opus", year % 100, month, day, hour, minute, second,
+                     kind == CARD_TIME_AFTER ? "~" : "", width, (unsigned)number);
     } else {
-        n = snprintf(out, room, "badge_%06u.opus", (unsigned)number);
+        n = snprintf(out, room, "badge_%0*u.opus", width, (unsigned)number);
     }
     return (n > 0 && (size_t)n < room) ? (size_t)n : 0;
 }
@@ -84,12 +86,32 @@ int card_name_time(const char *name, uint16_t *date, uint16_t *time)
         return CARD_TIME_NONE;
     }
     // a name somebody typed by hand may say anything: only a date and a time of day count
-    if (v[1] < 1 || v[1] > 12 || v[2] < 1 || v[2] > 31 || v[3] > 23 || v[4] > 59 || v[5] > 59) {
+    static const int days[] = {0,31,28,31,30,31,30,31,31,30,31,30,31};
+    // Two-digit years span 2000 through 2099. 2000 is a leap year.
+    if (v[1] < 1 || v[1] > 12 || v[2] < 1 || v[2] > days[v[1]] + (v[1] == 2 && v[0] % 4 == 0) ||
+        v[3] > 23 || v[4] > 59 || v[5] > 59) {
         return CARD_TIME_NONE;
     }
     *date = (uint16_t)(((2000 + v[0] - 1980) << 9) | (v[1] << 5) | v[2]);
     *time = (uint16_t)((v[3] << 11) | (v[4] << 5) | (v[5] / 2));
     return (after ? CARD_TIME_AFTER : CARD_TIME_START) | ((v[5] & 1) ? CARD_TIME_ODD : 0);
+}
+
+int card_number_width(const char *name) {
+    if (!name) return 0;
+    long number = card_file_number(name);
+    if (number < 1) return 0;
+    uint16_t date = 0, time = 0;
+    int kind = card_name_time(name, &date, &time);
+    const char *leaf = kind ? name + ((kind & CARD_TIME_AFTER) ? 15 : 14) : name;
+    if (strncmp(leaf, "badge_", 6)) return 0;
+    const char *digits = leaf + 6;
+    const char *tail = strchr(digits, '.');
+    if (!tail || strcmp(tail, ".opus")) return 0;
+    size_t width = (size_t)(tail - digits);
+    if (width == 9 && number < 100000000) return 9;
+    if (width < 6 || (width > 6 && *digits == '0')) return 0;
+    return 6;
 }
 
 int card_month_valid(const char *month) {
@@ -101,21 +123,18 @@ int card_month_valid(const char *month) {
 }
 
 int card_month(const char *name, char month[8]) {
-    if (!name || strlen(name)>=CARD_NAME_ROOM || card_file_number(name)<1) return 0;
+    if (!name || !month || strlen(name)>=CARD_NAME_ROOM || card_file_number(name)<1) return 0;
     uint16_t d=0,t=0;
     strcpy(month,"000000_");
     if ((card_name_time(name,&d,&t)&~CARD_TIME_ODD)==CARD_TIME_START) {
-        const int year=1980+(d>>9), m=(d>>5)&15;
-        static const unsigned days[]={0,31,28,31,30,31,30,31,31,30,31,30,31};
-        if (m>=1 && m<=12 && (d&31)<=days[m]+(m==2 && year%4==0))
-            memcpy(month,name,4);
+        memcpy(month,name,4);
     }
     return 1;
 }
 
 int card_relative(const char *name, char out[CARD_REL_ROOM]) {
     char month[8];
-    if (!card_month(name,month)) return 0;
+    if (!out || !card_number_width(name) || !card_month(name,month)) return 0;
     int n=snprintf(out,CARD_REL_ROOM,CARD_RECORDINGS "/%s/%s",month,name);
     return n>0 && n<CARD_REL_ROOM;
 }

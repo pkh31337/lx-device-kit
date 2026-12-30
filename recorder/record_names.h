@@ -29,6 +29,11 @@ enum {
 // Added to CARD_TIME_START / CARD_TIME_AFTER: the second in the name is odd. The packed time
 // counts seconds in twos; with this the name on the card can be told to the second.
 #define CARD_TIME_ODD     0x80
+// Negotiated selector flag for a nine-digit, zero-padded file number.
+#define CARD_NUMBER_9     0x40
+
+// 6 (normal), 9 (extra zeroes), or 0 if the name cannot round-trip.
+int card_number_width(const char *name);
 
 // "badge_000123.opus" -> 123, and the same with the time in front
 // ("261129_142530_badge_000123.opus", "261129_142530~_badge_000123.opus"). -1 for any other name.

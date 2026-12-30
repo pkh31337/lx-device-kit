@@ -223,6 +223,9 @@ docs/wiring.svg
 esp/lx_ap.c
 esp/lx_ap.h
 esp/lx_console.h
+esp/lx_fat_cache.c
+esp/lx_fat_cache.cmake
+esp/lx_fat_cache.h
 esp/lx_first.c
 esp/lx_first.h
 esp/lx_ota.c
@@ -370,6 +373,7 @@ tests/capture.c
 tests/console.c
 tests/distribution_test.py
 tests/existing.c
+tests/fat_cache.c
 tests/inmp441.c
 tests/installer.c
 tests/lengths.c

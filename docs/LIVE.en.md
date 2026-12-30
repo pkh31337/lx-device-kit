@@ -10,7 +10,7 @@ If you just assembled the recorder, try the three-second wiring check first. The
 
 - Ask everyone present before recording. Explain whether audio will go to an AI provider.
 - [Set up an API key](AI.en.md#billing) on the phone for online transcription and interpretation. Enter it only in λx. Recording and playback work without a key.
-- Extract the [0.7.0 source ZIP](../README.en.md#downloads) into a new folder. Run commands from the folder containing `kit.py`.
+- Extract the [0.8.0 source ZIP](../README.en.md#downloads) into a new folder. Run commands from the folder containing `kit.py`.
 
 <a id="esp"></a>
 ## ESP32-S3

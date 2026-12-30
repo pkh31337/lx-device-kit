@@ -119,7 +119,7 @@ void lx_folder_invalidate(lx_folder *s) {
 }
 static bool stop_now(lx_folder *s) { return s->stop && s->stop(); }
 static bool eligible(const char *name) {
-    return name && strlen(name)<CARD_NAME_ROOM && card_file_number(name)>0;
+    return name && strlen(name) < CARD_NAME_ROOM && card_number_width(name);
 }
 static int disk_stat(const char *path,struct stat *st) {
 #ifdef ESP_PLATFORM

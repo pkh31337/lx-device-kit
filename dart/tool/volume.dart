@@ -106,7 +106,62 @@ class Loop implements LxNetwork {
 
 Uint8List u32(int n) =>
     (ByteData(4)..setUint32(0, n, Endian.little)).buffer.asUint8List();
+Future<void> checkResultPages() async {
+  final medium = List.filled(16, 1);
+  final zero = List.filled(16, 0);
+  final next = List.filled(16, 2);
+  final bits = List.filled(1024, 0)..[1] = 4;
+  const volume = '01010101010101010101010101010101';
+  Future<LxResultHints?> walk(List<List<int>> replies,
+      {bool paged = true, bool Function()? current}) async {
+    var i = 0;
+    return LxResultHints.lookup(volume,
+        paged: paged,
+        current: current,
+        changed: () => throw const LxFailure(LxStatus.stale),
+        ask: (request) async {
+          final expected = paged
+              ? [22, ...medium, ...(i == 0 ? zero : next)]
+              : [21, ...medium];
+          check(jsonEncode(request) == jsonEncode(expected));
+          return Uint8List.fromList(replies[i++]);
+        });
+  }
+
+  final more = [...medium, ...next];
+  final done = [...medium, ...zero, ...bits];
+  final full = (await walk([more, done]))!;
+  check(full.mayIncludeNumber(10) && full.mayIncludeNumber(8202));
+  check(!full.mayIncludeNumber(11) && full.mayIncludeNumber(0));
+  check((await walk([
+    [...medium, ...bits]
+  ], paged: false))!
+      .mayIncludeNumber(10));
+  check(await walk([more, more]) == null);
+  check(await walk([
+        [...more, ...bits]
+      ]) ==
+      null);
+  check(await walk([
+        [...medium, ...zero]
+      ]) ==
+      null);
+  check(await walk([more, done.sublist(0, 1055)]) == null);
+  var checks = 0;
+  check(await walk([more], current: () => ++checks <= 2) == null);
+  try {
+    await walk([
+      more,
+      [...next, ...zero, ...bits]
+    ]);
+    throw StateError('Changed medium was accepted');
+  } on LxFailure catch (e) {
+    check(e.status == LxStatus.stale);
+  }
+}
+
 Future<void> main(List<String> args) async {
+  await checkResultPages();
   check(LxBulk.deadlineSeconds(22 << 20) == 600);
   check(LxBulk.deadlineSeconds(0) == 600);
   check(LxBulk.deadlineSeconds(540 << 16) == 600);
@@ -347,6 +402,15 @@ Future<void> testAnalysis(LxClient client, LxFile file) async {
       (info.capabilities & 55) == 55);
   final first = await api.head(file);
   check(!first.exists && first.describes(file));
+  check((info.capabilities & LxResultHints.capability) != 0);
+  check(LxFolderModule.permission([21, ...List.filled(16, 0)]) ==
+      (LxWire.capRecordRead | LxWire.capAnalysisRead));
+  check(LxFolderModule.permission([21]) == 0);
+  check((info.capabilities & LxResultHints.pageCapability) != 0);
+  check(LxFolderModule.permission([22, ...List.filled(32, 0)]) ==
+      (LxWire.capRecordRead | LxWire.capAnalysisRead));
+  check(LxFolderModule.permission([22, ...List.filled(31, 0)]) == 0);
+  check(!(await api.resultHints())!.mayInclude(file));
   final page = Uint8List.fromList(List.generate(3800, (i) => i % 251));
   if (info.capabilities & 8 != 0) {
     final proof = await api.captureProof(first);
@@ -394,6 +458,7 @@ Future<void> testAnalysis(LxClient client, LxFile file) async {
       at >= 33489 && at < firstBytes.length && !(await api.head(file)).exists);
   final one = await api.save(first, firstBytes, tx);
   check(one.exists && one.revision == 1 && one.commit == tx);
+  check((await api.resultHints())!.mayInclude(file));
   final name = Uint8List(40)..setAll(0, file.title.codeUnits);
   final block = await LxFolderModule(client).exchange([
     7,

@@ -73,6 +73,20 @@ The month folder uses 00 for the day. Sort by name to see months and known start
 - Use the capture ID in the catalog and the recorded frame ranges to match a live session. Matching a time or name alone is unsafe. Check the length and SHA-256 of the downloaded original.
 - Only a local writer with permission to change the card may call `analysis_catalog_idle(true)` once per idle interval to index old files. Stop when it returns false. Call `analysis_pause()` before recording or unmounting. Read-only adapters can omit this step.
 
+### Speed up access to monthly folders
+
+Sort by name on a computer. For example, `261200_` is December 2026 and `270100_` is January 2027. An unknown start time goes in `000000_`. If a file exists at the top of the card and under the same name in its monthly folder, keep both until you can check them. The recorder cannot safely choose which one to read or remove. Preserve all digits. The suffixes `000156` and `000000156` can refer to different files.
+
+Boards with PSRAM running ESP-IDF 5.5 can keep a temporary copy of directory entries to speed up repeated lookups. Skip this option when following the basic example.
+
+1. Use 512-byte sectors and fixed, per-file FatFs buffers. Include [this CMake file](../esp/lx_fat_cache.cmake) after `idf_component_register` and include [the header](../esp/lx_fat_cache.h) in the SD owner.
+2. Only enable this if one task owns the card. Call `lx_fat_cache_start(ff_diskio_get_pdrv_card(card))` after a successful mount. When memory is tight, the cache shrinks or the device uses its normal read path.
+3. Close every file and call `lx_fat_cache_stop()` before unmounting or formatting the card. Leave this feature off if another task or a USB host can write directly to the card at the same time.
+
+The first sequential directory reads fetch up to four sectors. On longer scans the cache can fetch up to 16 sectors within the same cluster. Each read releases its temporary buffer of up to 8 KiB as soon as it finishes. When memory is tight, the device can still read a single sector at a time.
+
+Audio and hashes still come from the card. All writes go straight to the driver. Measure the first lookup after mounting separately from repeated lookups in the same folder.
+
 ## 3. Add one capability
 
 Declare what is implemented in `caps`. Set `required` only for features the peer must understand. Recheck the current grant and the local state on each request. A firmware upgrade must never increase a saved phone's access on its own.

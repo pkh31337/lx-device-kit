@@ -139,33 +139,81 @@ static int local_stat(const char *name, struct stat *st) {
     return lstat(name,st);
 #endif
 }
-int analysis_audio_path(const char *name, char out[256], bool create) {
-    char month[8],nested[256];
+enum audio_intent { AUDIO_LOOKUP, AUDIO_CREATE, AUDIO_RECOVER };
+
+// A partially published take still owns its leaf. Resolve it before creating,
+// recovering or deleting. Listing/reading complete files need not walk two
+// long FAT directories again just to discover whether a .part exists.
+static int audio_entry(const char *file, enum audio_intent intent, struct stat *st) {
+    bool found = local_stat(file, st) == 0;
+    if (!found && errno != ENOENT) return AS_IO;
+    if (found && (!S_ISREG(st->st_mode) || intent == AUDIO_CREATE)) return AS_CONFLICT;
+    if (intent != AUDIO_LOOKUP) {
+        struct stat part;
+        char tmp[262];
+        snprintf(tmp, sizeof tmp, "%s.part", file);
+        if (!local_stat(tmp, &part)) {
+            if (!S_ISREG(part.st_mode) || intent == AUDIO_CREATE) return AS_CONFLICT;
+            found = true;
+        } else if (errno != ENOENT) return AS_IO;
+    }
+    return found ? 0 : AS_MISSING;
+}
+
+static int resolve_audio(const char *name, char out[256], enum audio_intent intent,
+                         struct stat *selected) {
+    char month[8], nested[256];
     struct stat st;
-    if (!card_month(name,month)) return AS_FORMAT;
-    snprintf(out,256,"%s/%s",root,name);
-    bool flat=local_stat(out,&st)==0;
-    if (flat && (create || !S_ISREG(st.st_mode))) return AS_CONFLICT;
-    if (!flat && errno!=ENOENT) return AS_IO;
-    for (int level=0;level<2;level++) {
-        snprintf(nested,sizeof nested,"%s/" CARD_RECORDINGS "%s%s",root,level?"/":"",level?month:"");
-        if (local_stat(nested,&st)) {
-            if (errno!=ENOENT) return AS_IO;
-            if (!create) return 0;
-            if (mkdir_ok(nested) || local_stat(nested,&st)) return AS_IO;
+    // A case variant could open the same FAT file under a second metadata key.
+    if (!out || !card_number_width(name) || !card_month(name, month)) return AS_FORMAT;
+    snprintf(out, 256, "%s/%s", root, name);
+    int flat = audio_entry(out, intent, selected);
+    if (flat && flat != AS_MISSING) return flat;
+    for (int level = 0; level < 2; level++) {
+        snprintf(nested, sizeof nested, "%s/" CARD_RECORDINGS "%s%s", root,
+                 level ? "/" : "", level ? month : "");
+        if (local_stat(nested, &st)) {
+            if (errno != ENOENT) return AS_IO;
+            if (intent != AUDIO_CREATE) return flat;
+            if (mkdir_ok(nested) || local_stat(nested, &st)) return AS_IO;
         }
         if (!S_ISDIR(st.st_mode)) return AS_CONFLICT;
     }
-    snprintf(nested,sizeof nested,"%s/" CARD_RECORDINGS "/%s/%s",root,month,name);
-    if (local_stat(nested,&st)==0) {
-        if (flat || create || !S_ISREG(st.st_mode)) return AS_CONFLICT;
-        strcpy(out,nested);
-    } else if (errno!=ENOENT) return AS_IO;
-    else if (create) strcpy(out,nested);
-    return 0;
+    snprintf(nested, sizeof nested, "%s/" CARD_RECORDINGS "/%s/%s", root, month, name);
+    int e = audio_entry(nested, intent, &st);
+    if (e && e != AS_MISSING) return e;
+    if (!e && !flat) return AS_CONFLICT;
+    if (!e || intent == AUDIO_CREATE) {
+        if (!e && intent == AUDIO_LOOKUP) *selected = st;
+        strcpy(out, nested);
+        return 0;
+    }
+    return flat;
+}
+
+int analysis_audio_path(const char *name, char out[256], bool create) {
+    struct stat st;
+    int e = resolve_audio(name, out, create ? AUDIO_CREATE : AUDIO_LOOKUP, &st);
+    return e == AS_MISSING ? 0 : e;
+}
+
+int analysis_recovery_path(const char *name, char out[256]) {
+    struct stat st;
+    return resolve_audio(name, out, AUDIO_RECOVER, &st);
+}
+
+// Retrying a verified delete after both files disappeared is successful.
+static int deletion_path(const char *name, char out[256]) {
+    int e = analysis_recovery_path(name, out);
+    return e == AS_MISSING ? 0 : e;
+}
+static bool valid_padded_name(const uint8_t *p, size_t width) {
+    const uint8_t *end = memchr(p, 0, width);
+    return end && zero(end, width - (size_t)(end - p)) &&
+           card_number_width((const char *)p) != 0;
 }
 static bool valid_name(const uint8_t *p) {
-    return memchr(p, 0, 40) != NULL && card_file_number((const char *)p) >= 0;
+    return valid_padded_name(p, ANALYSIS_NAME_SIZE);
 }
 
 static int sealed_read(const char *p, uint8_t *out, size_t n) {
@@ -175,8 +223,9 @@ static int sealed_read(const char *p, uint8_t *out, size_t n) {
     uint8_t actual[32], expected[32];
     bool ok = fread(out, 1, n, f) == n && fread(actual, 1, 32, f) == 32 && fgetc(f) == EOF && !ferror(f);
     fclose(f);
+    if (!ok) return AS_CORRUPT;
     as_hash(out, n, expected);
-    return ok && !memcmp(actual, expected, 32) ? 0 : AS_CORRUPT;
+    return !memcmp(actual, expected, 32) ? 0 : AS_CORRUPT;
 }
 static int sealed_write(const char *p, const uint8_t *data, size_t n, bool exclusive) {
     int fd = open(p, O_WRONLY | O_CREAT | (exclusive ? O_EXCL : O_TRUNC), 0600);
@@ -307,7 +356,7 @@ static void ref_paths(const char *name, char a[256], char b[256]) {
 static void capture_paths(const char *name, char a[256], char b[256]) {
     metadata_paths(name,a,b,true,false);
 }
-static int capture_read(const char *name, uint8_t *p) {
+static int capture_read_for(const char *name, uint8_t *p, const uint8_t *journal) {
     char a[256], b[256];
     capture_paths(name, a, b);
     uint8_t other[P_LEN];
@@ -315,10 +364,16 @@ static int capture_read(const char *name, uint8_t *p) {
     if (ea && eb)
         return ea == AS_MISSING && eb == AS_MISSING ? AS_MISSING : AS_CORRUPT;
     // A torn close may leave one start and one finish for the SAME take.
-    // Neither a different identity nor two different finishes can be ranked.
+    // A second interruption during recovery can leave mirror A downgraded
+    // to incomplete and B still whole. Only the original journal may resume
+    // this exact transition, and the caller must check the frame count again.
     if (!ea && !eb) {
-        if (memcmp(p, other, 32) || u32(p+48) > 1 || u32(other+48) > 1 ||
-            (u32(p+48) == u32(other+48) && memcmp(p, other, P_LEN))) return AS_CORRUPT;
+        if (memcmp(p, other, 32) || u32(p+48) > 1 || u32(other+48) > 1) return AS_CORRUPT;
+        if (u32(p+48) == u32(other+48) && memcmp(p, other, P_LEN)) {
+            if (!journal || memcmp(journal,p+16,16) || !u32(p+48) ||
+                u32(p+44) || u32(other+44)!=1 || memcmp(p,other,44) ||
+                memcmp(p+48,other+48,P_LEN-48)) return AS_CORRUPT;
+        }
         if (u32(p+48) != u32(other+48) &&
             !zero((u32(p+48) ? other : p) + 32, P_LEN - 32)) return AS_CORRUPT;
     }
@@ -328,25 +383,42 @@ static int capture_read(const char *name, uint8_t *p) {
         return AS_CORRUPT;
     return 0;
 }
+static int capture_read(const char *name, uint8_t *p) {
+    return capture_read_for(name,p,NULL);
+}
 int analysis_capture_available(const char *name) {
-    if (!name || strlen(name)>=ANALYSIS_NAME_SIZE || card_file_number(name)<1) return AS_FORMAT;
+    if (!name || strlen(name)>=ANALYSIS_NAME_SIZE || !card_number_width(name)) return AS_FORMAT;
     char paths[4][256];
     capture_paths(name,paths[0],paths[1]);
     ref_paths(name,paths[2],paths[3]);
     for (unsigned i=0;i<4;i++) {
         struct stat st;
-        if (!stat(paths[i],&st)) return AS_CONFLICT;
+        if (!local_stat(paths[i],&st)) return AS_CONFLICT;
         if (errno!=ENOENT) return AS_IO;
     }
     return 0;
 }
 int analysis_capture_matches(const char *name,const uint8_t capture[16]) {
-    if (!name || !capture || strlen(name)>=ANALYSIS_NAME_SIZE || card_file_number(name)<1)
+    if (!name || !capture || zero(capture,16) || strlen(name)>=ANALYSIS_NAME_SIZE || !card_number_width(name))
         return AS_FORMAT;
+    uint8_t entry[P_LEN];
+    int e=capture_read_for(name,entry,capture);
+    if (e) return e;
+    return !memcmp(entry+16,capture,16)?0:AS_CONFLICT;
+}
+int analysis_capture_unfinished(const char *name,const uint8_t capture[16]) {
+    if (!name || !capture || zero(capture,16) || !card_number_width(name)) return AS_FORMAT;
     uint8_t entry[P_LEN];
     int e=capture_read(name,entry);
     if (e) return e;
-    return !memcmp(entry+16,capture,16)?0:AS_CONFLICT;
+    if (memcmp(entry+16,capture,16) || u32(entry+48)) return AS_CONFLICT;
+    char a[256],b[256];
+    ref_paths(name,a,b);
+    struct stat st;
+    if (!local_stat(a,&st)) return AS_CONFLICT;
+    if (errno!=ENOENT) return AS_IO;
+    if (!local_stat(b,&st)) return AS_CONFLICT;
+    return errno==ENOENT ? 0 : AS_IO;
 }
 static int lookup_record(const char *name, uint8_t *r, bool existing);
 // This is the inverse of the ordered lx_catalog view. Its key survives
@@ -354,6 +426,11 @@ static int lookup_record(const char *name, uint8_t *r, bool existing);
 // A collision permanently disables the shortcut for that capture. Split takes
 // must never become a single hit just because one part has been removed.
 enum { I_VOLUME=0, I_CAPTURE=16, I_RECORD=32, I_NAME=48, I_LEN=88 };
+// The catalog alone reserves its last byte for an unfinished index pass.
+// It is never part of the filename or of the name returned to a controller.
+static bool valid_index_name(const uint8_t *row) {
+    return row[I_LEN-1] <= 1 && valid_padded_name(row+I_NAME, I_LEN-I_NAME-1);
+}
 static int catalog_path(char dst[256], const uint8_t *cap, bool create) {
     uint8_t key[32];
     char dir[16];
@@ -374,7 +451,7 @@ static int catalog_note(const char *name,const uint8_t *volume_id,const uint8_t 
     int e=sealed_read(dst,row,sizeof row);
     if (!e) {
         if (!memcmp(row+I_VOLUME,volume_id,16) && !memcmp(row+I_CAPTURE,p+16,16) &&
-            !memcmp(row+I_RECORD,p,16) && valid_name(row+I_NAME) &&
+            !memcmp(row+I_RECORD,p,16) && valid_index_name(row) &&
             !strcmp((char *)row+I_NAME,name)) return 0;
         if (zero(row,I_LEN)) return AS_CONFLICT;
         memset(row,0,I_LEN);
@@ -392,7 +469,7 @@ static int catalog_note(const char *name,const uint8_t *volume_id,const uint8_t 
 }
 static int catalog_add(const char *name,bool provisional) {
     uint8_t v[16],p[P_LEN];
-    if (!name || strlen(name)>=ANALYSIS_NAME_SIZE || card_file_number(name)<1) return AS_FORMAT;
+    if (!name || strlen(name)>=ANALYSIS_NAME_SIZE || !card_number_width(name)) return AS_FORMAT;
     if (stopped()) return AS_STOPPED;
     int e=analysis_existing_volume(v);
     if (e) return e;
@@ -443,7 +520,7 @@ bool analysis_catalog_idle(bool writable) {
         }
         return false;
     }
-    if (card_file_number(entry->d_name)<1) return true;
+    if (!card_number_width(entry->d_name)) return true;
     if (hooks.free_bytes()<67108864u || stopped()) goto done;
     int e=catalog_add(entry->d_name,true);
     if (!e || e==AS_MISSING || e==AS_CONFLICT) return true;
@@ -451,6 +528,41 @@ done:
     end_sweep();
     return false;
 }
+// A new row can coexist with an older, unindexed part of the same
+// capture. Do not let the order of the idle pass choose a winner. New
+// cards have no legacy live mirrors, and a completed pass skips this
+// check entirely. Bound radio work on slow cards and allow preemption.
+static int check_unswept(const uint8_t *cap, const uint8_t *id, const char *name) {
+    char file[256];
+    snprintf(file, sizeof file, "%s/LX/records", root);
+    DIR *d = opendir(file);
+    if (!d) return errno == ENOENT ? 0 : AS_IO;
+    uint8_t key[32];
+    char leaf[65];
+    as_hash(name, strlen(name), key);
+    hex(leaf, key, sizeof key);
+    int result = 0;
+    uint64_t start = monotonic_ms();
+    for (;;) {
+        if (stopped()) { result = AS_STOPPED; break; }
+        if (hooks.stop && monotonic_ms() - start >= 150) { result = AS_MISSING; break; }
+        errno = 0;
+        struct dirent *entry = readdir(d);
+        if (!entry) { if (errno) result = AS_IO; break; }
+        const char *n = entry->d_name;
+        if (strlen(n) != 71 || (strcmp(n+64, ".live.a") && strcmp(n+64, ".live.b"))) continue;
+        uint8_t p[P_LEN];
+        snprintf(file, sizeof file, "%s/LX/records/%.71s", root, n);
+        if (sealed_read(file, p, P_LEN) || (!memcmp(p+16, cap, 16) &&
+            (memcmp(n, leaf, 64) || memcmp(p, id, 16)))) {
+            result = AS_MISSING;
+            break;
+        }
+    }
+    closedir(d);
+    return result;
+}
+
 int analysis_catalog_find(const uint8_t v[16],const uint8_t cap[16],char out[ANALYSIS_NAME_SIZE]) {
     if (!v || !cap || !out || zero(cap,16)) return AS_FORMAT;
     char dst[256];
@@ -461,9 +573,13 @@ int analysis_catalog_find(const uint8_t v[16],const uint8_t cap[16],char out[ANA
     catalog_path(dst,cap,false);
     e=sealed_read(dst,row,I_LEN);
     if (e) return e;
-    if (!valid_name(row+I_NAME) || memcmp(row+I_VOLUME,v,16) ||
+    if (!valid_index_name(row) || memcmp(row+I_VOLUME,v,16) ||
         memcmp(row+I_CAPTURE,cap,16)) return AS_MISSING;
-    if (row[I_LEN-1] && !sweep_done(v)) return AS_MISSING;
+    if (!sweep_done(v)) {
+        if (row[I_LEN-1]) return AS_MISSING;
+        e = check_unswept(cap, row+I_RECORD, (const char *)row+I_NAME);
+        if (e) return e;
+    }
     const char *name=(char *)row+I_NAME;
     e=capture_read(name,p);
     if (e) return e;
@@ -478,7 +594,7 @@ int analysis_catalog_find(const uint8_t v[16],const uint8_t cap[16],char out[ANA
     return 0;
 }
 int analysis_capture_start(const char *name, const uint8_t *capture) {
-    if (!name || !capture || strlen(name)>=ANALYSIS_NAME_SIZE || card_file_number(name)<1) return AS_FORMAT;
+    if (!name || !capture || zero(capture, 16) || strlen(name)>=ANALYSIS_NAME_SIZE || !card_number_width(name)) return AS_FORMAT;
     uint8_t v[16];
     int e = volume(v);
     if (e)
@@ -513,10 +629,14 @@ int analysis_capture_start(const char *name, const uint8_t *capture) {
 int analysis_capture_abandon(const char *name) {
     char a[256], b[256];
     uint8_t p[P_LEN],row[I_LEN];
-    if (!capture_read(name,p) && !u32(p+48)) {
+    if (!name || strlen(name) >= ANALYSIS_NAME_SIZE || !card_number_width(name)) return AS_FORMAT;
+    int status = capture_read(name, p);
+    if (status) return status == AS_MISSING ? 0 : status;
+    if (u32(p+48)) return AS_CONFLICT;
+    {
         catalog_path(a,p+16,false);
         if (!sealed_read(a,row,I_LEN) && !memcmp(row+I_RECORD,p,16) &&
-            !memcmp(row+I_CAPTURE,p+16,16) && valid_name(row+I_NAME) &&
+            !memcmp(row+I_CAPTURE,p+16,16) && valid_index_name(row) &&
             !strcmp((char *)row+I_NAME,name)) (void)unlink(a);
     }
     capture_paths(name, a, b);
@@ -527,12 +647,20 @@ int analysis_capture_abandon(const char *name) {
         e = AS_IO;
     return e;
 }
-int analysis_capture_finish(const char *name, uint32_t bytes, const uint8_t *hash, uint32_t first,
-                            uint32_t until, uint32_t frames, bool whole) {
+static int finish_capture(const char *name, uint32_t bytes, const uint8_t *hash, uint32_t first,
+                          uint32_t until, uint32_t frames, bool whole, const uint8_t *journal) {
+    if (!name || strlen(name) >= ANALYSIS_NAME_SIZE || !card_number_width(name)) return AS_FORMAT;
     uint8_t p[P_LEN];
-    int e = capture_read(name, p);
+    int e = capture_read_for(name, p, journal);
     if (e)
         return e;
+    // A delayed second close must never change the clock of an already
+    // finalized take, even if the later reference write would fail.
+    if (journal) {
+        if (memcmp(p + 16, journal, 16)) return AS_CONFLICT;
+        if (u32(p + 48) && (u32(p + 32) || u32(p + 36) != until || u32(p + 40) != frames))
+            return AS_CORRUPT;
+    } else if (u32(p + 48)) return AS_CONFLICT;
     put32(p + 32, first);
     put32(p + 36, until);
     put32(p + 40, frames);
@@ -554,14 +682,20 @@ int analysis_capture_finish(const char *name, uint32_t bytes, const uint8_t *has
     }
     return 0;
 }
+int analysis_capture_finish(const char *name, uint32_t bytes, const uint8_t *hash, uint32_t first,
+                            uint32_t until, uint32_t frames, bool whole) {
+    return finish_capture(name, bytes, hash, first, until, frames, whole, NULL);
+}
+int analysis_capture_recovered(const char *name, const uint8_t capture[16], uint32_t frames) {
+    if (!capture || zero(capture, 16) || !frames) return AS_FORMAT;
+    return finish_capture(name, 0, NULL, 0, frames, frames, false, capture);
+}
 static int lookup_record(const char *name, uint8_t *r, bool existing) {
     char a[256], b[256], p[256];
     ref_paths(name, a, b);
-    int path_error=analysis_audio_path(name,p,false);
-    if (path_error) return path_error;
     struct stat st;
-    if (stat(p, &st) != 0 || !S_ISREG(st.st_mode))
-        return AS_DELETED;
+    int path_error = resolve_audio(name, p, AUDIO_LOOKUP, &st);
+    if (path_error) return path_error == AS_MISSING ? AS_DELETED : path_error;
     if (st.st_size <= 0 || (uint64_t)st.st_size > UINT32_MAX)
         return AS_LIMIT;
     uint8_t other[R_LEN];
@@ -577,7 +711,7 @@ static int lookup_record(const char *name, uint8_t *r, bool existing) {
             return AS_CORRUPT;
     }
     if (!ea || !eb) {
-        if (!memchr(r, 0, ANALYSIS_NAME_SIZE) || strcmp((char *)r, name) || u32(r + R_SIZE) != (uint32_t)st.st_size)
+        if (!valid_name(r) || strcmp((char *)r, name) || u32(r + R_SIZE) != (uint32_t)st.st_size)
             return AS_CORRUPT;
         if (r[R_DELETED])
             return AS_DELETED;
@@ -603,7 +737,8 @@ static int lookup_record(const char *name, uint8_t *r, bool existing) {
     put32(r + R_SIZE, (uint32_t)st.st_size);
     // A recovered partial has sealed provenance but may not have a reference.
     // A missing reference for a complete recording is damage, never a new ID.
-    if (existing && (!u32(provenance + 48) || u32(provenance + 44))) return AS_CORRUPT;
+    if (!provenance_error && (u32(provenance + 44) || (existing && !u32(provenance + 48))))
+        return AS_CORRUPT;
     int err = file_hash(p, (uint32_t)st.st_size, true, r + R_HASH);
     if (existing) return err;
     if (err)
@@ -616,7 +751,7 @@ static int record(const char *name, uint8_t *r) { return lookup_record(name, r, 
 int analysis_existing_record(const char *name, uint8_t id[16], uint8_t hash[32],
                              uint32_t *bytes, uint8_t source[32]) {
     if (!name || !id || !hash || !bytes || !source || strlen(name)>=ANALYSIS_NAME_SIZE ||
-        card_file_number(name)<1) return AS_FORMAT;
+        !card_number_width(name)) return AS_FORMAT;
     uint8_t r[R_LEN], p[P_LEN];
     int e = lookup_record(name, r, true);
     if (e) return e;
@@ -787,7 +922,13 @@ static int close_upload(bool persist) {
     received = 0;
     return e;
 }
-int analysis_pause(void) { end_sweep(); return close_upload(true); }
+static int end_result_scan(void);
+int analysis_pause(void) {
+    end_sweep();
+    int err = end_result_scan();
+    int pending = close_upload(true);
+    return pending ? pending : err;
+}
 void analysis_init(const char *base, const analysis_hooks_t *h) {
     analysis_pause();
     capture_reader = NULL;
@@ -1159,12 +1300,21 @@ static int deletion_record(const char *name, uint8_t *r) {
     int e = record(name, r);
     if (!e || (e == AS_DELETED && r[R_DELETED])) return 0;
     char p[256], a[256], b[256];
-    int path_error=analysis_audio_path(name,p,false);
+    int path_error = deletion_path(name, p);
     if (path_error) return path_error;
     struct stat st;
     bool missing = stat(p, &st) != 0;
     if (missing && errno != ENOENT) return AS_IO;
     if (!missing && (!S_ISREG(st.st_mode) || st.st_size != 0)) return e;
+    if (!missing) {
+        // A failed publication can leave an empty final next to the only
+        // playable copy. Selecting an empty entry must not discard that copy.
+        char partial[262];
+        snprintf(partial, sizeof partial, "%s.part", p);
+        if (!local_stat(partial, &st)) {
+            if (!S_ISREG(st.st_mode) || st.st_size) return AS_CONFLICT;
+        } else if (errno != ENOENT) return AS_IO;
+    }
     ref_paths(name, a, b);
     uint8_t other[R_LEN];
     int ea = sealed_read(a, r, R_LEN), eb = sealed_read(b, other, R_LEN);
@@ -1182,21 +1332,15 @@ static int deletion_record(const char *name, uint8_t *r) {
     } else {
         if (!ea && !eb && memcmp(r, other, R_DELETED)) return AS_CORRUPT;
         if (ea || (!eb && other[R_DELETED])) memcpy(r, other, R_LEN);
-        if (strcmp((char *)r, name)) return AS_CORRUPT;
+        if (!valid_name(r) || strcmp((char *)r, name)) return AS_CORRUPT;
     }
     return 0;
 }
 
-int analysis_delete(const char *name) {
-    uint8_t v[16];
-    int e = volume(v);
-    if (e)
-        return e;
-    uint8_t r[R_LEN] = {0};
-    e = deletion_record(name, r);
-    if (e == AS_MISSING) return 0;
-    if (e)
-        return e;
+// Hold the record that was actually checked through the tombstone writes.
+// The caller owns the mounted card. Do not reopen or allocate a second identity.
+static int mark_deleted(const char *name, uint8_t r[R_LEN]) {
+    int e = 0;
     if (stopped()) return AS_STOPPED;
     if (upload && !memcmp(active + T_ID, r + R_ID, 16)) {
         e = analysis_pause();
@@ -1237,9 +1381,22 @@ int analysis_delete(const char *name) {
     return e;
 }
 
+int analysis_delete(const char *name) {
+    if (end_result_scan()) return AS_IO;
+    char source[256];
+    int e = deletion_path(name, source);
+    if (e) return e;
+    uint8_t v[16], r[R_LEN];
+    e = volume(v);
+    if (e) return e;
+    e = deletion_record(name, r);
+    if (e == AS_MISSING) return 0;
+    return e ? e : mark_deleted(name, r);
+}
+
 static int remove_source(const char *name) {
     char p[256], partial[272];
-    int path_error=analysis_audio_path(name,p,false);
+    int path_error = deletion_path(name, p);
     if (path_error) return path_error;
     snprintf(partial, sizeof(partial), "%s.part", p);
     // A surviving recovery source must never recreate a deleted final recording.
@@ -1249,8 +1406,8 @@ static int remove_source(const char *name) {
     return 0;
 }
 
-int analysis_prepare_recovery(const char *name) {
-    if (strlen(name) >= ANALYSIS_NAME_SIZE || card_file_number(name) < 0) return AS_FORMAT;
+static int prepare_recovery(const char *name, const uint8_t *record_id, analysis_recovery_t *expected) {
+    if (!name || strlen(name) >= ANALYSIS_NAME_SIZE || !card_number_width(name)) return AS_FORMAT;
     char a[256], b[256], p[256];
     uint8_t r[R_LEN], other[R_LEN];
     ref_paths(name, a, b);
@@ -1258,9 +1415,17 @@ int analysis_prepare_recovery(const char *name) {
     if (ea && eb) return ea == AS_MISSING && eb == AS_MISSING ? 0 : AS_CORRUPT;
     if (!ea && !eb && memcmp(r, other, R_DELETED)) return AS_CORRUPT;
     if (ea || (!eb && other[R_DELETED])) memcpy(r, other, R_LEN);
-    if (!memchr(r, 0, 40) || strcmp((char *)r, name)) return AS_CORRUPT;
+    if (!valid_name(r) || strcmp((char *)r, name)) return AS_CORRUPT;
+    if (expected) {
+        if (memcmp(record_id, r+R_ID, 16)) return AS_CONFLICT;
+        if (!r[R_DELETED]) {
+            if (!expected->finished || !u32(r+R_SIZE)) return AS_CORRUPT;
+            expected->bytes = u32(r+R_SIZE);
+            memcpy(expected->hash, r+R_HASH, 32);
+        }
+    }
     if (!r[R_DELETED]) return 0;
-    int path_error=analysis_audio_path(name,p,false);
+    int path_error = deletion_path(name, p);
     if (path_error) return path_error;
     struct stat st;
     if (stat(p, &st) == 0) {
@@ -1273,6 +1438,28 @@ int analysis_prepare_recovery(const char *name) {
     int e = analysis_delete(name);
     if (!e) e = remove_source(name);
     return e ? e : AS_DELETED;
+}
+
+int analysis_prepare_recovery(const char *name) {
+    return prepare_recovery(name, NULL, NULL);
+}
+
+int analysis_prepare_take_recovery(const char *name, const uint8_t capture[16],
+                                   analysis_recovery_t *expected) {
+    if (!expected || !capture || zero(capture,16) || !name ||
+        strlen(name) >= ANALYSIS_NAME_SIZE || !card_number_width(name)) return AS_FORMAT;
+    uint8_t entry[P_LEN];
+    int e = capture_read_for(name, entry, capture);
+    if (e) return e;
+    if (memcmp(entry+16,capture,16)) return AS_CONFLICT;
+    memset(expected,0,sizeof *expected);
+    expected->finished = u32(entry+48) != 0;
+    if (expected->finished) {
+        expected->frames = u32(entry+40);
+        if (u32(entry+32) || !expected->frames || u32(entry+36) != expected->frames)
+            return AS_CORRUPT;
+    }
+    return prepare_recovery(name, entry, expected);
 }
 
 // A page belongs to the physical recording and one logical document. Pages
@@ -1330,6 +1517,141 @@ static int history_page(const uint8_t *q, size_t n, const uint8_t *volume_id,
     return 0;
 }
 
+// Most originals on a large card may never have had results. Walk the
+// smaller commit directory once, without opening or repairing originals.
+// Collisions cause additional checks only. Any incomplete walk discards
+// the entire answer. A controller can then use ordinary per-file discovery.
+enum { HINT_BYTES = 1024 };
+static int flag_result(uint8_t *bits, const uint8_t *name) {
+    if (!valid_name(name)) return AS_CORRUPT;
+    long number = card_file_number((const char *)name);
+    if (number <= 0) return AS_CORRUPT;
+    bits[(number >> 3) % HINT_BYTES] |= (uint8_t)(1u << (number & 7));
+    return 0;
+}
+// Keep only the two directory handles and one bitmap. Nothing is written to
+// the card. The continuation is single-use and valid only on this mount.
+typedef struct {
+    DIR *folders, *files;
+    char directory[256], id[33];
+    uint8_t answer[32 + HINT_BYTES]; // volume, next token, complete bitmap
+    unsigned pages;
+} result_scan_t;
+static result_scan_t *scan;
+
+static int close_result_dirs(void) {
+    int err = 0;
+    if (scan->files && closedir(scan->files)) err = AS_IO;
+    if (scan->folders && closedir(scan->folders)) err = AS_IO;
+    scan->files = scan->folders = NULL;
+    return err;
+}
+static int end_result_scan(void) {
+    if (!scan) return 0;
+    int err = close_result_dirs();
+    free(scan);
+    scan = NULL;
+    return err;
+}
+
+// Legacy readers get exactly one bounded response. Paged readers can stop
+// between entries, even inside a directory with many saved revisions.
+// A continuation contains no bits. Only EOF on both directories can say
+// that an original definitely has no published result.
+static int scan_results(bool paged, uint8_t *t, bool *complete) {
+    uint64_t start = monotonic_ms();
+    unsigned entries = 0, directories = 0, commits = 0;
+    *complete = false;
+    if (++scan->pages > 2048) return AS_LIMIT;
+    for (;;) {
+        if (stopped()) return AS_STOPPED;
+        uint64_t elapsed = monotonic_ms() - start;
+        if (paged && entries && (directories >= 32 || commits >= 32 || entries >= 256 || elapsed >= 450)) return 0;
+        if (elapsed >= 1500) return AS_LIMIT;
+        errno = 0;
+        struct dirent *entry = readdir(scan->files ? scan->files : scan->folders);
+        if (!entry) {
+            if (errno) return AS_IO;
+            if (!scan->files) {
+                *complete = true;
+                return close_result_dirs();
+            }
+            DIR *done = scan->files;
+            scan->files = NULL;
+            if (closedir(done)) return AS_IO;
+            continue;
+        }
+        if (++entries > 2048) return AS_LIMIT;
+        if (!scan->files) {
+            if (strlen(entry->d_name) != 32) continue;
+            if (++directories > 256) return AS_LIMIT;
+            memcpy(scan->id, entry->d_name, sizeof scan->id);
+            snprintf(scan->directory, sizeof scan->directory, "%s/LX/analysis/%s", root, scan->id);
+            scan->files = opendir(scan->directory);
+            if (!scan->files) return AS_IO;
+            continue;
+        }
+        if (strlen(entry->d_name) != 39 || strcmp(entry->d_name + 32, ".commit")) continue;
+        if (++commits > 256) return AS_LIMIT;
+        char pathbuf[256], actual[33];
+        snprintf(pathbuf, sizeof pathbuf, "%.210s/%.39s", scan->directory, entry->d_name);
+        int err = sealed_read(pathbuf, t, T_LEN);
+        if (err) return err;
+        hex(actual, t + T_ID, 16);
+        if (strcmp(actual, scan->id) || memcmp(t + T_VOLUME, scan->answer, 16) ||
+            !u32(t + T_REV) || u32(t + T_COUNT) > 8) return AS_CORRUPT;
+        err = flag_result(scan->answer + 32, t);
+        for (unsigned i = 0; !err && i < u32(t + T_COUNT); ++i)
+            err = flag_result(scan->answer + 32, t + T_REFS + i * 92);
+        if (err) return err;
+    }
+}
+
+static int result_page(const uint8_t *q, size_t n, uint8_t *t, analysis_reply_fn reply, void *ctx) {
+    bool paged = q[0] == AS_RESULT_PAGE;
+    if (n != (paged ? 33u : 17u)) return AS_FORMAT;
+    uint8_t v[16];
+    int err = analysis_existing_volume(v);
+    if (err || memcmp(v, q + 1, 16)) {
+        end_result_scan();
+        return err && err != AS_MISSING ? err : AS_VOLUME;
+    }
+    if (!paged || zero(q + 17, 16)) {
+        err = end_result_scan();
+        if (err) return err;
+        scan = calloc(1, sizeof *scan);
+        if (!scan) return AS_LIMIT;
+        memcpy(scan->answer, v, 16);
+        snprintf(scan->directory, sizeof scan->directory, "%s/LX/analysis", root);
+        scan->folders = opendir(scan->directory);
+        if (!scan->folders) { end_result_scan(); return AS_IO; }
+    } else if (!scan || memcmp(q + 1, scan->answer, 32)) {
+        return AS_CONFLICT;
+    }
+    bool complete;
+    err = scan_results(paged, t, &complete);
+    if (!err && stopped()) err = AS_STOPPED;
+    if (!err && (analysis_existing_volume(v) || memcmp(v, scan->answer, 16))) err = AS_VOLUME;
+    if (!err && !complete) {
+        uint8_t next[16];
+        as_random(next, sizeof next);
+        if (zero(next, 16) || !memcmp(next, scan->answer + 16, 16)) {
+            err = AS_LIMIT;
+        } else {
+            memcpy(scan->answer + 16, next, 16);
+            if (reply(ctx, 0, 0, 32, scan->answer, 32)) return 0;
+        }
+    } else if (!err) {
+        memset(scan->answer + 16, 0, 16);
+        uint8_t *out = scan->answer + (paged ? 0 : 16);
+        if (!paged) memcpy(out, v, 16);
+        size_t size = (paged ? 32 : 16) + HINT_BYTES;
+        reply(ctx, 0, 0, size, out, size);
+    }
+    end_result_scan();
+    return err;
+}
+
 void analysis_handle(const uint8_t *q, size_t n, analysis_reply_fn reply, void *ctx) {
     uint8_t v[16], r[R_LEN], h[T_LEN], out[ANALYSIS_HEAD_SIZE];
     int err = 0;
@@ -1341,6 +1663,14 @@ void analysis_handle(const uint8_t *q, size_t n, analysis_reply_fn reply, void *
         err = analysis_pause();
         goto finish;
     }
+    if (q[0] == AS_RESULT_HINTS || q[0] == AS_RESULT_PAGE) {
+        err = result_page(q, n, h, reply, ctx);
+        if (!err) return;
+        goto finish;
+    }
+    // Another operation may create, prune or remove a result. Never
+    // resume an old directory walk after it, even under the same name.
+    if (q[0] != AS_INFO && (err = end_result_scan()) != 0) goto finish;
     if (q[0] == AS_CAPTURE_FIND) {
         if (n != 33) { err=AS_FORMAT; goto finish; }
         char name[ANALYSIS_NAME_SIZE];
@@ -1375,7 +1705,7 @@ void analysis_handle(const uint8_t *q, size_t n, analysis_reply_fn reply, void *
         memcpy(out, v, 16);
         put32(out + 16, ANALYSIS_BUNDLE_MAX);
         put32(out + 20, ANALYSIS_REQUEST_MAX);
-        put32(out + 24, 32u | 16u | (capture_reader ? 15u : 7u)); // capture search, optional proof
+        put32(out + 24, 128u | 64u | 32u | 16u | (capture_reader ? 15u : 7u));
         reply(ctx, 0, 0, 28, out, 28);
         return;
     case AS_CAPTURE_PROOF: {
@@ -1410,7 +1740,7 @@ void analysis_handle(const uint8_t *q, size_t n, analysis_reply_fn reply, void *
         // opcode, filename[40], volume[16], record[16], audio size u32, SHA-256[32].
         if (n != 109 || !valid_name(q + 1)) { err = AS_FORMAT; break; }
         if (memcmp(v, q + 41, 16)) { err = AS_VOLUME; break; }
-        char p[256]; err=analysis_audio_path((const char *)q + 1,p,false);
+        char p[256]; err = deletion_path((const char *)q + 1, p);
         if (err) break;
         struct stat st;
         bool present = stat(p, &st) == 0;
@@ -1424,6 +1754,12 @@ void analysis_handle(const uint8_t *q, size_t n, analysis_reply_fn reply, void *
         }
         err = deletion_record((const char *)q + 1, r);
         if (err) break;
+        // A stale list, even with an old reference, is not permission to
+        // erase the only remaining .part. Missing audio is accepted only
+        // when replaying a deletion that was already durably authorized.
+        if (!present && (!r[R_DELETED] || (!bytes && u32(r + R_SIZE)))) {
+            err = AS_CONFLICT; break;
+        }
         if (bytes && (memcmp(r + R_ID, q + 57, 16) || u32(r + R_SIZE) != bytes ||
                       memcmp(r + R_HASH, q + 77, 32))) { err = AS_CONFLICT; break; }
         if (present && bytes) {
@@ -1432,7 +1768,7 @@ void analysis_handle(const uint8_t *q, size_t n, analysis_reply_fn reply, void *
             if (!err && memcmp(hash, q + 77, 32)) err = AS_CORRUPT;
             if (err) break;
         }
-        err = analysis_delete((const char *)q + 1);
+        err = mark_deleted((const char *)q + 1, r);
         if (!err) err = remove_source((const char *)q + 1);
         break;
     }

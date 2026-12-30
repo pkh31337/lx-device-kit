@@ -84,8 +84,8 @@ static bool paths(lx_take *t,const char *root,bool flat,bool create)
     }
     if (!create) {
         char file[256];
-        if (analysis_audio_path(t->name,file,false)) return false;
-        if (present(file)!=0 && strcmp(file,t->final)) return false;
+        int e=analysis_recovery_path(t->name,file);
+        if (e!=AS_MISSING && (e || strcmp(file,t->final))) return false;
     }
     size_t n=strlen(t->final);
     if (n+6>sizeof t->part) return false;
@@ -122,6 +122,17 @@ static bool unmark(lx_take *t)
     if (!t->owned || unlink(t->journal)) return false;
     t->owned=false;
     return true;
+}
+
+// Remove only our own empty, unfinished take. If power is lost before
+// unmark(), the journal and identity are still available to retry.
+static lx_take_status empty_take(lx_take *t)
+{
+    if (!t->owned || present(t->final) ||
+        analysis_capture_unfinished(t->name,t->capture)) return LX_TAKE_UNKNOWN;
+    if (unlink(t->part) && errno != ENOENT) return LX_TAKE_IO;
+    if (!unmark(t) || analysis_capture_abandon(t->name)) return LX_TAKE_IO;
+    return LX_TAKE_EMPTY;
 }
 
 static int output(void *ctx,const void *p,size_t n)
@@ -225,7 +236,7 @@ lx_take_status lx_take_end(lx_take *t,bool lost)
     as_end(&t->digest,t->hash); t->hashing=false;
     if (t->result) return t->result;
     if (!ok) return LX_TAKE_IO;
-    if (!closed) return t->audio.failed?LX_TAKE_BAD:LX_TAKE_EMPTY;
+    if (!closed) return t->audio.failed?LX_TAKE_BAD:empty_take(t);
     bool whole=!t->audio.discontinuity;
     if (!allow(t,LX_METADATA) || analysis_capture_finish(t->name,t->bytes,t->hash,
         0,t->audio.packets,t->audio.packets,whole)) return LX_TAKE_IO;
@@ -278,6 +289,11 @@ static lx_take_status scan(lx_take *t,FILE *f,prefix *v)
             bytes+=len;
         }
         if (fread(body,1,bytes,f)!=bytes) break;
+        if (t->hashing) {
+            // Include the stored CRC before zeroing it for the page check.
+            as_update(&t->digest,h,27+n);
+            as_update(&t->digest,body,bytes);
+        }
         uint32_t checksum=get32(h+22),granule=get32(h+6);
         put32(h+22,0);
         if (checksum!=ogg_crc(ogg_crc(0,h,27+n),body,bytes)) return LX_TAKE_BAD;
@@ -333,27 +349,37 @@ lx_take_status lx_take_recover(lx_take *t,const char *root,lx_take_hooks hooks)
     if (pending<0 || !read_journal(t,&flat)) return LX_TAKE_UNKNOWN;
     if (stopped(t)) return LX_TAKE_STOPPED;
     if (!paths(t,root,flat,false)) return LX_TAKE_UNKNOWN;
-    if (analysis_capture_matches(t->name,t->capture)) return LX_TAKE_UNKNOWN;
+    analysis_recovery_t expected;
+    int deleted=analysis_prepare_take_recovery(t->name,t->capture,&expected);
+    if (deleted && deleted!=AS_DELETED) return LX_TAKE_UNKNOWN;
     t->owned=true;
-    int deleted=analysis_prepare_recovery(t->name);
     if (deleted==AS_DELETED) return unmark(t)?LX_TAKE_DELETED:LX_TAKE_IO;
-    if (deleted) return LX_TAKE_UNKNOWN;
     int final=present(t->final),part=present(t->part);
     if (part<0 || final<0 || (part && final)) return LX_TAKE_UNKNOWN;
-    if (!part && !final) return unmark(t)?LX_TAKE_EMPTY:LX_TAKE_IO;
+    if (!part && !final) return empty_take(t);
     FILE *f=fopen(part?t->part:t->final,part?"r+b":"rb");
     if (!f) return LX_TAKE_IO;
     prefix v={0};
+    if (expected.bytes) { as_start(&t->digest); t->hashing=true; }
     lx_take_status result=scan(t,f,&v);
+    if (t->hashing) { as_end(&t->digest,t->hash); t->hashing=false; }
+    // A sealed take was synced with an EOS before publication. A torn
+    // prefix here is damage, not an open recording we may truncate.
+    if ((result==LX_TAKE_OK || result==LX_TAKE_EMPTY) && expected.finished &&
+        (!v.eos || v.frames!=expected.frames ||
+         (expected.bytes && (v.bytes!=expected.bytes || memcmp(expected.hash,t->hash,32)))))
+        result=LX_TAKE_UNKNOWN;
     if (!result && !v.eos) {
         if (!part) result=LX_TAKE_BAD;
         else if (!finish_prefix(f,&v,t->serial)) result=LX_TAKE_IO;
     }
+    // A truncated or unrelated prefix is not proof of an empty take.
+    if (result==LX_TAKE_EMPTY && (!part || ftell(f)!=(long)v.bytes)) result=LX_TAKE_UNKNOWN;
     if (fclose(f)) return LX_TAKE_IO;
-    if (result==LX_TAKE_EMPTY && part) return unmark(t)?LX_TAKE_EMPTY:LX_TAKE_IO;
+    if (result==LX_TAKE_EMPTY) return empty_take(t);
     if (result) return result;
     // Uncommitted at reset means uncertain completion, even with a valid EOS.
-    if (analysis_capture_finish(t->name,v.bytes,NULL,0,v.frames,v.frames,false) ||
+    if (analysis_capture_recovered(t->name,t->capture,v.frames) ||
         (part && !publish(t)) || !unmark(t)) return LX_TAKE_IO;
     t->bytes=v.bytes;
     t->audio.packets=v.frames;

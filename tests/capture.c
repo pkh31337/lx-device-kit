@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <unistd.h>
 
 static lx_take t;
 static lx_folder folder;
@@ -57,6 +58,20 @@ static void packet(void)
     size_t n=LX_SAMPLES*2*map.channels;
     assert(lx_take_write(&t,samples,n,map.channels)==n);
     assert(!t.result);
+}
+
+// Once the recorder sealed the take, no shorter prefix or different file
+// may take its place, even if every remaining Ogg page is individually valid.
+static void keep_pending(const char *path,const uint8_t *data,size_t bytes)
+{
+    FILE *f=fopen(path,"wb");
+    assert(f && fwrite(data,1,bytes,f)==bytes && !fclose(f));
+    assert(lx_take_recover(&t,root,hooks)==LX_TAKE_UNKNOWN);
+    assert(!access(t.journal,F_OK) && access(path==t.part?t.final:t.part,F_OK));
+    f=fopen(path,"rb");
+    assert(f);
+    for (size_t j=0;j<bytes;j++) assert(fgetc(f)==data[j]);
+    assert(fgetc(f)==EOF && !ferror(f) && !fclose(f));
 }
 
 static lx_record stat_last(size_t count,bool partial)
@@ -182,6 +197,24 @@ static void safety(void)
     space=LX_TAKE_RESERVE;
     assert(lx_take_begin(&t,root,hooks,map,opus,100)==LX_TAKE_FULL);
     space=1ULL<<32;
+    // A button tap without samples cannot block the next take or leak files.
+    begin(100);
+    assert(lx_take_end(&t,false)==LX_TAKE_EMPTY);
+    assert(access(t.journal,F_OK) && access(t.part,F_OK) && access(t.final,F_OK));
+    assert(!analysis_capture_available(t.name));
+    begin(100);
+    lx_take_pause(&t);
+    // A competing root partial must block recovery without changing either
+    // copy. Once it goes away, a valid empty header can be discarded.
+    char shadow[256];
+    snprintf(shadow,sizeof shadow,"%s/%s.part",root,t.name);
+    FILE *extra=fopen(shadow,"wb");
+    assert(extra && fputs("not our file",extra)>=0 && !fclose(extra));
+    assert(lx_take_recover(&t,root,hooks)==LX_TAKE_UNKNOWN);
+    assert(!access(t.journal,F_OK) && !access(shadow,F_OK));
+    assert(!unlink(shadow));
+    assert(lx_take_recover(&t,root,hooks)==LX_TAKE_EMPTY);
+    assert(access(t.part,F_OK) && access(t.journal,F_OK) && !analysis_capture_available(t.name));
     for (int i=0;i<=LX_FINISHED;i++) {
         hooks.start_utc=i%2 ? 1798761600u : 0;
         if (i==LX_BEFORE_AUDIO) {
@@ -195,6 +228,42 @@ static void safety(void)
         }
         fault=-1;
         lx_take_pause(&t);
+        if (i==LX_PUBLISH || i==LX_FINISHED) {
+            // Simulate an unreadable extent after sealing the frame count.
+            // Even a zero-length work file must not erase a finished journal.
+            uint8_t saved[16384];
+            const char *path=i==LX_PUBLISH?t.part:t.final;
+            FILE *part=fopen(path,"rb");
+            assert(part);
+            size_t n=fread(saved,1,sizeof saved,part);
+            assert(n && feof(part) && !fclose(part));
+            keep_pending(path,saved,0);
+            // Two headers and a complete page of 50 frames, followed by a
+            // torn last page. A recovery attempt must not append a new EOS.
+            size_t page=0;
+            for (int j=0;j<3;j++) {
+                assert(page+27<n && !memcmp(saved+page,"OggS",4));
+                unsigned segments=saved[page+26];
+                size_t end=page+27+segments;
+                assert(end<n);
+                for (unsigned k=0;k<segments;k++) end+=saved[page+27+k];
+                page=end;
+            }
+            assert(page+4<n && !memcmp(saved+page,"OggS",4));
+            keep_pending(path,saved,page+4);
+            // Re-encode the vendor field without changing size or frame count.
+            uint8_t altered[sizeof saved];
+            memcpy(altered,saved,n);
+            uint8_t *tags=altered+47;
+            assert(tags[26]==1 && tags[27]>16 && !memcmp(tags+28,"OpusTags",8));
+            tags[28+12]^=1;
+            memset(tags+22,0,4);
+            uint32_t crc=ogg_crc(0,tags,28+tags[27]);
+            for (unsigned j=0;j<4;j++) tags[22+j]=(uint8_t)(crc>>(8*j));
+            keep_pending(path,altered,n);
+            part=fopen(path,"wb");
+            assert(part && fwrite(saved,1,n,part)==n && !fclose(part));
+        }
         hooks.start_utc=0; // recover using the journal, even after a clock reset
         assert(lx_take_begin(&t,root,hooks,map,opus,100)==LX_TAKE_BUSY);
         lx_take_status expected=i==LX_BEFORE_AUDIO?LX_TAKE_EMPTY:LX_TAKE_RECOVERED;
@@ -202,6 +271,7 @@ static void safety(void)
         assert(lx_take_recover(&t,root,hooks)==LX_TAKE_STOPPED);
         interrupted=false;
         assert(lx_take_recover(&t,root,hooks)==expected);
+        if (expected==LX_TAKE_EMPTY) assert(!analysis_capture_available(t.name));
         if (i) stat_last(++count,true);
         assert(lx_take_recover(&t,root,hooks)==LX_TAKE_OK);
     }
